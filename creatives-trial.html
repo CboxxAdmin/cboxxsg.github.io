@@ -391,6 +391,20 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 .fields.hexflower .hc text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
 .fields.hexflower .hc-mid text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:30px;letter-spacing:-.01em}
 </style>
+<style>/* three boxes: terms, support, process */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.trio-box{display:flex;flex-direction:column;gap:10px;min-width:0}
+.trio-box img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--alt)}
+.trio-box:nth-child(1) img{box-shadow:6px 6px 0 var(--pink)}.trio-box:nth-child(2) img{box-shadow:6px 6px 0 var(--mint)}.trio-box:nth-child(3) img{box-shadow:6px 6px 0 var(--lav)}
+.trio-box .eyebrow{margin:8px 0 0}
+.trio-box h3{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.02em;color:var(--navy)}
+.trio-lead{margin:0;color:#555;font-size:15px}
+.trio-box ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(52,80,122,.18);padding-top:12px}
+.trio-box li{font-size:15px;line-height:1.5;color:#333}
+.trio-box li[hidden]{display:none!important}
+.trio-box li b{color:var(--navy)}
+@media (max-width:900px){.trio{grid-template-columns:1fr;gap:40px}}
+</style>
 </head>
 <body>
 <div class="trial-flag"><span>Trial</span> · panel feedback version · yellow boxes = to fill in</div>
@@ -521,30 +535,11 @@ var CREATIVES = {
 </section>
 <section class="wrap sec">
   <div class="title-row">
-    <div><p class="eyebrow reveal">Terms</p><h2 class="h-big reveal">Clear terms from the start.</h2></div>
-    <p class="reveal">No hidden fees. You see the terms before you apply.</p>
+    <div><p class="eyebrow reveal">Working with Seaport</p><h2 class="h-big reveal">Clear terms, real support, a simple process.</h2></div>
   </div>
 </section>
 <section class="wrap" style="padding-bottom:88px;margin-top:-24px">
-  <ol class="steps4"><li class="reveal"><img src="https://images.unsplash.com/photo-1562564055-71e051d33c19?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">01</span><h4>No joining fee</h4><p>Applying and joining are free.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">02</span><h4><i class="ph">[X]%</i> commission</h4><p>Charged only when you are paid. Nothing upfront.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1500628550463-c8881a54d4d4?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">03</span><h4>Full ownership</h4><p>You retain the rights to everything you create.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1552838333-b415b58a4c2b?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">04</span><h4>Typical fees</h4><p>Short brand video <i class="ph">[RANGE]</i>. Design project <i class="ph">[RANGE]</i>. Edit <i class="ph">[RANGE]</i>. Half-day shoot <i class="ph">[RANGE]</i>.</p></li></ol>
-</section>
-<section class="wrap sec">
-  <div class="title-row">
-    <div><p class="eyebrow reveal">Support</p><h2 class="h-big reveal">What Seaport provides today.</h2></div>
-    <p class="reveal">Practical support, available now.</p>
-  </div>
-</section>
-<section class="wrap" style="padding-bottom:88px;margin-top:-24px">
-  <ol class="steps4"><li class="reveal"><img src="https://images.unsplash.com/photo-1758691737278-3af15b37af48?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">01</span><h4>Mentoring</h4><p>A structured plan for your practice and your business, with regular reviews.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1758518731706-be5d5230e5a5?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">02</span><h4>Client matching</h4><p>We source briefs from companies and negotiate fees on your behalf.</p></li><li class="reveal"><img src="assets/img/hero-storefront.jpg" alt="" loading="lazy"><span class="n">03</span><h4>Exhibition</h4><p>Exhibition space in shops, malls and venues across Singapore.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1498075702571-ecb018f3752d?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">04</span><h4>Project support</h4><p><i class="ph">[EQUIPMENT, MATERIALS, GRANTS OR "COMING LATER"]</i></p></li></ol>
-</section>
-<section class="wrap sec">
-  <div class="title-row">
-    <div><p class="eyebrow reveal">Process</p><h2 class="h-big reveal">After you apply.</h2></div>
-    <p class="reveal">Every application is reviewed by our team.</p>
-  </div>
-</section>
-<section class="wrap" style="padding-bottom:88px;margin-top:-24px">
-  <ol class="steps4"><li class="reveal"><img src="assets/img/hero-app-phone.jpg" alt="" loading="lazy"><span class="n">01</span><h4>Apply</h4><p>Submit a short form with your portfolio or links. About <i class="ph">[X]</i> minutes.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">02</span><h4>Review</h4><p>Our team reviews your work personally. Reply within <i class="ph">[X]</i> days.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1532622785990-d2c36a76f5a6?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">03</span><h4>Introductory call</h4><p>A conversation about your goals and the work you want to do.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1766039132515-ea88dc3950bd?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">04</span><h4>Your plan</h4><p>Your first brief, exhibition slot or development plan.</p></li></ol>
+  <div class="trio"><article class="trio-box reveal"><img src="https://images.unsplash.com/photo-1562564055-71e051d33c19?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><p class="eyebrow">Terms</p><h3>Clear terms from the start.</h3><p class="trio-lead">No hidden fees. You see the terms before you apply.</p><ul><li><b>No joining fee.</b> Applying and joining are free.</li><li><b>Full ownership.</b> You retain the rights to everything you create.</li><li><b><i class="ph">[X]%</i> commission.</b> Charged only when you are paid. Nothing upfront.</li><li><b>Typical fees.</b> Short brand video <i class="ph">[RANGE]</i>. Design project <i class="ph">[RANGE]</i>. Edit <i class="ph">[RANGE]</i>. Half-day shoot <i class="ph">[RANGE]</i>.</li></ul></article><article class="trio-box reveal"><img src="https://images.unsplash.com/photo-1758691737278-3af15b37af48?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><p class="eyebrow">Support</p><h3>What Seaport provides today.</h3><p class="trio-lead">Practical support, available now.</p><ul><li><b>Mentoring.</b> A structured plan for your practice and your business, with regular reviews.</li><li><b>Client matching.</b> We source briefs from companies and negotiate fees on your behalf.</li><li><b>Exhibition.</b> Exhibition space in shops, malls and venues across Singapore.</li><li><b>Project support.</b> <i class="ph">[EQUIPMENT, MATERIALS, GRANTS OR "COMING LATER"]</i></li></ul></article><article class="trio-box reveal"><img src="assets/img/hero-app-phone.jpg" alt="" loading="lazy"><p class="eyebrow">Process</p><h3>After you apply.</h3><p class="trio-lead">Every application is reviewed by our team.</p><ul><li><b>Apply.</b> Submit a short form with your portfolio or links. About <i class="ph">[X]</i> minutes.</li><li><b>Review.</b> Our team reviews your work personally. Reply within <i class="ph">[X]</i> days.</li><li><b>Introductory call.</b> A conversation about your goals and the work you want to do.</li><li><b>Your plan.</b> Your first brief, exhibition slot or development plan.</li></ul></article></div>
 </section>
 <section class="wrap" style="padding-bottom:88px">
 <div class="tr" id="train" aria-label="Seaport">
