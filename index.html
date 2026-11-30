@@ -43,17 +43,15 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 html,body{margin:0}
 /* Layout: 3D tile-field intro warps into a giant-wordmark landing page with a horizontal work rail, dark creators band, pinned process list, plans and services */
 :root{
   --bg:#dadada; --ink:#141416; --muted:#55575e; --accent:#d2231c; --chip:#141416; --chip-fg:#ecedef; --rule:#c9cbd0; --band:#141416; --band-fg:#ecedef; --band-line:rgba(236,237,239,.09); --sand:#e4e5e8;
-  --poster:"Inter", "Helvetica Neue", Arial, sans-serif;
-  --display:"Inter", "Helvetica Neue", Arial, sans-serif;
-  --mono:"Inter", "Helvetica Neue", Arial, sans-serif;
+  --poster:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121215;--ink:#ececef;--muted:#8d8f96;--accent:#ff4a3f;--chip:#ececef;--chip-fg:#121215;--rule:#33343a;--band:#0a0a0c;--band-line:rgba(236,237,239,.08);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#121215;--ink:#ececef;--muted:#8d8f96;--accent:#ff4a3f;--chip:#ececef;--chip-fg:#121215;--rule:#33343a;--band:#0a0a0c;--band-line:rgba(236,237,239,.08);color-scheme:dark}
@@ -297,13 +295,13 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .sv-cta:has(.sv-bg-mono){background:#0b0b0b}
 /* what we do */
 .wwd{background:var(--bg);color:var(--ink);padding:8px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
-.wwd-h{display:flex;align-items:center;gap:8px;margin:0 0 18px;font:600 13px "Inter",sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}
+.wwd-h{display:flex;align-items:center;gap:8px;margin:0 0 18px;font:600 13px "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}
 .wwd-h i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .wwd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;border-radius:14px;background:#cdcdcd}
 .wwd-grid article{background:#111;color:#f4f4f4;border-radius:10px;padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px}
-.wwd-n{margin:0;display:flex;justify-content:space-between;gap:10px;font:600 12px "Inter",sans-serif;letter-spacing:.06em;color:#9a9a9a}
+.wwd-n{margin:0;display:flex;justify-content:space-between;gap:10px;font:600 12px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#9a9a9a}
 .wwd-n span{color:#f4f4f4;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 10px;letter-spacing:.02em;font-weight:600}
-.wwd-grid h3{margin:6px 0 0;font:800 clamp(24px,2.2vw,32px)/1 "Inter",sans-serif!important;letter-spacing:-.04em!important;text-transform:uppercase;color:#fff}
+.wwd-grid h3{margin:6px 0 0;font:800 clamp(24px,2.2vw,32px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.04em!important;text-transform:uppercase;color:#fff}
 .wwd-grid article>p:last-child{margin:0;font-size:15px;line-height:1.5;color:#cfcfcf}
 .wwd-why{margin-top:28px}
 .wwd-why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -318,7 +316,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 @media (max-width:720px){.bw{flex-direction:column;align-items:flex-start;gap:20px;padding-top:40px}.bw-copy{font-size:15px}}
 .intro-copy{visibility:hidden}
 /* ---------- PD: editorial hero section ---------- */
-.pd{--u:min(calc(100vw / 1440),1.333px);--ink:#111;position:relative;overflow:hidden;background:#dadada;color:var(--ink);font-family:"Inter","Helvetica Neue",Arial,sans-serif}
+.pd{--u:min(calc(100vw / 1440),1.333px);--ink:#111;position:relative;overflow:hidden;background:#dadada;color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 .pd *{box-sizing:border-box}
 .pd p{margin:0}
 .pd-hero{position:relative;height:calc(938*var(--u));width:100%;max-width:calc(1440*var(--u));margin:0 auto}
@@ -332,7 +330,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .pd-btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(8*var(--u));height:calc(46*var(--u));padding:0 calc(22*var(--u));border-radius:999px;background:var(--ink);color:#f4f4f4!important;font-size:calc(14*var(--u));font-weight:600;text-decoration:none;transition:transform .25s ease,background .25s ease}
 .pd-btn:hover{transform:translateY(-1px);background:#000}
 .pd-contact{width:calc(144*var(--u));padding:0}
-.pd-title{position:absolute;left:calc(57*var(--u));top:calc(246*var(--u));margin:0;font-family:"Inter","Helvetica Neue",Arial,sans-serif!important;font-weight:800!important;font-size:calc(70*var(--u));line-height:.86;letter-spacing:-.06em!important;text-transform:uppercase;color:var(--ink)}
+.pd-title{position:absolute;left:calc(57*var(--u));top:calc(246*var(--u));margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:800!important;font-size:calc(70*var(--u));line-height:.86;letter-spacing:-.06em!important;text-transform:uppercase;color:var(--ink)}
 .pd-l{display:block;overflow:hidden;padding-bottom:.04em}
 .pd-l>span{display:inline-block}
 .pd-yr{display:inline-block;vertical-align:top;margin-left:calc(12*var(--u));font-size:calc(18*var(--u));font-weight:600;letter-spacing:0;transform:translateY(calc(12*var(--u)))}
@@ -355,7 +353,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .pd-pc{position:absolute;right:calc(10*var(--u));bottom:calc(10*var(--u));z-index:1;text-align:right;font-size:calc(10.5*var(--u));line-height:1.3;color:#d8d8d8}
 .pd-pc b{display:block;font-size:calc(26*var(--u));font-weight:700;letter-spacing:-.04em;color:#fff;line-height:1.05}
 .pd-pill{position:absolute;right:calc(57*var(--u));top:calc(205*var(--u));z-index:5;display:flex;flex-direction:column;align-items:flex-end}
-.pd-pill-btn{display:flex;align-items:center;gap:calc(10*var(--u));padding:calc(7*var(--u)) calc(14*var(--u)) calc(7*var(--u)) calc(7*var(--u));border:0;border-radius:999px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 calc(14*var(--u)) "Inter",sans-serif;color:#111;cursor:pointer;transition:background .3s ease}
+.pd-pill-btn{display:flex;align-items:center;gap:calc(10*var(--u));padding:calc(7*var(--u)) calc(14*var(--u)) calc(7*var(--u)) calc(7*var(--u));border:0;border-radius:999px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 calc(14*var(--u)) "Helvetica Neue",Helvetica,Arial,sans-serif;color:#111;cursor:pointer;transition:background .3s ease}
 .pd-pill-btn:hover,.pd-pill.open .pd-pill-btn{background:rgba(255,255,255,.85)}
 .pd-pill-btn:focus-visible{outline:2px solid #111;outline-offset:2px}
 .pd-pill-btn i{display:grid;place-items:center;width:calc(28*var(--u));height:calc(28*var(--u));border-radius:50%;background:#111;color:#fff;font-style:normal;font-size:calc(14*var(--u))}
@@ -409,7 +407,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .pd-menu:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
 .pd-nav{display:grid;max-height:0;opacity:0;padding:0 calc(22*var(--u));transition:max-height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease,padding .45s ease;visibility:hidden}
 .pd-plate.open .pd-nav{max-height:calc(320*var(--u));opacity:1;padding-bottom:calc(12*var(--u));visibility:visible}
-.pd-nav a{display:flex;justify-content:space-between;align-items:center;height:calc(58*var(--u));text-shadow:0 1px 8px rgba(0,0,0,.45);border-top:1px solid rgba(255,255,255,.14);color:#fff!important;text-decoration:none;font-family:"Albert Sans",var(--display);font-size:calc(20*var(--u));font-weight:500;letter-spacing:-.01em}
+.pd-nav a{display:flex;justify-content:space-between;align-items:center;height:calc(58*var(--u));text-shadow:0 1px 8px rgba(0,0,0,.45);border-top:1px solid rgba(255,255,255,.14);color:#fff!important;text-decoration:none;font-family:var(--display);font-size:calc(20*var(--u));font-weight:500;letter-spacing:-.01em}
 .pd-nav a span{opacity:.6;transition:transform .3s ease,opacity .3s ease}
 .pd-nav a:hover span,.pd-nav a:focus-visible span{opacity:1;transform:rotate(45deg)}
 .pd-mk{position:absolute;left:calc(338*var(--u));width:calc(764*var(--u));top:calc(864*var(--u));text-align:center;color:#fff;font-size:calc(15*var(--u));font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
@@ -461,7 +459,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 <meta property="og:locale" content="en_SG">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "@id": "https://getseaport.com/#org", "name": "Seaport", "legalName": "Seaport Pte. Ltd.", "url": "https://getseaport.com/", "logo": "https://getseaport.com/assets/seaport/og-image.png", "image": "https://getseaport.com/assets/seaport/og-image.png", "description": "Seaport is an international creative marketing company in Singapore. It brings customers to businesses with conventional and unconventional marketing: TikTok and Instagram creator videos, livestream marketing, and coupon deals handed out in person, with every view, coupon and visit tracked.", "slogan": "Porting your brands", "foundingDate": "2026", "identifier": {"@type": "PropertyValue", "propertyID": "UEN", "value": "202619369N"}, "email": "team@getseaport.com", "telephone": "+65 8498 8225", "address": {"@type": "PostalAddress", "addressLocality": "Singapore", "addressCountry": "SG"}, "areaServed": [{"@type": "Country", "name": "Singapore"}, {"@type": "Place", "name": "Southeast Asia"}, {"@type": "Place", "name": "Worldwide"}], "knowsAbout": ["creator marketing", "influencer marketing", "UGC videos", "TikTok marketing", "Instagram marketing", "livestream marketing", "coupon marketing", "SME marketing in Singapore"], "sameAs": ["https://www.instagram.com/getseaport/", "https://www.facebook.com/profile.php?id=61592977871526"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Seaport services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Creator videos", "description": "Short TikTok and Instagram videos by vetted local and international creators, each with its own offer code. Any video under 1,000 views in 7 days is remade free."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Livestream marketing", "description": "Creators go live on TikTok with your brand on screen and a live offer code."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Coupon deals", "description": "Coupon deals handed out in person that bring new customers to your shop. Free for shops during launch."}}]}}</script>
 <style>/* swipe to creatives */
-.sw-cue{position:fixed;right:0;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px;padding:14px 14px 14px 18px;border-radius:999px 0 0 999px;background:#141416;color:#fff;font:600 13px/1 var(--display,Inter,sans-serif);letter-spacing:.04em;text-decoration:none;transform:none;transition:transform .35s ease,opacity .35s ease;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.sw-cue{position:fixed;right:0;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px;padding:14px 14px 14px 18px;border-radius:999px 0 0 999px;background:#141416;color:#fff;font:600 13px/1 var(--display,"Helvetica Neue",Helvetica,Arial,sans-serif);letter-spacing:.04em;text-decoration:none;transform:none;transition:transform .35s ease,opacity .35s ease;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .sw-cue small{display:block;font-weight:500;font-size:11px;color:#a9a9ae;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 .sw-cue i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#D2231C;font-style:normal;animation:swNudge 1.6s ease-in-out infinite}
 .sw-cue:hover{transform:translateX(-6px)}
@@ -473,7 +471,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .sw-ov{position:fixed;inset:0;z-index:999;background:#141416;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(24px,5vw) 8vh;transform:translateX(100%);transition:transform .55s cubic-bezier(.7,0,.2,1);pointer-events:none}
 .sw-ov.go{transform:none}
 .sw-ov p{margin:0 0 10px;font:600 13px var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#a9a9ae}
-.sw-ov b{font:800 clamp(56px,12vw,190px)/.9 var(--display,Inter,sans-serif);letter-spacing:-.04em}
+.sw-ov b{font:800 clamp(56px,12vw,190px)/.9 var(--display,"Helvetica Neue",Helvetica,Arial,sans-serif);letter-spacing:-.04em}
 @media (max-width:760px){.sw-cue{bottom:92px;padding:10px 10px 10px 14px;background:rgba(20,20,22,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:none}.sw-cue small{display:none}.sw-cue i{background:rgba(210,35,28,.45)}}
 @media (prefers-reduced-motion:reduce){.sw-cue i{animation:none}.sw-ov{transition:none}}
 </style><style>/* creators + creatives live previews beside the studio card */
@@ -507,13 +505,13 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .pd-out:hover .pd-qi::before{opacity:.6}
 @media (prefers-reduced-motion:reduce){.pd-qi img,.pd-qi::before,.pd-qi::after,.pd-arr{animation:none}}
 </style><style>/* creator or creative chooser */
-.who-dlg{border:0;padding:clamp(24px,4vw,40px);border-radius:22px;width:min(720px,calc(100vw - 32px));background:#fff;color:#141416;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:var(--display,Inter,sans-serif)}
+.who-dlg{border:0;padding:clamp(24px,4vw,40px);border-radius:22px;width:min(720px,calc(100vw - 32px));background:#fff;color:#141416;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:var(--display,"Helvetica Neue",Helvetica,Arial,sans-serif)}
 .who-dlg::backdrop{background:rgba(10,10,12,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .who-dlg[open]{animation:whoIn .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes whoIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 .who-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1.5px solid #ddd;background:#fff;font-size:22px;line-height:1;cursor:pointer;color:#141416}
 .who-x:hover{border-color:#141416}
-.who-k{margin:0 0 6px;font:600 12px var(--mono,Inter,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:#D2231C}
+.who-k{margin:0 0 6px;font:600 12px var(--mono,"Helvetica Neue",Helvetica,Arial,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:#D2231C}
 .who-dlg h2{margin:0 0 22px;font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.03em}
 .who-opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .who-o{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:16px;text-decoration:none;color:#141416;border:2px solid transparent;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
