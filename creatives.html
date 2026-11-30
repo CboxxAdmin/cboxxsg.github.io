@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>window.PV=/[?&]preview=1/.test(location.search);if(PV)document.documentElement.classList.add("pv")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Seaport Creatives | A home for creative people</title>
 <meta name="description" content="Seaport Creatives develops creative people in every field, backs their work and connects them with companies that pay.">
@@ -11,7 +12,7 @@
 <style>
 :root{--ink:#000;--ink2:#141414;--paper:#fff;--alt:#ececec;--hi:#ff5a4e;--red:#D2231C;--line:#ccc;--hd:"TASA Orbiter","Inter",sans-serif;--logo:"Oswald","Arial Narrow",Arial,sans-serif;--wrap:1200px;--pad:clamp(16px,3vw,32px);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth}html.pv{scroll-behavior:auto}html.pv .stack{transition:none}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -446,7 +447,7 @@ var CREATIVES = {
   </div></footer>
 
 <script>
-if("scrollRestoration" in history)history.scrollRestoration="manual";scrollTo(0,0);addEventListener("pageshow",function(e){if(e.persisted)location.reload()});
+if(!window.PV&&"scrollRestoration" in history){history.scrollRestoration="manual";scrollTo(0,0)}addEventListener("pageshow",function(e){if(e.persisted)location.reload()});
 </script>
 <script>
 /* builds the page from CREATIVES above (no need to edit) */
@@ -478,7 +479,8 @@ var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var stack=document.getElementById("stack"),imgs=stack?[].slice.call(stack.querySelectorAll("img")):[];
 function ready(){document.body.classList.add("ready")}
 /* intro: wipe through images full screen, then shrink into the hero card */
-if(reduce||!stack){ready()}else{
+if(window.PV&&stack){stack.classList.add("shrink","docked");imgs[0].classList.add("on");ready()}
+else if(reduce||!stack){ready()}else{
   document.documentElement.style.overflow="hidden";
   var i=0;function next(){if(i<imgs.length){imgs[i].classList.add("on");i++;setTimeout(next,i===1?300:230)}else{shrink()}}
   function shrink(){stack.classList.add("shrink");ready();setTimeout(function(){stack.classList.add("docked");document.documentElement.style.overflow="";loop()},850)}
@@ -518,7 +520,7 @@ addEventListener("touchend",function(e){var t=e.changedTouches[0],dx=t.clientX-s
 /* bee cursor: follows the mouse across the whole page, lands on a honeycomb cell on hover */
 (function(){
 var sec=document.getElementById("fields"),bee=document.getElementById("beec"),dot=document.getElementById("beeDot");
-if(!sec||!bee||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+if(!sec||!bee||window.PV||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 var W=34,H=28,x=-100,y=-100,mx=0,my=0,face=1,rot=0,target=null,inside=false,running=false;
 if(fine)document.documentElement.classList.add("bee-cursor");
@@ -563,7 +565,7 @@ const BEE_GLB="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07l
 const WING_TEX="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132814_3a56ac14-47d8-4e49-a163-94234dea5639.png";
 const BEE_PX=64; /* bee size on screen, in pixels */
 const sec=document.querySelector(".comb-full"),canvas=document.getElementById("bee3d");
-if(sec&&canvas&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(hover:hover)").matches){
+if(sec&&canvas&&!window.PV&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(hover:hover)").matches){
   const go=()=>setTimeout(init,300);
   if(document.readyState==="complete")go();else addEventListener("load",go,{once:true});
 }

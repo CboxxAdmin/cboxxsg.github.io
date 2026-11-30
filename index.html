@@ -475,6 +475,20 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .sw-ov b{font:800 clamp(56px,12vw,190px)/.9 var(--display,Inter,sans-serif);letter-spacing:-.04em}
 @media (max-width:760px){.sw-cue{bottom:92px;padding:10px 10px 10px 14px}.sw-cue small{display:none}}
 @media (prefers-reduced-motion:reduce){.sw-cue i{animation:none}.sw-ov{transition:none}}
+</style><style>/* creators + creatives live previews beside the studio card */
+.pd-fly{position:absolute;right:calc((57 + 250 + 20)*var(--u));top:calc(540*var(--u));display:flex;gap:calc(12*var(--u));opacity:0;visibility:hidden;transform:translateX(calc(14*var(--u)));transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;z-index:6}
+.pd-fly::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:calc(24*var(--u))}
+.pd-out:hover+.pd-fly,.pd-fly:hover,.pd-fly.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.pf-box{display:block;width:calc(150*var(--u));color:var(--ink)!important;text-decoration:none}
+.pf-box p{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 calc(10*var(--u))!important;font-size:calc(12.5*var(--u))}
+.pf-box p b{font-size:calc(15*var(--u));font-weight:700}.pf-box p span{color:#555}
+.pf-win{position:relative;height:calc(196*var(--u));border-radius:calc(9*var(--u));overflow:hidden;background:#222;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .3s ease}
+.pf-box:hover .pf-win{transform:translateY(-3px)}
+.pf-win iframe{position:absolute;left:0;top:0;width:390px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.pf-load{position:absolute;inset:0;background:linear-gradient(100deg,#2a2a2a 30%,#3a3a3a 50%,#2a2a2a 70%) 0 0/200% 100%;animation:pfl 1.2s linear infinite;transition:opacity .4s}
+.pf-win.ready .pf-load{opacity:0;pointer-events:none}
+@keyframes pfl{to{background-position:-200% 0}}
+@media (max-width:760px),(hover:none){.pd-fly{display:none}}
 </style></head><body>
 <script>
 /* always open the home page at the top */
@@ -556,7 +570,11 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
           <a class="pd-btn pd-pop-cta" href="contact.html">Join as a founding brand</a>
         </div></div>
       <p class="pd-avail pd-a" style="--d:.4s">Now taking<br><span><i>●</i> founding brands</span></p>
-      <a class="pd-out pd-a" style="--d:.5s" href="creators.html"><p><span>Join us</span><b>Creator studio</b><span>[2026]</span></p><div class="pd-qi"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/9340eb08-877d-4d08-91fb-b70754541d98.webp" alt="" loading="lazy"><span class="pd-arr"><svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="pd-prog"><i></i></i></div></a>
+      <a class="pd-out pd-a" style="--d:.5s" href="creators.html"><p><span>Join us</span><b>Creators &amp; creatives</b><span>[2026]</span></p><div class="pd-qi"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/9340eb08-877d-4d08-91fb-b70754541d98.webp" alt="" loading="lazy"><span class="pd-arr"><svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="pd-prog"><i></i></i></div></a>
+      <div class="pd-fly" id="pdFly">
+        <a class="pf-box" href="creators.html"><p><b>Creators</b><span>↓</span></p><div class="pf-win"><iframe title="Creators page preview" data-src="creators.html?preview=1" data-dir="1" tabindex="-1" aria-hidden="true"></iframe><i class="pf-load"></i></div></a>
+        <a class="pf-box" href="creatives.html"><p><b>Creatives</b><span>↑</span></p><div class="pf-win"><iframe title="Creatives page preview" data-src="creatives.html?preview=1" data-dir="-1" tabindex="-1" aria-hidden="true"></iframe><i class="pf-load"></i></div></a>
+      </div>
     </div>
   </section>
 
@@ -874,4 +892,18 @@ var acc=0,tm;hero.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)<=Ma
 addEventListener("keydown",function(e){if(e.key==="ArrowRight"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!cue.classList.contains("off"))go()});
 addEventListener("pageshow",function(){busy=false;ov.classList.remove("go");hero.style.transform="";vis()});
 })();</script>
+<script>
+/* hover the studio card: two mini live pages scroll by themselves, creators from the top, creatives from the bottom */
+(function(){
+var fly=document.getElementById("pdFly"),card=fly&&fly.previousElementSibling;if(!fly||!card||!matchMedia("(hover:hover) and (min-width:761px)").matches)return;
+var wins=[].slice.call(fly.querySelectorAll(".pf-win")),open=false,raf=0,started=false;
+function size(w){var f=w.querySelector("iframe"),s=w.clientWidth/390;f.style.height=Math.ceil(w.clientHeight/s)+"px";f.style.transform="scale("+s+")"}
+function start(){if(started)return;started=true;wins.forEach(function(w){var f=w.querySelector("iframe");size(w);f.addEventListener("load",function(){w.classList.add("ready");var d=+f.dataset.dir;try{var win=f.contentWindow,max=win.document.documentElement.scrollHeight-win.innerHeight;w._y=d>0?0:max;win.scrollTo(0,w._y)}catch(e){}});f.src=f.dataset.src})}
+function tick(){wins.forEach(function(w){var f=w.querySelector("iframe");if(!w.classList.contains("ready"))return;try{var win=f.contentWindow,max=win.document.documentElement.scrollHeight-win.innerHeight,d=+f.dataset.dir;w._y=(w._y||0)+d*2.2;if(w._y>max)w._y=0;if(w._y<0)w._y=max;win.scrollTo(0,w._y)}catch(e){}});if(open)raf=requestAnimationFrame(tick)}
+function show(){if(open)return;open=true;start();raf=requestAnimationFrame(tick)}
+function hide(){setTimeout(function(){if(!card.matches(":hover")&&!fly.matches(":hover")){open=false;cancelAnimationFrame(raf)}},60)}
+card.addEventListener("mouseenter",show);fly.addEventListener("mouseenter",show);card.addEventListener("mouseleave",hide);fly.addEventListener("mouseleave",hide);
+addEventListener("resize",function(){if(started)wins.forEach(size)});
+})();
+</script>
 </body></html>
