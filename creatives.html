@@ -411,6 +411,10 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 .skip-hint .sk-t{display:none}
 @media (hover:none){.skip-hint .sk-k{display:none}.skip-hint .sk-t{display:inline}}
 .skip-hint.off{opacity:0}
+.card b.go{display:inline-flex;align-items:center;gap:10px}
+.go-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy,#34507a);color:#fff;flex:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.go-ic svg{width:14px;height:14px}
+.card:hover .go-ic,.card:active .go-ic{transform:translateX(4px)}
 </style>
 </head>
 <body>
@@ -593,7 +597,7 @@ var SOC='<em class="soc" aria-hidden="true"><b class="ig"><svg viewBox="0 0 24 2
 var n=C.work.length;function pad(k){return (k<10?"0":"")+k}
 $("work").innerHTML=C.work.map(function(w,i){return '<a class="item" href="'+esc(w.link)+'"><img src="'+src(w.photo,2000)+'" alt="" loading="lazy"><div class="in-wrap"><h3>'+esc(w.title)+'</h3><div class="mid"><img src="'+src(w.small,700)+'" alt="" loading="lazy"><span class="disc cap">Discover more</span></div><p class="cat">'+esc(w.tag)+'</p><div class="count"><span>'+pad(i+1)+' / '+pad(n)+'</span><span>'+esc(w.note)+'</span></div></div></a>'}).join("");
 $("steps").innerHTML=C.steps.map(function(s,i){return '<li class="reveal">'+(s.photo?'<img src="'+src(s.photo,900)+'" alt="" loading="lazy">':'')+'<span class="n">0'+(i+1)+'</span><h4>'+esc(s.name)+'</h4><p>'+esc(s.text)+'</p></li>'}).join("");
-$("who").innerHTML=C.cards.map(function(c){return '<a class="card reveal" href="'+esc(c.link)+'"><p class="eyebrow">'+esc(c.label)+'</p><h4>'+esc(c.title)+'</h4><p>'+esc(c.text)+'</p><b>'+esc(c.button)+' ↗</b></a>'}).join("");
+$("who").innerHTML=C.cards.map(function(c){return '<a class="card reveal" href="'+esc(c.link)+'"><p class="eyebrow">'+esc(c.label)+'</p><h4>'+esc(c.title)+'</h4><p>'+esc(c.text)+'</p><b class="go">'+esc(c.button)+'<i class="go-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></b></a>'}).join("");
 document.title="Seaport "+C.heroWord+" | A home for creative people";
 })(CREATIVES);
 </script>
