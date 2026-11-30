@@ -805,7 +805,7 @@ function surf(cs,x){for(var i=0;i<cs.length;i++){var c=cs[i];
   if(i<cs.length-1){var n=cs[i+1],a=c.r-14,b=n.l+14;if(x>a&&x<b){var u=(x-a)/(b-a);return {y:c.t+(n.t-c.t)*u-H*4*u*(1-u),air:true}}}
   if(x>=c.l-2&&x<=c.r+2)return {y:c.t,air:false}}
  return {y:cs[0].t,air:false}}
-var x=null,bx=0,bv=0,d=1,st="run",tm=0,hx0=0,hx1=0,ang=0,last=0,on=false,raf=0,TOUCH=36,KICK=560,FR=2.3;
+var x=null,bx=0,bv=0,d=1,st="run",tm=0,hx0=0,hx1=0,ang=0,last=0,on=false,raf=0,TOUCH=30,KICK=560,FR=2.3;
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function cls(s){cat.classList.toggle("run",s==="run");cat.classList.toggle("air",s==="air");cat.classList.toggle("play",s==="play")}
 /* the ball only moves when the cat pushes it: push, ball rolls ahead and slows, cat chases, pushes again */
@@ -822,7 +822,7 @@ function frame(now){raf=requestAnimationFrame(frame);var dt=Math.min(.05,(now-(l
   if(st==="run"){
    if(gap>TOUCH){x+=Math.min(V*dt,gap-TOUCH)*d}
    if((bx-x)*d<=TOUCH+.5&&Math.abs(bv)<V){bv=0;st=Math.abs(bx-bEnd)<1?"play":"push";tm=0}}
-  else if(st==="push"){tm+=dt;if(tm>.2){bv=KICK*d;st="run"}}
+  else if(st==="push"){tm+=dt;x+=26*dt*d;if(tm>.22){bv=KICK*d;st="run"}}
   else if(st==="play"){tm+=dt;bx=bEnd+Math.sin(tm*14)*2;if(tm>1.4){bx=bEnd;st="hop";tm=0;hx0=x;hx1=bx+TOUCH*d}}
   else if(st==="hop"){tm+=dt;var u=Math.min(1,tm/.55);x=hx0+(hx1-hx0)*u;if(u>=1){d=-d;st="run"}}
  }else{st="play"}
@@ -833,7 +833,7 @@ function frame(now){raf=requestAnimationFrame(frame);var dt=Math.min(.05,(now-(l
  cls(st==="play"||st==="push"?"play":air?"air":moving?"run":"play");
  flip.style.transform="scaleX("+d+")";
  cat.style.transform="translate("+(x-CW/2)+"px,"+(catY-CH+4)+"px)";
- ball.style.transform="translate("+(bx-BR)+"px,"+(sb.y-2*BR+2)+"px)";spin.setAttribute("transform","rotate("+ang.toFixed(1)+" 12 12)");
+ var sq=st==="push"?1-.18*Math.sin(Math.min(1,tm/.22)*Math.PI):1;ball.style.transform="translate("+(bx-BR)+"px,"+(sb.y-2*BR+2)+"px) scale("+(2-sq).toFixed(3)+","+sq.toFixed(3)+")";ball.style.transformOrigin="50% 100%";spin.setAttribute("transform","rotate("+ang.toFixed(1)+" 12 12)");
 }
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!on){on=true;last=0;raf=requestAnimationFrame(frame)}else if(!e.isIntersecting&&on){on=false;cancelAnimationFrame(raf)}})}).observe(host);
 })();
