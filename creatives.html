@@ -83,6 +83,11 @@ body.ready .up{opacity:1;transform:none}
 .fields.in div{opacity:1;transform:none}
 .fields.in div:nth-child(2){transition-delay:.06s}.fields.in div:nth-child(3){transition-delay:.12s}.fields.in div:nth-child(4){transition-delay:.18s}.fields.in div:nth-child(5){transition-delay:.24s}.fields.in div:nth-child(6){transition-delay:.3s}.fields.in div:nth-child(7){transition-delay:.36s}.fields.in div:nth-child(8){transition-delay:.42s}
 
+.stack.shrink.shape-circle{width:min(48svh,440px);height:min(48svh,440px);border-radius:50%}
+.stack.shrink.shape-arch{border-radius:999px 999px 6px 6px}
+.stack.shrink.shape-ticket{-webkit-mask:radial-gradient(circle at left 50%,transparent 22px,#000 23px) left/51% 100% no-repeat,radial-gradient(circle at right 50%,transparent 22px,#000 23px) right/51% 100% no-repeat;mask:radial-gradient(circle at left 50%,transparent 22px,#000 23px) left/51% 100% no-repeat,radial-gradient(circle at right 50%,transparent 22px,#000 23px) right/51% 100% no-repeat;border-radius:14px}
+.stack.shrink.shape-ticket::after{content:"";position:absolute;left:34px;right:34px;top:50%;border-top:2px dashed rgba(255,255,255,.75);z-index:2}
+.stack.shrink.shape-rectangle{border-radius:4px}
 /* stacked work list */
 .gray{background:var(--alt)}
 .gray .sec{padding-bottom:40px}
@@ -184,34 +189,94 @@ body.ready .up{opacity:1;transform:none}
   </div>
 </header>
 
+<script>
+/* =====================================================================
+   EDIT HERE  ·  Everything on this page comes from this block.
+   Change the words or photos below, save, and push. No other code to touch.
+
+   PHOTOS: use either
+     • an Unsplash photo id, e.g. "1599503613556-0f18b122d281"
+       (from a link like images.unsplash.com/photo-1599503613556-0f18b122d281)
+     • or your own photo: put it in assets/img/creatives/ and write
+       "assets/img/creatives/my-photo.jpg"
+
+   INTRO SHAPE: "rectangle", "circle", "arch" or "ticket"
+   ===================================================================== */
+var CREATIVES = {
+
+  introShape: "ticket",
+
+  heroWord: "Creatives",
+
+  introPhotos: [
+    "1599503613556-0f18b122d281",
+    "1786372546514-1d524effae64",
+    "1595351298020-038700609878",
+    "1766039132515-ea88dc3950bd",
+    "1605721911519-3dfeb3be25e7",
+    "1764013003144-2e367f91c690",
+    "1572044162444-ad60f128bdea"
+  ],
+
+  railFields:   ["Content creation", "Design", "Film and edit", "Art and music"],
+  railLocation: ["Singapore", "Southeast Asia", "Worldwide"],
+
+  heroLine: "A home for creative people, backed and put to work.",
+  heroText: "Seaport brings in creative people from every field. We develop your craft, find backing for your work and connect you with companies that pay, while our marketing team puts that work in front of real customers.",
+  button1: { text: "Apply now",       link: "join-creatives.html#join" },
+  button2: { text: "Hire a creative", link: "hire-creatives.html" },
+
+  aboutLabel: "About Seaport creatives",
+  aboutTitle: "We grow creative people the way incubators grow startups.",
+  fieldsLabel: "Fields we work in",
+  fields: ["Content", "Design", "Film", "Photography", "Illustration", "Fine art", "Music", "Writing"],
+
+  workLabel: "Creative fields",
+  workTitle: "Every kind of creative. One team behind them.",
+  workText:  "Pick your field to see what Seaport does for you, from first brief to steady paid work.",
+  work: [
+    { title: "Content creators", tag: "TikTok and live",  note: "Paid brand briefs",          link: "creators.html",            photo: "1786372546514-1d524effae64", small: "1633410465502-6eaa81fdf5eb" },
+    { title: "Design",           tag: "Brand and print",  note: "Placed with companies",      link: "join-creatives.html#join", photo: "1572044162444-ad60f128bdea", small: "1498075702571-ecb018f3752d" },
+    { title: "Film and edit",    tag: "Short form",       note: "Project and retainer work",  link: "join-creatives.html#join", photo: "1764013003144-2e367f91c690", small: "1780642203579-e95141277cf4" },
+    { title: "Art",              tag: "Showcase",         note: "Exhibitions in real spaces", link: "showcase.html",            photo: "1605721911519-3dfeb3be25e7", small: "1599503613556-0f18b122d281" }
+  ],
+
+  howLabel: "How it works",
+  howTitle: "From first portfolio to paid, backed work.",
+  howText:  "Four steps, and no joining fee. You keep ownership of your work, and Seaport earns only when you get paid.",
+  howTag:   "Seaport creatives",
+  steps: [
+    { name: "Develop",  text: "Feedback, mentoring and a plan for your craft and your business.",            photo: "1506585345028-d9d1525ecb21" },
+    { name: "Back",     text: "Backing for your projects as Seaport grows, so good ideas get made.",         photo: "1727383196205-7205669078f7" },
+    { name: "Place",    text: "Matched with companies for paid projects, retainers and full-time roles.",   photo: "1590486803833-1c5dc8ddd4c8" },
+    { name: "Showcase", text: "Your work shown in real shops, malls and venues across Singapore.",           photo: "1501084817091-a4f3d1d19e07" }
+  ],
+
+  whoLabel: "Who it's for",
+  splitWord: "Seaport",
+  cards: [
+    { label: "For creatives", title: "Make it your career",     text: "Get developed, backed and matched with companies that pay. No joining fee, ever.",          button: "Apply now",       link: "join-creatives.html#join" },
+    { label: "For companies", title: "Hire the right creative", text: "Designers, editors, photographers and creators, for one project or for your team.",        button: "Hire a creative", link: "hire-creatives.html" },
+    { label: "For partners",  title: "Back the talent",         text: "Venues, brands and backers who want to grow Singapore's creative scene with us.",          button: "Get in touch",    link: "contact.html" }
+  ]
+};
+/* ======================= END OF EDIT HERE ============================ */
+</script>
 <main>
 <section class="hero">
-  <div class="hero-top">
-    <div class="stack" id="stack" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1599503613556-0f18b122d281?w=1600&q=72&auto=format&fit=crop" alt="">
-      <img src="https://images.unsplash.com/photo-1786372546514-1d524effae64?w=1600&q=72&auto=format&fit=crop" alt="">
-      <img src="https://images.unsplash.com/photo-1595351298020-038700609878?w=1600&q=72&auto=format&fit=crop" alt="">
-      <img src="https://images.unsplash.com/photo-1766039132515-ea88dc3950bd?w=1600&q=72&auto=format&fit=crop" alt="">
-      <img src="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?w=1600&q=72&auto=format&fit=crop" alt="">
-      <img src="https://images.unsplash.com/photo-1764013003144-2e367f91c690?w=1600&q=72&auto=format&fit=crop" alt="">
-      <img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=1600&q=72&auto=format&fit=crop" alt="">
-    </div>
-  </div>
+  <div class="hero-top"><div class="stack" id="stack" aria-hidden="true"></div></div>
   <div class="wrap">
-    <div class="word-wrap"><h1 class="word">Creatives</h1></div>
+    <div class="word-wrap"><h1 class="word" data-t="heroWord"></h1></div>
     <div class="rails">
-      <div class="rail"><span class="cap up" style="transition-delay:.3s">Content creation</span><span class="cap up" style="transition-delay:.38s">Design</span><span class="cap up" style="transition-delay:.46s">Film and edit</span><span class="cap up" style="transition-delay:.54s">Art and music</span></div>
-      <div class="rail"><span class="cap up" style="transition-delay:.35s;color:#777">Based in</span><span class="cap up" style="transition-delay:.43s">Singapore</span><span class="cap up" style="transition-delay:.51s">Southeast Asia</span><span class="cap up" style="transition-delay:.59s">Worldwide</span></div>
+      <div class="rail" id="railFields"></div>
+      <div class="rail" id="railLoc"></div>
       <div class="rail r"><a class="cap up" style="transition-delay:.4s" href="https://www.instagram.com/getseaport/" target="_blank" rel="noopener">Instagram ↗</a><a class="cap up" style="transition-delay:.48s" href="https://www.facebook.com/profile.php?id=61592977871526" target="_blank" rel="noopener">Facebook ↗</a><span class="cap up" style="transition-delay:.56s;color:#999">TikTok soon</span></div>
     </div>
     <div class="intro">
-      <div class="up" style="transition-delay:.5s"><h5>A home for creative people, backed and put to work.</h5></div>
+      <div class="up" style="transition-delay:.5s"><h5 data-t="heroLine"></h5></div>
       <div>
-        <p class="up" style="transition-delay:.6s">Seaport brings in creative people from every field. We develop your craft, find backing for your work and connect you with companies that pay, while our marketing team puts that work in front of real customers.</p>
-        <div class="row up" style="transition-delay:.7s">
-          <a class="btn" href="join-creatives.html#join"><span class="roll"><span>Apply now</span><span>Apply now</span></span><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          <a class="btn ghost" href="hire-creatives.html"><span class="roll"><span>Hire a creative</span><span>Hire a creative</span></span><span class="dot"></span></a>
-        </div>
+        <p class="up" style="transition-delay:.6s" data-t="heroText"></p>
+        <div class="row up" style="transition-delay:.7s" id="heroBtns"></div>
       </div>
     </div>
   </div>
@@ -219,67 +284,48 @@ body.ready .up{opacity:1;transform:none}
 
 <section class="wrap sec">
   <div class="title-row">
-    <div><p class="eyebrow reveal">About Seaport creatives</p><h2 class="h-big reveal">We grow creative people the way incubators grow startups.</h2></div>
-    <p class="reveal">Fields we work in</p>
+    <div><p class="eyebrow reveal" data-t="aboutLabel"></p><h2 class="h-big reveal" data-t="aboutTitle"></h2></div>
+    <p class="reveal" data-t="fieldsLabel"></p>
   </div>
-  <div class="fields" id="fields">
-    <div>Content</div><div>Design</div><div>Film</div><div>Photography</div><div>Illustration</div><div>Fine art</div><div>Music</div><div>Writing</div>
-  </div>
+  <div class="fields" id="fields"></div>
 </section>
 
 <div class="gray">
   <section class="wrap sec">
     <div class="title-row">
-      <div><p class="eyebrow reveal">Creative fields</p><h2 class="h-big reveal">Every kind of creative. One team behind them.</h2></div>
-      <p class="reveal">Pick your field to see what Seaport does for you, from first brief to steady paid work.</p>
+      <div><p class="eyebrow reveal" data-t="workLabel"></p><h2 class="h-big reveal" data-t="workTitle"></h2></div>
+      <p class="reveal" data-t="workText"></p>
     </div>
   </section>
-  <div class="work" id="work">
-    <a class="item" href="creators.html"><img src="https://images.unsplash.com/photo-1786372546514-1d524effae64?w=2000&q=72&auto=format&fit=crop" alt="" loading="lazy">
-      <div class="in-wrap"><h3>Content<br>creators</h3><div class="mid"><img src="https://images.unsplash.com/photo-1633410465502-6eaa81fdf5eb?w=700&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="disc cap">Discover more</span></div><p class="cat">( TikTok and live )</p><div class="count"><span>01 / 04</span><span>Paid brand briefs</span></div></div></a>
-    <a class="item" href="join-creatives.html#join"><img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=2000&q=72&auto=format&fit=crop" alt="" loading="lazy">
-      <div class="in-wrap"><h3>Design</h3><div class="mid"><img src="https://images.unsplash.com/photo-1498075702571-ecb018f3752d?w=700&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="disc cap">Discover more</span></div><p class="cat">( Brand and print )</p><div class="count"><span>02 / 04</span><span>Placed with companies</span></div></div></a>
-    <a class="item" href="join-creatives.html#join"><img src="https://images.unsplash.com/photo-1764013003144-2e367f91c690?w=2000&q=72&auto=format&fit=crop" alt="" loading="lazy">
-      <div class="in-wrap"><h3>Film and<br>edit</h3><div class="mid"><img src="https://images.unsplash.com/photo-1780642203579-e95141277cf4?w=700&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="disc cap">Discover more</span></div><p class="cat">( Short form )</p><div class="count"><span>03 / 04</span><span>Project and retainer work</span></div></div></a>
-    <a class="item" href="showcase.html"><img src="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?w=2000&q=72&auto=format&fit=crop" alt="" loading="lazy">
-      <div class="in-wrap"><h3>Art</h3><div class="mid"><img src="https://images.unsplash.com/photo-1599503613556-0f18b122d281?w=700&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="disc cap">Discover more</span></div><p class="cat">( Showcase )</p><div class="count"><span>04 / 04</span><span>Exhibitions in real spaces</span></div></div></a>
-  </div>
+  <div class="work" id="work"></div>
 </div>
 
 <section class="wrap sec">
   <div class="title-row">
-    <div><p class="eyebrow reveal">How it works</p><h2 class="h-big reveal">From first portfolio to paid, backed work.</h2></div>
-    <p class="reveal">Four steps, and no joining fee. You keep ownership of your work, and Seaport earns only when you get paid.</p>
+    <div><p class="eyebrow reveal" data-t="howLabel"></p><h2 class="h-big reveal" data-t="howTitle"></h2></div>
+    <p class="reveal" data-t="howText"></p>
   </div>
 </section>
 <div class="how-scroll" id="howScroll">
   <div class="how">
     <div class="how-l">
       <p class="eyebrow">Why grow with us</p>
-      <div class="how-list" id="howList"><p class="on">Develop</p><p>Back</p><p>Place</p><p>Showcase</p></div>
-      <p class="how-desc" id="howDesc">Feedback, mentoring and a plan for your craft and your business.</p>
-      <span class="tag cap">Seaport creatives</span>
+      <div class="how-list" id="howList"></div>
+      <p class="how-desc" id="howDesc"></p>
+      <span class="tag cap" data-t="howTag"></span>
     </div>
-    <div class="how-r" id="howImgs">
-      <img class="on" src="https://images.unsplash.com/photo-1506585345028-d9d1525ecb21?w=1400&q=72&auto=format&fit=crop" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1727383196205-7205669078f7?w=1400&q=72&auto=format&fit=crop" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?w=1400&q=72&auto=format&fit=crop" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1501084817091-a4f3d1d19e07?w=1400&q=72&auto=format&fit=crop" alt="" loading="lazy">
-    </div>
+    <div class="how-r" id="howImgs"></div>
     <i class="how-bar" id="howBar"></i>
   </div>
 </div>
 
 <section class="wrap sec">
-  <p class="center eyebrow reveal" style="justify-content:center">Who it's for</p>
-  <div class="split" id="split" aria-label="Seaport"><span class="a" aria-hidden="true">Seaport</span><span class="b" aria-hidden="true">Seaport</span><span class="c" aria-hidden="true">Seaport</span><span class="f" aria-hidden="true">Seaport</span></div>
-  <div class="who">
-    <a class="card reveal" href="join-creatives.html#join"><p class="eyebrow">For creatives</p><h4>Make it your career</h4><p>Get developed, backed and matched with companies that pay. No joining fee, ever.</p><b>Apply now ↗</b></a>
-    <a class="card reveal" href="hire-creatives.html"><p class="eyebrow">For companies</p><h4>Hire the right creative</h4><p>Designers, editors, photographers and creators, for one project or for your team.</p><b>Hire a creative ↗</b></a>
-    <a class="card reveal" href="contact.html"><p class="eyebrow">For partners</p><h4>Back the talent</h4><p>Venues, brands and backers who want to grow Singapore's creative scene with us.</p><b>Get in touch ↗</b></a>
-  </div>
+  <p class="center eyebrow reveal" style="justify-content:center" data-t="whoLabel"></p>
+  <div class="split" id="split"></div>
+  <div class="who" id="who"></div>
 </section>
 </main>
+
 
 <footer class="foot">
   <div class="wrap">
@@ -298,6 +344,33 @@ body.ready .up{opacity:1;transform:none}
   </div>
 </footer>
 
+<script>
+/* builds the page from CREATIVES above (no need to edit) */
+(function(C){
+function src(v,w){return /\//.test(v)?v:"https://images.unsplash.com/photo-"+v+"?w="+(w||1600)+"&q=72&auto=format&fit=crop"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+document.querySelectorAll("[data-t]").forEach(function(el){var v=C[el.getAttribute("data-t")];if(v!=null)el.textContent=v});
+$("stack").className="stack shape-"+(C.introShape||"rectangle");
+$("stack").innerHTML=C.introPhotos.map(function(v){return '<img src="'+src(v)+'" alt="">'}).join("");
+$("railFields").innerHTML=C.railFields.map(function(t,i){return '<span class="cap up" style="transition-delay:'+(.3+i*.08)+'s">'+esc(t)+'</span>'}).join("");
+$("railLoc").innerHTML='<span class="cap up" style="transition-delay:.35s;color:#777">Based in</span>'+C.railLocation.map(function(t,i){return '<span class="cap up" style="transition-delay:'+(.43+i*.08)+'s">'+esc(t)+'</span>'}).join("");
+var AR='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function roll(t){return '<span class="roll"><span>'+esc(t)+'</span><span>'+esc(t)+'</span></span>'}
+$("heroBtns").innerHTML='<a class="btn" href="'+esc(C.button1.link)+'">'+roll(C.button1.text)+'<span class="ic">'+AR+'</span></a><a class="btn ghost" href="'+esc(C.button2.link)+'">'+roll(C.button2.text)+'<span class="dot"></span></a>';
+$("fields").innerHTML=C.fields.map(function(t){return "<div>"+esc(t)+"</div>"}).join("");
+var n=C.work.length;function pad(k){return (k<10?"0":"")+k}
+$("work").innerHTML=C.work.map(function(w,i){return '<a class="item" href="'+esc(w.link)+'"><img src="'+src(w.photo,2000)+'" alt="" loading="lazy"><div class="in-wrap"><h3>'+esc(w.title)+'</h3><div class="mid"><img src="'+src(w.small,700)+'" alt="" loading="lazy"><span class="disc cap">Discover more</span></div><p class="cat">( '+esc(w.tag)+' )</p><div class="count"><span>'+pad(i+1)+' / '+pad(n)+'</span><span>'+esc(w.note)+'</span></div></div></a>'}).join("");
+$("howList").innerHTML=C.steps.map(function(s,i){return '<p'+(i?'':' class="on"')+'>'+esc(s.name)+'</p>'}).join("");
+$("howImgs").innerHTML=C.steps.map(function(s,i){return '<img'+(i?'':' class="on"')+' src="'+src(s.photo,1400)+'" alt="" loading="lazy">'}).join("");
+$("howDesc").textContent=C.steps[0].text;
+$("howScroll").style.height=(C.steps.length*100+20)+"svh";
+var sw=esc(C.splitWord);$("split").setAttribute("aria-label",C.splitWord);
+$("split").innerHTML=["a","b","c","f"].map(function(k){return '<span class="'+k+'" aria-hidden="true">'+sw+'</span>'}).join("");
+$("who").innerHTML=C.cards.map(function(c){return '<a class="card reveal" href="'+esc(c.link)+'"><p class="eyebrow">'+esc(c.label)+'</p><h4>'+esc(c.title)+'</h4><p>'+esc(c.text)+'</p><b>'+esc(c.button)+' ↗</b></a>'}).join("");
+document.title="Seaport "+C.heroWord+" | A home for creative people";
+})(CREATIVES);
+</script>
 <script>
 (function(){
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -324,7 +397,7 @@ document.querySelectorAll(".reveal").forEach(function(el){el.style.opacity=0;el.
 document.querySelectorAll(".item").forEach(function(el){io.observe(el)});
 /* sticky how-it-works */
 var hs=document.getElementById("howScroll"),hl=[].slice.call(document.querySelectorAll("#howList p")),hi=[].slice.call(document.querySelectorAll("#howImgs img")),hd=document.getElementById("howDesc"),bar=document.getElementById("howBar"),cur=0;
-var D=["Feedback, mentoring and a plan for your craft and your business.","Backing for your projects as Seaport grows, so good ideas get made.","Matched with companies for paid projects, retainers and full-time roles.","Your work shown in real shops, malls and venues across Singapore."];
+var D=CREATIVES.steps.map(function(s){return s.text});
 function how(){var r=hs.getBoundingClientRect(),tot=hs.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot)),k=Math.min(hl.length-1,Math.floor(p*hl.length));bar.style.width=(p*100)+"%";if(k!==cur){hl[cur].classList.remove("on");hi[cur].classList.remove("on");cur=k;hl[k].classList.add("on");hi[k].classList.add("on");hd.textContent=D[k]}}
 addEventListener("scroll",how,{passive:true});how();
 /* footer signup -> email */
