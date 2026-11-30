@@ -903,7 +903,7 @@ if(MOB.matches){intro.remove();main.classList.add("in")}else if(reduce){reveal()
   function frame(t){
     if(!intro.isConnected)return;
     if(warp)speed=Math.min(speed*1.25,90);
-    const pr=Math.min(1,(t-start)/1750),pct=Math.floor(100*pr*pr);if(!warp)speed=2.2+22*pr*pr;count.textContent=String(pct).padStart(3,"0");
+    const pct=Math.min(100,Math.floor((t-start)/17.5));count.textContent=String(pct).padStart(3,"0");
     if(pct>=100&&!done){done=true;go()}
     for(const p of tiles){
       p.z+=speed;
