@@ -500,9 +500,7 @@ var CREATIVES = {
   <div class="wrap">
     <div class="word-wrap"><h1 class="word" data-t="heroWord"></h1></div>
     <div class="rails">
-      <div class="rail" id="railFields"></div>
       <div class="rail" id="railLoc"></div>
-      <div class="rail r"><a class="cap up" style="transition-delay:.4s" href="https://www.instagram.com/getseaport/" target="_blank" rel="noopener">Instagram ↗</a><a class="cap up" style="transition-delay:.48s" href="https://www.facebook.com/profile.php?id=61592977871526" target="_blank" rel="noopener">Facebook ↗</a><span class="cap up" style="transition-delay:.56s;color:#999">TikTok soon</span></div>
     </div>
     <div class="intro">
       <div class="up" style="transition-delay:.5s"><h5 data-t="heroLine"></h5></div>
@@ -525,13 +523,7 @@ var CREATIVES = {
   <div class="work" id="work"></div>
 </div>
 
-<section class="wrap sec">
-  <div class="title-row">
-    <div><p class="eyebrow reveal" data-t="howLabel"></p><h2 class="h-big reveal" data-t="howTitle"></h2></div>
-    <p class="reveal" data-t="howText"></p>
-  </div>
-</section>
-<section class="wrap" style="padding-bottom:88px;margin-top:-24px">
+<section class="wrap" style="padding-block:72px 88px">
   <ol class="steps4" id="steps"></ol>
 </section>
 <section class="wrap" style="padding-block:24px 88px">
@@ -578,7 +570,7 @@ function $(id){return document.getElementById(id)}
 document.querySelectorAll("[data-t]").forEach(function(el){var v=C[el.getAttribute("data-t")];if(v!=null)el.textContent=v});
 $("stack").className="stack shape-"+(C.introShape||"rectangle");
 $("stack").innerHTML=C.introPhotos.map(function(v){return '<img src="'+src(v)+'" alt="">'}).join("");
-$("railFields").innerHTML=C.railFields.map(function(t,i){return '<span class="cap up" style="transition-delay:'+(.3+i*.08)+'s">'+esc(t)+'</span>'}).join("");
+if($("railFields"))$("railFields").innerHTML=C.railFields.map(function(t,i){return '<span class="cap up" style="transition-delay:'+(.3+i*.08)+'s">'+esc(t)+'</span>'}).join("");
 $("railLoc").innerHTML='<span class="cap up" style="transition-delay:.35s;color:#777">Based in</span>'+C.railLocation.map(function(t,i){return '<span class="cap up" style="transition-delay:'+(.43+i*.08)+'s">'+esc(t)+'</span>'}).join("");
 var AR='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function roll(t){return '<span class="roll"><span>'+esc(t)+'</span><span>'+esc(t)+'</span></span>'}
