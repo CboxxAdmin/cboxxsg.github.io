@@ -434,7 +434,10 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .sv-mini h3{margin:0 0 10px;font-family:var(--display);font-weight:500;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.015em}
 .sv-mini>p:not(.sv-tag){margin:0 0 24px;font-size:16px;line-height:1.55;color:#55575e;max-width:44ch}
 .sv-mini .sv-pill{margin-top:auto;align-self:flex-start}
-@media (max-width:860px){.sv-more .wrap{padding-block:72px}.sv-more-grid{grid-template-columns:1fr}.sv-mini{padding:28px 24px}}
+.sv-band.sv-more .sv-band-in{padding-block:96px}
+.sv-band.sv-more h2{color:#fff}.sv-band.sv-more h2 span{color:rgba(255,255,255,.72)}
+.sv-band.sv-more::after{background:linear-gradient(180deg,rgba(10,10,12,.55),rgba(10,10,12,.35) 50%,rgba(10,10,12,.6))}
+@media (max-width:860px){.sv-band.sv-more .sv-band-in{padding-block:64px}.sv-more .wrap{padding-block:72px}.sv-more-grid{grid-template-columns:1fr}.sv-mini{padding:28px 24px}}
 </style>
 
 <style>/* face-safe crops */ img[src*="unsplash"],img[src*="assets/img/creators"]{object-position:50% 25%!important}</style><meta property="og:title" content="Services | TikTok creator videos, livestreams and coupon deals | Seaport">
@@ -526,7 +529,9 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
     </div>
   </div></section>
 
-  <section class="sv-more" id="more" aria-labelledby="moreTitle"><div class="wrap">
+  <section class="sv-band sv-more" id="more" aria-labelledby="moreTitle">
+    <img class="sv-bg" src="https://images.unsplash.com/photo-1500628550463-c8881a54d4d4?w=2000&q=72&auto=format&fit=crop" alt="An artist painting a large wall" loading="lazy">
+    <div class="wrap sv-band-in">
     <h2 id="moreTitle">Also at Seaport. <span>For programmes and spaces.</span></h2>
     <div class="sv-more-grid">
       <article class="sv-mini" id="incubators"><p class="sv-tag">For incubators</p><h3>Incubators and accelerators</h3>
@@ -536,10 +541,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
         <p>We place work by Seaport creatives in shops, malls and venues across Singapore. Your space gets something new, and artists get seen.</p>
         <a class="sv-pill ghost" href="contact.html">Host a showcase<span class="sv-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></article>
     </div>
-  </div></section>
-
-  <section class="sv-band">
-    <img class="sv-bg" src="https://images.unsplash.com/photo-1526139334526-f591a54b477c?w=2000&q=72&auto=format&fit=crop" alt="" loading="lazy">
+    </div>
   </section>
 
   <section class="sv-proc"><div class="wrap">
