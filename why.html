@@ -407,6 +407,12 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 <meta property="og:site_name" content="Seaport">
 <meta property="og:locale" content="en_SG">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "@id": "https://getseaport.com/#org", "name": "Seaport", "legalName": "Seaport Pte. Ltd.", "url": "https://getseaport.com/", "logo": "https://getseaport.com/assets/seaport/og-image.png", "image": "https://getseaport.com/assets/seaport/og-image.png", "description": "Seaport is an international creative marketing company in Singapore. It brings customers to businesses with conventional and unconventional marketing: TikTok and Instagram creator videos, livestream marketing, and coupon deals handed out in person, with every view, coupon and visit tracked.", "slogan": "Porting your brands", "foundingDate": "2026", "identifier": {"@type": "PropertyValue", "propertyID": "UEN", "value": "202619369N"}, "email": "team@getseaport.com", "telephone": "+65 8498 8225", "address": {"@type": "PostalAddress", "addressLocality": "Singapore", "addressCountry": "SG"}, "areaServed": [{"@type": "Country", "name": "Singapore"}, {"@type": "Place", "name": "Southeast Asia"}, {"@type": "Place", "name": "Worldwide"}], "knowsAbout": ["creator marketing", "influencer marketing", "UGC videos", "TikTok marketing", "Instagram marketing", "livestream marketing", "coupon marketing", "SME marketing in Singapore"], "sameAs": ["https://www.instagram.com/getseaport/", "https://www.facebook.com/profile.php?id=61592977871526"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Seaport services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Creator videos", "description": "Short TikTok and Instagram videos by vetted local and international creators, each with its own offer code. Any video under 1,000 views in 7 days is remade free."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Livestream marketing", "description": "Creators go live on TikTok with your brand on screen and a live offer code."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Coupon deals", "description": "Coupon deals handed out in person that bring new customers to your shop. Free for shops during launch."}}]}}</script>
+<style>/* faint skip hint at the bottom of opening animations */
+.skip-hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;font:500 12px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;color:var(--ink,#141416);opacity:.45;pointer-events:none;white-space:nowrap;transition:opacity .3s ease}
+.skip-hint .sk-t{display:none}
+@media (hover:none){.skip-hint .sk-k{display:none}.skip-hint .sk-t{display:inline}}
+.skip-hint.off{opacity:0}
+</style>
 </head><body>
 <script>
 /* always open the home page at the top */
@@ -423,6 +429,7 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
   <div class="hud tl">Seaport</div>
   <div class="hud bl">Creative marketing company · Porting your brands · <button id="skip" type="button">enter →</button></div>
   <div class="hud br" id="count">000</div>
+  <div class="skip-hint" aria-hidden="true"><span class="sk-k">Press Enter or click to skip</span><span class="sk-t">Tap to skip</span></div>
 </div>
 
 <main id="main">
@@ -682,7 +689,7 @@ if(true){intro.remove();main.classList.add("in")}else if(reduce){reveal()}else{
   addEventListener("pointermove",e=>{if(!intro.isConnected)return;const rx=(e.clientY/H()-.5)*-8,ry=(e.clientX/W()-.5)*10;field.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`});
   function go(){if(warp)return;warp=true;setTimeout(reveal,900)}
   intro.addEventListener("click",go);document.getElementById("skip").addEventListener("click",e=>{e.stopPropagation();go()});
-  addEventListener("keydown",e=>{if(intro.isConnected&&(e.key==="Enter"||e.key===" "))go()});
+  addEventListener("keydown",e=>{if(intro.isConnected&&(e.key==="Enter"||e.key===" "||e.key==="Escape")){e.preventDefault();go()}});
   function frame(t){
     if(!intro.isConnected)return;
     if(warp)speed=Math.min(speed*1.12,90);

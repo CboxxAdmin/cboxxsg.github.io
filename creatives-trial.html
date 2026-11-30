@@ -432,6 +432,12 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
  .gray .work .item::before{background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.6))}
 }
 </style>
+<style>/* faint skip hint at the bottom of opening animations */
+.skip-hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;font:500 12px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#fff;opacity:.45;pointer-events:none;white-space:nowrap;transition:opacity .3s ease}
+.skip-hint .sk-t{display:none}
+@media (hover:none){.skip-hint .sk-k{display:none}.skip-hint .sk-t{display:inline}}
+.skip-hint.off{opacity:0}
+</style>
 </head>
 <body>
 <div class="trial-flag"><span>Trial</span> · panel feedback version · yellow boxes = to fill in</div>
@@ -628,10 +634,16 @@ var loopT=0;
 function runIntro(lock){
   clearInterval(loopT);stack.classList.remove("shrink","docked");imgs.forEach(function(im){im.classList.remove("on")});
   if(lock)document.documentElement.style.overflow="hidden";
-  var i=0;function next(){if(i<imgs.length){imgs[i].classList.add("on");i++;setTimeout(next,i===1?300:230)}else{shrink()}}
-  function shrink(){stack.classList.add("shrink");ready();setTimeout(function(){stack.classList.add("docked");if(lock)document.documentElement.style.overflow="";loop()},850)}
+  var i=0,tm=0,shrunk=false,hint=null;
+  if(lock){hint=document.createElement("div");hint.className="skip-hint";hint.setAttribute("aria-hidden","true");hint.innerHTML='<span class="sk-k">Press Enter or click to skip</span><span class="sk-t">Tap to skip</span>';document.body.appendChild(hint)}
+  function next(){if(i<imgs.length){imgs[i].classList.add("on");i++;tm=setTimeout(next,i===1?300:230)}else{shrink()}}
+  function shrink(){if(shrunk)return;shrunk=true;clearTimeout(tm);off();stack.classList.add("shrink");ready();setTimeout(function(){stack.classList.add("docked");if(lock)document.documentElement.style.overflow="";loop()},850)}
+  /* skip: Enter, Space, Escape, click or tap during the intro */
+  function skip(e){if(shrunk)return;if(e&&e.type==="keydown"&&!(e.key==="Enter"||e.key===" "||e.key==="Escape"))return;if(e&&e.preventDefault&&e.type==="keydown")e.preventDefault();imgs.forEach(function(im){im.classList.add("on")});shrink()}
+  function off(){removeEventListener("keydown",skip);removeEventListener("pointerdown",skip);if(hint){hint.classList.add("off");setTimeout(function(){hint&&hint.remove()},400)}}
+  if(lock){addEventListener("keydown",skip);addEventListener("pointerdown",skip)}
   function loop(){var k=imgs.length-1;loopT=setInterval(function(){imgs.forEach(function(im){im.classList.remove("on")});k=(k+1)%imgs.length;imgs[k].classList.add("on");},2600)}
-  setTimeout(next,250);
+  tm=setTimeout(next,250);
 }
 if(reduce||!stack){ready()}
 else if(window.PV){runIntro(false);window.__replayIntro=function(){document.body.classList.remove("ready");void document.body.offsetWidth;runIntro(false)}}

@@ -572,6 +572,12 @@ footer.sf,.sf{--display:"Inter","Helvetica Neue",Arial,sans-serif;--mono:"Inter"
 .who-dlg.pics .who-o.cr em{color:#ff8a80!important}.who-dlg.pics .who-o.ct em{color:#6fe0bd!important}
 .who-dlg.pics .who-o.ct b{color:#ffd76a!important}
 </style><style>/* no label dots */.pd-kick > i{display:none!important}.pd-ch em::before{display:none!important}.pd-eb > i,.pd-avail i{display:none!important}</style>
+<style>/* faint skip hint at the bottom of opening animations */
+.skip-hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;font:500 12px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;color:var(--ink,#141416);opacity:.45;pointer-events:none;white-space:nowrap;transition:opacity .3s ease}
+.skip-hint .sk-t{display:none}
+@media (hover:none){.skip-hint .sk-k{display:none}.skip-hint .sk-t{display:inline}}
+.skip-hint.off{opacity:0}
+</style>
 </head><body>
 <script>
 /* always open the home page at the top */
@@ -588,6 +594,7 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
   <div class="hud tl">Seaport</div>
   <div class="hud bl">Creative marketing company · Porting your brands · <button id="skip" type="button">enter →</button></div>
   <div class="hud br" id="count">000</div>
+  <div class="skip-hint" aria-hidden="true"><span class="sk-k">Press Enter or click to skip</span><span class="sk-t">Tap to skip</span></div>
 </div>
 
 <main id="main">
@@ -892,7 +899,7 @@ if(MOB.matches){intro.remove();main.classList.add("in")}else if(reduce){reveal()
   addEventListener("pointermove",e=>{if(!intro.isConnected)return;const rx=(e.clientY/H()-.5)*-8,ry=(e.clientX/W()-.5)*10;field.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`});
   function go(){if(warp)return;warp=true;setTimeout(reveal,300)}
   intro.addEventListener("click",go);document.getElementById("skip").addEventListener("click",e=>{e.stopPropagation();go()});
-  addEventListener("keydown",e=>{if(intro.isConnected&&(e.key==="Enter"||e.key===" "))go()});
+  addEventListener("keydown",e=>{if(intro.isConnected&&(e.key==="Enter"||e.key===" "||e.key==="Escape")){e.preventDefault();go()}});
   function frame(t){
     if(!intro.isConnected)return;
     if(warp)speed=Math.min(speed*1.25,90);
