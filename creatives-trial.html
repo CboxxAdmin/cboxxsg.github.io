@@ -335,7 +335,6 @@ body{background:var(--cream);color:#24324a}
 .tr{background:transparent}
 
 /* ===== trial version: changes from the 100-artist panel ===== */
-.beec,.bee-dot{display:none!important}
 .fields .hny{display:none!important}.fields>div::after,.fields>div::before{display:none!important}
 .fields>div.lit{filter:drop-shadow(0 10px 14px rgba(70,38,0,.25))!important}
 /* hand-lettered font only for the hero word; every other heading in the clean heading face */
@@ -660,6 +659,162 @@ addEventListener("touchend",function(e){var t=e.changedTouches[0],dx=t.clientX-s
 })();
 </script>
 
+<!-- ===== Parked effects (kept for later) =====
+  Bee cursor + 3D bee and the cat with the ball of yarn are switched off on this page.
+  The code is kept below as type="text/plain" so it never runs.
+  To turn one back on, set it to true in SEAPORT_FX (bottom of the page). -->
+<template id="fxBeeMarkup"><div class="beec" id="beec" aria-hidden="true"><svg viewBox="0 0 40 32">
+  <ellipse class="w" cx="17" cy="7" rx="6" ry="8" fill="#e9f4ff" stroke="#9fb6c9" stroke-width="1" opacity=".85"/>
+  <ellipse class="w w2" cx="24" cy="8" rx="5" ry="7" fill="#e9f4ff" stroke="#9fb6c9" stroke-width="1" opacity=".75"/>
+  <path d="M5 19l-4 1.2 4 1.3z" fill="#2b1d0e"/>
+  <ellipse cx="18" cy="19" rx="12" ry="8.5" fill="#FFC93C" stroke="#2b1d0e" stroke-width="1.6"/>
+  <path d="M13 11.4q-2 7.6 0 15.2M19.5 10.6q-2 8.4 0 16.8" stroke="#2b1d0e" stroke-width="3.4" fill="none"/>
+  <circle cx="31" cy="17" r="6.2" fill="#FFC93C" stroke="#2b1d0e" stroke-width="1.6"/>
+  <circle cx="33" cy="15.6" r="1.7" fill="#2b1d0e"/><circle cx="33.5" cy="15" r=".6" fill="#fff"/>
+  <path d="M31.5 19.6q1.6 1.3 3.2 0" stroke="#2b1d0e" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+  <ellipse cx="29.5" cy="19.5" rx="1.6" ry="1" fill="#FF8C7A" opacity=".8"/>
+  <path d="M30 11q0 -5 -3 -7M33 11.4q2 -5 5 -6" stroke="#2b1d0e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <circle cx="27" cy="4" r="1.2" fill="#2b1d0e"/><circle cx="38" cy="5.4" r="1.2" fill="#2b1d0e"/>
+</svg></div>
+</template>
+<script type="text/plain" data-fx="bee" data-fx-type="text/javascript">
+/* bee cursor: follows the mouse across the whole page, lands on a honeycomb cell on hover */
+(function(){
+var sec=document.getElementById("fields"),bee=document.getElementById("beec"),dot=document.getElementById("beeDot");
+if(!sec||!bee||window.PV||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+var W=34,H=28,x=-100,y=-100,mx=0,my=0,face=1,rot=0,target=null,inside=false,running=false;
+if(fine)document.documentElement.classList.add("bee-cursor");
+function land(c){var s=c.getBoundingClientRect();return{x:s.left+s.width*.5+2,y:s.top+s.height*.5-H*.95}}
+function clearLit(){[].forEach.call(sec.children,function(c){c.classList.remove("lit")})}
+function tick(){
+  var tx,ty;
+  if(target&&!fine){var l=land(target);tx=l.x;ty=l.y}else{tx=mx;ty=my}
+  var k=target?.16:.22,px=x,py=y;
+  x+=(tx-x)*k;y+=(ty-y)*k;
+  var vx=x-px,vy=y-py;
+  if(vx>.6)face=1;else if(vx<-.6)face=-1;
+  var near=Math.abs(tx-x)<1.5&&Math.abs(ty-y)<1.5,landed=fine?!!target:!!(target&&near);
+  var r=landed?0:Math.max(-28,Math.min(28,vy*2.2));rot+=(r-rot)*.25;
+  var bob=Math.sin(performance.now()/(landed?260:220))*.8;
+  bee.style.transform="translate3d("+(x-W/2)+"px,"+(y-H/2+bob)+"px,0) rotate("+rot*face+"deg) scaleX("+face+")";
+  bee.classList.toggle("landed",landed);
+  window.__bee={x:x,y:y,vx:vx,vy:vy,face:face,landed:landed,show:bee.classList.contains("show")};
+  if(landed&&!target.classList.contains("lit")){clearLit();target.classList.add("lit")}
+  if(inside||target)requestAnimationFrame(tick);else running=false;
+}
+function start(){if(!running){running=true;requestAnimationFrame(tick)}}
+if(fine){
+  document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;mx=e.clientX;my=e.clientY;if(dot)dot.style.transform="translate3d("+(mx-3)+"px,"+(my-3)+"px,0)";if(!inside){inside=true;if(x<-50){x=mx;y=my}bee.classList.add("show");dot&&dot.classList.add("show");start()}},{passive:true});
+  document.addEventListener("mouseout",function(e){if(!e.relatedTarget){inside=false;target=null;bee.classList.remove("show");dot&&dot.classList.remove("show");clearLit()}});
+  document.addEventListener("pointerover",function(e){if(e.pointerType!=="mouse")return;var c=e.target.closest&&e.target.closest(".fields > div");if(c!==target){if(target)target.classList.remove("lit");target=c||null}});
+}else{
+  /* touch: tap a cell and the bee flies over to it */
+  sec.addEventListener("click",function(e){var c=e.target.closest(".fields > div");if(!c)return;var r=sec.getBoundingClientRect();if(x<-50||!bee.classList.contains("show")){x=r.left+20;y=r.top+20}if(target)target.classList.remove("lit");target=c;bee.classList.add("show");start()});
+  new IntersectionObserver(function(es){if(!es[0].isIntersecting){target=null;bee.classList.remove("show");clearLit()}}).observe(sec);
+}
+})();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="honeyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset=".5" stop-color="#f6ad12"/><stop offset="1" stop-color="#d98500"/></linearGradient></defs></svg>
+<canvas id="bee3d" aria-hidden="true"></canvas>
+<script type="text/plain" data-fx="bee" data-fx-type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="text/plain" data-fx="bee" data-fx-type="module">
+/* 3D bee: model + procedural wings from the Melli spec, driven by the bee cursor above */
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const BEE_GLB="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132918_e8364d8f-7df2-4788-a725-dec28ec19af8.glb";
+const WING_TEX="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132814_3a56ac14-47d8-4e49-a163-94234dea5639.png";
+const BEE_PX=64; /* bee size on screen, in pixels */
+const sec=document.querySelector(".comb-full"),canvas=document.getElementById("bee3d");
+if(sec&&canvas&&!window.PV&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(hover:hover)").matches){
+  const go=()=>setTimeout(init,300);
+  if(document.readyState==="complete")go();else addEventListener("load",go,{once:true});
+}
+function init(){
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+  const camera=new THREE.PerspectiveCamera(30,1,.1,100);camera.position.set(0,0,10);
+  function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+  resize();addEventListener("resize",resize);
+  scene.add(new THREE.HemisphereLight(0xf2eeff,0x7a62c9,1.3));
+  const d1=new THREE.DirectionalLight(0xfff1d6,2.6);d1.position.set(3,5,6);scene.add(d1);
+  const d2=new THREE.DirectionalLight(0xc8b8ff,2.2);d2.position.set(-5,2,-4);scene.add(d2);
+  const flight=new THREE.Group(),beeRoot=new THREE.Group();flight.add(beeRoot);scene.add(flight);
+  const flaps=[];let loaded=false;
+
+  /* wing texture: black background keyed out, wing brightened */
+  const wcv=document.createElement("canvas");wcv.width=1024;wcv.height=576;
+  const wingTex=new THREE.CanvasTexture(wcv);wingTex.colorSpace=THREE.SRGBColorSpace;
+  const img=new Image();img.crossOrigin="anonymous";
+  img.onload=()=>{const c=wcv.getContext("2d");c.drawImage(img,0,0,1024,576);const d=c.getImageData(0,0,1024,576),p=d.data;
+    for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],l=(r*.3+g*.59+b*.11)/255;
+      p[i+3]=Math.min(1,Math.max(0,(l-.035)*4.2))*255;p[i]=Math.min(255,r*1.5+30);p[i+1]=Math.min(255,g*1.5+30);p[i+2]=Math.min(255,b*1.5+40)}
+    c.putImageData(d,0,0);wingTex.needsUpdate=true};
+  img.src=WING_TEX;
+  function wingGeo(span){const g=new THREE.PlaneGeometry(span,span*9/16);g.translate(span/2-span*.03,0,0);g.rotateX(-Math.PI/2);g.rotateY(-Math.PI/2);return g}
+  function buildSide(anchor,mirror){
+    const side=new THREE.Group();side.position.copy(anchor);if(mirror)side.scale.z=-1;
+    [{span:.72,sweep:-.42,phase:0,lift:.02},{span:.52,sweep:-.95,phase:-.5,lift:-.01}].forEach(w=>{
+      const sweep=new THREE.Group();sweep.rotation.y=w.sweep;sweep.position.y=w.lift;
+      [[0,.95],[.55,.28],[-.55,.28]].forEach(([off,op])=>{
+        const flap=new THREE.Group();
+        const m=new THREE.Mesh(wingGeo(w.span),new THREE.MeshBasicMaterial({map:wingTex,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false,color:0xffffff,blending:THREE.NormalBlending}));
+        m.frustumCulled=false;flap.add(m);sweep.add(flap);flaps.push({g:flap,phase:w.phase+off});
+      });
+      side.add(sweep);
+    });
+    beeRoot.add(side);
+  }
+
+  new GLTFLoader().load(BEE_GLB,gltf=>{
+    const model=gltf.scene;
+    model.traverse(o=>{if(o.isMesh){o.frustumCulled=false;if(o.material)o.material.envMapIntensity=.7}});
+    const holder=new THREE.Group();holder.add(model);model.rotation.set(0,Math.PI/2,0);
+    let box=new THREE.Box3().setFromObject(holder),size=box.getSize(new THREE.Vector3());
+    model.scale.multiplyScalar(1/Math.max(size.x,size.y,size.z));
+    box=new THREE.Box3().setFromObject(holder);model.position.sub(box.getCenter(new THREE.Vector3()));
+    box=new THREE.Box3().setFromObject(holder);
+    beeRoot.add(holder);
+    const anchor=new THREE.Vector3(box.min.x+(box.max.x-box.min.x)*.66,box.max.y*.86,(box.max.z-box.min.z)*.05);
+    buildSide(anchor,false);buildSide(anchor,true);
+    loaded=true;document.body.classList.add("bee3d-ready");
+  },undefined,()=>{/* fall back to the drawn bee */});
+
+  const clock=new THREE.Clock(),D=Math.PI/180;
+  const cur={yaw:20,pitch:0,roll:0,mv:1};
+  const lerpAngle=(a,b,t)=>{const d=((b-a+540)%360)-180;return a+d*t};
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function loop(){
+    requestAnimationFrame(loop);
+    const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,S=window.__bee;
+    const show=loaded&&S&&S.show;canvas.classList.toggle("on",!!show);
+    if(!loaded||!S||(!S.show&&!canvas.classList.contains("on")))return;
+    const halfH=Math.tan(15*D)*camera.position.z,halfW=halfH*camera.aspect;
+    const tyaw=S.landed?115:(S.face>0?25:155);
+    cur.yaw=lerpAngle(cur.yaw,tyaw,1-Math.exp(-dt*6));
+    cur.mv+=((S.landed?0:1)-cur.mv)*(1-Math.exp(-dt*5));
+    const k=1-Math.exp(-dt*8);
+    cur.pitch+=((-clamp(S.vy*1.6,-28,28))-cur.pitch)*k;
+    cur.roll+=((clamp(S.vx*1.2,-30,30)*S.face)-cur.roll)*k;
+    const hover=(Math.sin(t*2.1)*.045+Math.sin(t*3.7)*.015)*cur.mv;
+    const px=S.x,py=S.y-4;
+    const sc=(BEE_PX/innerHeight)*2*halfH;
+    flight.position.set((px/innerWidth*2-1)*halfW,-(py/innerHeight*2-1)*halfH+hover*sc,0);
+    flight.scale.setScalar(sc);
+    flight.rotation.set(0,-cur.yaw*D,0);
+    const pitch=cur.pitch+Math.sin(t*2.1+1)*3*cur.mv,roll=cur.roll+Math.sin(t*1.7)*4*cur.mv;
+    beeRoot.rotation.set(roll*D,0,pitch*D,"YZX");
+    const freq=2*Math.PI*(4+cur.mv*18),amp=.25+cur.mv*.7;
+    for(const f of flaps){const a=Math.sin(t*freq+f.phase);f.g.rotation.x=-.25+a*amp;f.g.rotation.y=a*.18*cur.mv}
+    renderer.render(scene,camera);
+  }
+  loop();
+}
+</script>
 <script>
 /* SEAPORT rolls in from the right pushing the train; the word stops in the middle, the train rolls on out of frame.
    Replays every time the strip scrolls back into view. */
@@ -725,7 +880,7 @@ addEventListener("resize",function(){if(!running)idle()});
 @keyframes cpTail{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
 @keyframes cpBat{from{transform:rotate(10deg)}to{transform:rotate(-70deg)}}
 </style>
-<script>
+<script type="text/plain" data-fx="cat" data-fx-type="text/javascript">
 /* cat + yarn: runs along the top edge of each step photo, leaps the gaps, bats the ball at the end and turns back */
 (function(){
 var list=document.getElementById("steps");if(!list)return;
@@ -799,5 +954,14 @@ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting
 })();
 </script>
 
+<script>
+/* switch for parked effects: true = run it */
+window.SEAPORT_FX={bee:false,cat:false};
+(function(){var fx=window.SEAPORT_FX;
+ if(fx.bee){var t=document.getElementById("fxBeeMarkup");if(t)document.body.appendChild(t.content.cloneNode(true))}
+ [].forEach.call(document.querySelectorAll('script[type="text/plain"][data-fx]'),function(old){if(!fx[old.dataset.fx])return;
+  var n=document.createElement("script");n.type=old.dataset.fxType;n.textContent=old.textContent;old.parentNode.replaceChild(n,old)});
+})();
+</script>
 </body>
 </html>
