@@ -61,7 +61,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--display);overflow-x
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 
 /* ---------- INTRO ---------- */
-#intro{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:hidden;perspective:900px;cursor:pointer;transition:opacity .3s ease}
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:hidden;perspective:900px;cursor:pointer;transition:opacity .7s ease}
 #intro.gone{opacity:0;pointer-events:none}
 #field{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transition:transform .4s ease-out}
 .tile{position:absolute;left:0;top:0;background-size:cover;background-position:center;will-change:transform,opacity;box-shadow:0 6px 24px rgba(0,0,0,.12)}
@@ -886,7 +886,7 @@ addEventListener("load",measure);measure();
 
 /* ---------- intro ---------- */
 const intro=document.getElementById("intro"),main=document.getElementById("main"),field=document.getElementById("field"),count=document.getElementById("count");
-function reveal(){intro.classList.add("gone");main.classList.add("in");setTimeout(()=>intro.remove(),300)}
+function reveal(){intro.classList.add("gone");main.classList.add("in");setTimeout(()=>intro.remove(),800)}
 if(MOB.matches){intro.remove();main.classList.add("in")}else if(reduce){reveal()}else{
   const W=()=>innerWidth,H=()=>innerHeight;
   const tiles=Array.from({length:TILE_IMG.length},(_,i)=>{
@@ -897,13 +897,13 @@ if(MOB.matches){intro.remove();main.classList.add("in")}else if(reduce){reveal()
   });
   let speed=2.2,warp=false,start=performance.now(),done=false;
   addEventListener("pointermove",e=>{if(!intro.isConnected)return;const rx=(e.clientY/H()-.5)*-8,ry=(e.clientX/W()-.5)*10;field.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`});
-  function go(){if(warp)return;warp=true;setTimeout(reveal,450)}
+  function go(){if(warp)return;warp=true;setTimeout(reveal,900)}
   intro.addEventListener("click",go);document.getElementById("skip").addEventListener("click",e=>{e.stopPropagation();go()});
   addEventListener("keydown",e=>{if(intro.isConnected&&(e.key==="Enter"||e.key===" "||e.key==="Escape")){e.preventDefault();go()}});
   function frame(t){
     if(!intro.isConnected)return;
-    if(warp)speed=Math.min(speed*1.25,90);
-    const pct=Math.min(100,Math.floor((t-start)/17.5));count.textContent=String(pct).padStart(3,"0");
+    if(warp)speed=Math.min(speed*1.12,90);
+    const pct=Math.min(100,Math.floor((t-start)/40));count.textContent=String(pct).padStart(3,"0");
     if(pct>=100&&!done){done=true;go()}
     for(const p of tiles){
       p.z+=speed;
