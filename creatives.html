@@ -345,7 +345,8 @@ input,textarea{cursor:text}}
 .fields.hexflower .hc polygon{fill:#f6f6f4;stroke:#141416;stroke-width:4;stroke-linejoin:round;transition:fill .25s ease}
 .fields.hexflower .hc text{font:600 21px var(--hd,"Inter",sans-serif);fill:#141416;text-anchor:middle;letter-spacing:-.01em;pointer-events:none}
 .fields.hexflower .hc{transform-box:fill-box;transform-origin:center;transition:transform .25s ease}
-.fields.hexflower .hc:hover polygon{fill:#fff1c2}
+.fields.hexflower .hc polygon{transition:filter .25s ease}.fields.hexflower .hc:not(.hc-mid):hover polygon{filter:brightness(1.07) saturate(1.25)}
+.fields.hexflower .hc-mid text{fill:#fff;font:700 46px var(--hand,"Amatic SC",sans-serif);letter-spacing:.01em}
 </style>
 </head>
 <body>
@@ -402,7 +403,7 @@ var CREATIVES = {
   fieldsLabel: "Fields we work in",
   /* add  {social:true}  to show the Instagram, Facebook and TikTok badges on a cell */
   fields: [
-    "Design", "Film", "Photography", "Illustration", "Fine art", "Music", "Writing"
+    "Design", "Film & Photography", "Illustration", "Fine art", "Music", "Writing"
   ],
 
   workLabel: "Creative fields",
@@ -549,13 +550,15 @@ var AR='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path
 function roll(t){return '<span class="roll"><span>'+esc(t)+'</span><span>'+esc(t)+'</span></span>'}
 $("heroBtns").innerHTML='<a class="btn" href="'+esc(C.button1.link)+'">'+roll(C.button1.text)+'<span class="ic">'+AR+'</span></a><a class="btn ghost" href="'+esc(C.button2.link)+'">'+roll(C.button2.text)+'<span class="dot"></span></a>';
 var SOC='<em class="soc" aria-hidden="true"><b class="ig"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="16.9" cy="7.1" r="1.3" fill="#fff"/></svg></b><b class="fb"><svg viewBox="0 0 24 24"><path fill="#fff" d="M13.4 20v-6.6h2.3l.4-2.8h-2.7V8.9c0-.8.3-1.4 1.4-1.4h1.4V5c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.2H8.5v2.8h2.3V20z"/></svg></b><b class="tt"><svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M15.6 3.6c.3 2 1.5 3.3 3.5 3.5v2.7c-1.3.1-2.4-.3-3.5-1v5.1c0 3.4-2.9 5.6-6 4.9-3.3-.7-4.5-4.9-2.1-7.3 1-1 2.4-1.5 4-1.3v2.8c-.7-.2-1.6-.1-2.2.5-1.1 1.1-.5 3.1 1.2 3.3 1.3.2 2.4-.7 2.4-2.2V3.6z" transform="translate(-.9 .6)"/><path fill="#FE2C55" d="M15.6 3.6c.3 2 1.5 3.3 3.5 3.5v2.7c-1.3.1-2.4-.3-3.5-1v5.1c0 3.4-2.9 5.6-6 4.9-3.3-.7-4.5-4.9-2.1-7.3 1-1 2.4-1.5 4-1.3v2.8c-.7-.2-1.6-.1-2.2.5-1.1 1.1-.5 3.1 1.2 3.3 1.3.2 2.4-.7 2.4-2.2V3.6z" transform="translate(.9 -.6)"/><path fill="#fff" d="M15.6 3.6c.3 2 1.5 3.3 3.5 3.5v2.7c-1.3.1-2.4-.3-3.5-1v5.1c0 3.4-2.9 5.6-6 4.9-3.3-.7-4.5-4.9-2.1-7.3 1-1 2.4-1.5 4-1.3v2.8c-.7-.2-1.6-.1-2.2.5-1.1 1.1-.5 3.1 1.2 3.3 1.3.2 2.4-.7 2.4-2.2V3.6z"/></svg></b></em>';
-/* fields: a tight honeycomb flower of flat-top hexagons (centre + ring) */
-(function(){var names=C.fields.map(function(f){return typeof f==="string"?f:f.name}),R=100,h=Math.sqrt(3)*R;
+/* fields: a tight honeycomb flower of flat-top hexagons; "Creatives" in the middle, one colour per field around it */
+(function(){var names=["Creatives"].concat(C.fields.map(function(f){return typeof f==="string"?f:f.name})),R=100,h=Math.sqrt(3)*R;
  var pos=[[0,0],[0,-h],[1.5*R,-h/2],[1.5*R,h/2],[0,h],[-1.5*R,h/2],[-1.5*R,-h/2],[3*R,0],[-3*R,0],[1.5*R,-1.5*h],[-1.5*R,1.5*h]];
+ var COL=["#34507a","#ffc2d4","#bfeedd","#d9ceff","#ffe7a3","#bfe3fb","#ffd2b5","#c9f3e5","#ffd1df","#e2d8ff","#fff1c2"];
  var cells=names.slice(0,pos.length).map(function(n,i){var x=pos[i][0],y=pos[i][1],pts=[];for(var k=0;k<6;k++){var a=Math.PI/3*k;pts.push((x+R*Math.cos(a)).toFixed(1)+","+(y+R*Math.sin(a)).toFixed(1))}
-  var words=n.split(" "),t=words.length>1&&n.length>9?'<tspan x="'+x+'" dy="-0.55em">'+esc(words[0])+'</tspan><tspan x="'+x+'" dy="1.15em">'+esc(words.slice(1).join(" "))+'</tspan>':esc(n);
-  return '<g class="hc" style="--d:'+(i*.07)+'s"><polygon points="'+pts.join(" ")+'"/><text x="'+x+'" y="'+y+'" dy=".35em">'+t+'</text></g>'}).join("");
- var xs=pos.slice(0,names.length).map(function(p){return p[0]}),ys=pos.slice(0,names.length).map(function(p){return p[1]}),m=8;
+  var cut=n.indexOf(" & ")>0?n.indexOf(" & ")+2:(n.indexOf(" ")>0&&n.length>9?n.indexOf(" "):-1);
+  var t=cut>0?'<tspan x="'+x+'" dy="-0.55em">'+esc(n.slice(0,cut).trim())+'</tspan><tspan x="'+x+'" dy="1.15em">'+esc(n.slice(cut).trim())+'</tspan>':esc(n);
+  return '<g class="hc'+(i===0?' hc-mid':'')+'" role="listitem"><polygon points="'+pts.join(" ")+'" style="fill:'+COL[i]+'"/><text x="'+x+'" y="'+y+'" dy=".35em">'+t+'</text></g>'}).join("");
+ var used=pos.slice(0,names.length),xs=used.map(function(p){return p[0]}),ys=used.map(function(p){return p[1]}),m=8;
  var x0=Math.min.apply(null,xs)-R-m,x1=Math.max.apply(null,xs)+R+m,y0=Math.min.apply(null,ys)-h/2-m,y1=Math.max.apply(null,ys)+h/2+m;
  var el=$("fields");el.classList.add("hexflower");el.innerHTML='<svg viewBox="'+x0+' '+y0+' '+(x1-x0)+' '+(y1-y0)+'" role="list" aria-label="Fields we work in">'+cells+'</svg>';})();
 var n=C.work.length;function pad(k){return (k<10?"0":"")+k}
