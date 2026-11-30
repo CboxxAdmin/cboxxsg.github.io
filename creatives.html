@@ -421,7 +421,7 @@ var sx=0,sy=0;addEventListener("touchstart",function(e){sx=e.touches[0].clientX;
 addEventListener("touchend",function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(sx<80&&dx>90&&Math.abs(dx)>Math.abs(dy)*1.5)location.href="index.html#creators"},{passive:true});
 })();
 </script>
-<i class="bee-dot" id="beeDot" aria-hidden="true"></i><div class="beec" id="beec" aria-hidden="true"><svg viewBox="0 0 40 32">
+<div class="beec" id="beec" aria-hidden="true"><svg viewBox="0 0 40 32">
   <ellipse class="w" cx="17" cy="7" rx="6" ry="8" fill="#e9f4ff" stroke="#9fb6c9" stroke-width="1" opacity=".85"/>
   <ellipse class="w w2" cx="24" cy="8" rx="5" ry="7" fill="#e9f4ff" stroke="#9fb6c9" stroke-width="1" opacity=".75"/>
   <path d="M5 19l-4 1.2 4 1.3z" fill="#2b1d0e"/>
@@ -446,7 +446,7 @@ function land(c){var s=c.getBoundingClientRect();return{x:s.left+s.width*.5+2,y:
 function clearLit(){[].forEach.call(sec.children,function(c){c.classList.remove("lit")})}
 function tick(){
   var tx,ty;
-  if(target){var l=land(target);tx=l.x;ty=l.y}else{tx=mx+16;ty=my+12}
+  if(target){var l=land(target);tx=l.x;ty=l.y}else{tx=mx;ty=my}
   var k=target?.16:.22,px=x,py=y;
   x+=(tx-x)*k;y+=(ty-y)*k;
   var vx=x-px,vy=y-py;
@@ -462,7 +462,7 @@ function tick(){
 }
 function start(){if(!running){running=true;requestAnimationFrame(tick)}}
 if(fine){
-  document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;mx=e.clientX;my=e.clientY;if(dot)dot.style.transform="translate3d("+(mx-3)+"px,"+(my-3)+"px,0)";if(!inside){inside=true;if(x<-50){x=mx+16;y=my+12}bee.classList.add("show");dot&&dot.classList.add("show");start()}},{passive:true});
+  document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;mx=e.clientX;my=e.clientY;if(dot)dot.style.transform="translate3d("+(mx-3)+"px,"+(my-3)+"px,0)";if(!inside){inside=true;if(x<-50){x=mx;y=my}bee.classList.add("show");dot&&dot.classList.add("show");start()}},{passive:true});
   document.addEventListener("mouseout",function(e){if(!e.relatedTarget){inside=false;target=null;bee.classList.remove("show");dot&&dot.classList.remove("show");clearLit()}});
   document.addEventListener("pointerover",function(e){if(e.pointerType!=="mouse")return;var c=e.target.closest&&e.target.closest(".fields > div");if(c!==target){if(target)target.classList.remove("lit");target=c||null}});
 }else{
