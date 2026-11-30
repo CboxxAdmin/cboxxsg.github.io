@@ -81,30 +81,34 @@ body.ready .up{opacity:1;transform:none}
 .stack.shrink.shape-ticket{-webkit-mask:radial-gradient(circle at left 50%,transparent 22px,#000 23px) left/51% 100% no-repeat,radial-gradient(circle at right 50%,transparent 22px,#000 23px) right/51% 100% no-repeat;mask:radial-gradient(circle at left 50%,transparent 22px,#000 23px) left/51% 100% no-repeat,radial-gradient(circle at right 50%,transparent 22px,#000 23px) right/51% 100% no-repeat;border-radius:14px}
 .stack.shrink.shape-ticket::after{content:"";position:absolute;left:34px;right:34px;top:50%;border-top:2px dashed rgba(255,255,255,.75);z-index:2}
 .stack.shrink.shape-rectangle{border-radius:4px}
-/* honeycomb fields */
-.comb-panel{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(100deg,#ecc457 0%,#e2b232 45%,#c99a0c 100%);padding:clamp(28px,4vw,56px) clamp(16px,3vw,40px);display:flex;justify-content:center}
-.comb-panel::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.28),transparent 60%);pointer-events:none}
-.fields{--hw:clamp(150px,13.5vw,190px);--hh:calc(var(--hw)*1.1547);position:relative;display:grid;grid-template-columns:repeat(9,calc(var(--hw)/2));grid-auto-rows:calc(var(--hh)*.75);padding-bottom:calc(var(--hh)*.25)}
-.fields>div{grid-column:span 2;height:var(--hh);position:relative;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#f6d270,#c98d0a);opacity:0;transform:translateY(30px) scale(.9);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .3s ease}
-.fields>div::before{content:"";position:absolute;inset:6px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='45' viewBox='0 0 26 45'%3E%3Cpath d='M13 0l13 7.5v15L13 30 0 22.5v-15zM13 30v15' fill='none' stroke='%237a4a06' stroke-opacity='.55' stroke-width='1.4'/%3E%3C/svg%3E") 0 0/26px 45px,radial-gradient(circle at 50% 45%,#f9c23c 0%,#eba417 60%,#d48a08 100%);box-shadow:inset 0 0 22px rgba(90,50,0,.45)}
-.fields>div span{position:relative;z-index:1;font:700 clamp(14px,1.25vw,17px)/1.1 var(--hd);letter-spacing:-.01em;color:#2e1c02;background:rgba(255,236,180,.9);padding:6px 12px;border-radius:300px;box-shadow:0 2px 6px rgba(80,45,0,.25);text-align:center}
+/* honeycomb fields: full screen, 4 x 2, bevelled cells */
+.comb-full{position:relative;min-height:100svh;display:flex;align-items:center;background:linear-gradient(100deg,#efcb63 0%,#e3b336 45%,#c4940b 100%);overflow:hidden;padding-block:96px 64px}
+.comb-full::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 0% 0%,rgba(255,255,255,.3),transparent 60%),radial-gradient(70% 70% at 100% 100%,rgba(90,50,0,.25),transparent 60%);pointer-events:none}
+.comb-full .wrap{position:relative;width:100%;max-width:1400px;container-type:inline-size}
+.comb-full .title-row{margin-bottom:28px}
+.comb-full .eyebrow,.comb-full .title-row p{color:#4a2e03}.comb-full .eyebrow::before{background:#4a2e03}
+.comb-full .h-big{color:#241500}
+.fields{--g:12px;--hw:min(calc((100cqw - 3*var(--g))/4.5),calc((100svh - 330px)/2.05),300px);--hh:calc(var(--hw)*1.1547);position:relative;width:100%;display:grid;justify-content:center;grid-template-columns:repeat(9,calc((var(--hw) + var(--g))/2));grid-auto-rows:calc(var(--hh)*.75 + var(--g)*.6);padding-bottom:calc(var(--hh)*.25)}
+.fields>div{grid-column:span 2;width:var(--hw);height:var(--hh);justify-self:center;position:relative;display:grid;place-items:center;filter:drop-shadow(0 14px 14px rgba(70,38,0,.35)) drop-shadow(0 3px 3px rgba(70,38,0,.3));opacity:0;transition:opacity .9s ease,filter .3s ease}
+.fields.in>div{opacity:1}
+.fields .hx{position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(135deg,#ffe596 0%,#f2c24a 30%,#d69a14 62%,#9c6400 100%)}
+.fields .hx::before{content:"";position:absolute;inset:7%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(315deg,#ffe28a 0%,#e9b02e 40%,#b67a05 100%)}
+.fields .hx::after{content:"";position:absolute;inset:10.5%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,rgba(80,40,0,.55) 0%,rgba(80,40,0,0) 38%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='38.1' viewBox='0 0 22 38.1'%3E%3Cpath d='M11 0l11 6.35v12.7L11 25.4 0 19.05V6.35zM11 25.4v12.7' fill='none' stroke='%236a3d02' stroke-opacity='.6' stroke-width='1.3'/%3E%3C/svg%3E") 0 0/22px 38.1px,radial-gradient(circle at 55% 60%,#f7bd34 0%,#e59a12 60%,#c27c04 100%)}
+.fields>div span{position:relative;z-index:1;font:700 clamp(13px,1.2vw,17px)/1.1 var(--hd);letter-spacing:-.01em;color:#2a1800;background:linear-gradient(#fff4d1,#f5dc98);padding:7px 14px;border-radius:300px;box-shadow:0 2px 0 #b98418,0 4px 10px rgba(70,38,0,.3);text-align:center;white-space:nowrap}
 .fields>div:nth-child(8n+1){grid-column:1/span 2}.fields>div:nth-child(8n+2){grid-column:3/span 2}.fields>div:nth-child(8n+3){grid-column:5/span 2}.fields>div:nth-child(8n+4){grid-column:7/span 2}
 .fields>div:nth-child(8n+5){grid-column:2/span 2}.fields>div:nth-child(8n+6){grid-column:4/span 2}.fields>div:nth-child(8n+7){grid-column:6/span 2}.fields>div:nth-child(8n){grid-column:8/span 2}
-.fields>div{margin:0 3px}
-.fields.in>div{opacity:1;transform:none}
-.fields.in>div:nth-child(2){transition-delay:.05s}.fields.in>div:nth-child(3){transition-delay:.1s}.fields.in>div:nth-child(4){transition-delay:.15s}.fields.in>div:nth-child(5){transition-delay:.2s}.fields.in>div:nth-child(6){transition-delay:.25s}.fields.in>div:nth-child(7){transition-delay:.3s}.fields.in>div:nth-child(8){transition-delay:.35s}
-.fields>div.lit{filter:brightness(1.12) saturate(1.1)}
-.fields>div.lit span{background:#fff}
-@media (max-width:760px){
- .fields{--hw:min(170px,calc((100vw - 2*var(--pad) - 40px)/2.6));grid-template-columns:repeat(5,calc(var(--hw)/2))}
- .fields>div:nth-child(4n+1){grid-column:1/span 2}.fields>div:nth-child(4n+2){grid-column:3/span 2}.fields>div:nth-child(4n+3){grid-column:2/span 2}.fields>div:nth-child(4n){grid-column:4/span 2}
-}
+.fields>div.lit{filter:drop-shadow(0 18px 18px rgba(70,38,0,.4)) drop-shadow(0 3px 3px rgba(70,38,0,.3)) brightness(1.08)}
+@media (max-width:760px){.comb-full{min-height:auto;padding-block:72px 40px}.fields{--g:6px;--hw:calc((100cqw - 3*var(--g))/4.5)}.fields>div span{font-size:10.5px;padding:4px 7px}}
 /* bee cursor */
+#bee3d{position:fixed;inset:0;width:100%;height:100%;z-index:79;pointer-events:none;opacity:0;transition:opacity .3s ease}
+#bee3d.on{opacity:1}
+body.bee3d-ready .beec svg{opacity:0}
+
 .fields.bee-on,.fields.bee-on *{cursor:none}
 .beec{position:fixed;left:0;top:0;width:34px;height:28px;z-index:80;pointer-events:none;opacity:0;transition:opacity .25s ease;will-change:transform}
 .beec.show{opacity:1}
 .beec svg{width:100%;height:100%;overflow:visible}
-.beec .w{transform-box:fill-box;transform-origin:50% 100%;animation:flap .06s linear infinite alternate}
+.beec .w{transform-box:fill-box;transform-origin:50% 100%;animation:flap .09s linear infinite alternate}
 .beec .w2{animation-delay:.03s}
 .beec.landed .w{animation-duration:.5s}
 @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
@@ -309,13 +313,13 @@ var CREATIVES = {
   </div>
 </section>
 
-<section class="wrap sec">
+<section class="comb-full"><div class="wrap">
   <div class="title-row">
     <div><p class="eyebrow reveal" data-t="aboutLabel"></p><h2 class="h-big reveal" data-t="aboutTitle"></h2></div>
     <p class="reveal" data-t="fieldsLabel"></p>
   </div>
-  <div class="comb-panel"><div class="fields" id="fields"></div></div>
-</section>
+  <div class="fields" id="fields"></div>
+</div></section>
 
 <div class="gray">
   <section class="wrap sec">
@@ -374,7 +378,7 @@ $("railLoc").innerHTML='<span class="cap up" style="transition-delay:.35s;color:
 var AR='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function roll(t){return '<span class="roll"><span>'+esc(t)+'</span><span>'+esc(t)+'</span></span>'}
 $("heroBtns").innerHTML='<a class="btn" href="'+esc(C.button1.link)+'">'+roll(C.button1.text)+'<span class="ic">'+AR+'</span></a><a class="btn ghost" href="'+esc(C.button2.link)+'">'+roll(C.button2.text)+'<span class="dot"></span></a>';
-$("fields").innerHTML=C.fields.map(function(t){return '<div><span>'+esc(t)+'</span></div>'}).join("");
+$("fields").innerHTML=C.fields.map(function(t){return '<div><i class="hx"></i><span>'+esc(t)+'</span></div>'}).join("");
 var n=C.work.length;function pad(k){return (k<10?"0":"")+k}
 $("work").innerHTML=C.work.map(function(w,i){return '<a class="item" href="'+esc(w.link)+'"><img src="'+src(w.photo,2000)+'" alt="" loading="lazy"><div class="in-wrap"><h3>'+esc(w.title)+'</h3><div class="mid"><img src="'+src(w.small,700)+'" alt="" loading="lazy"><span class="disc cap">Discover more</span></div><p class="cat">( '+esc(w.tag)+' )</p><div class="count"><span>'+pad(i+1)+' / '+pad(n)+'</span><span>'+esc(w.note)+'</span></div></div></a>'}).join("");
 $("steps").innerHTML=C.steps.map(function(s,i){return '<li class="reveal">'+(s.photo?'<img src="'+src(s.photo,900)+'" alt="" loading="lazy">':'')+'<span class="n">0'+(i+1)+'</span><h4>'+esc(s.name)+'</h4><p>'+esc(s.text)+'</p></li>'}).join("");
@@ -444,9 +448,9 @@ function tick(){
   if(vx>.6)face=1;else if(vx<-.6)face=-1;
   var near=Math.abs(tx-x)<1.5&&Math.abs(ty-y)<1.5;
   var r=target&&near?0:Math.max(-28,Math.min(28,vy*2.2));rot+=(r-rot)*.25;
-  var bob=target&&near?Math.sin(performance.now()/260)*.8:Math.sin(performance.now()/120)*1.4;
+  var bob=target&&near?Math.sin(performance.now()/260)*.8:Math.sin(performance.now()/220)*.8;
   bee.style.transform="translate3d("+(x-W/2)+"px,"+(y-H/2+bob)+"px,0) rotate("+rot*face+"deg) scaleX("+face+")";
-  bee.classList.toggle("landed",!!(target&&near));
+  bee.classList.toggle("landed",!!(target&&near));window.__bee={x:x,y:y,vx:vx,vy:vy,face:face,landed:!!(target&&near),show:bee.classList.contains("show")};
   if(target&&near&&!target.classList.contains("lit")){[].forEach.call(sec.children,function(c){c.classList.remove("lit")});target.classList.add("lit")}
   if(inside||target)requestAnimationFrame(tick);else running=false;
 }
@@ -459,6 +463,105 @@ sec.addEventListener("pointerout",function(e){if(e.pointerType!=="mouse")return;
 sec.addEventListener("click",function(e){if(matchMedia("(hover:hover)").matches)return;var c=e.target.closest(".fields > div");if(!c)return;var r=sec.getBoundingClientRect();if(x<-50||!bee.classList.contains("show")){x=r.left+20;y=r.top+20}if(target)target.classList.remove("lit");target=c;bee.classList.add("show");start()});
 new IntersectionObserver(function(es){if(!es[0].isIntersecting&&!inside){target=null;bee.classList.remove("show");[].forEach.call(sec.children,function(c){c.classList.remove("lit")})}}).observe(sec);
 })();
+</script>
+<canvas id="bee3d" aria-hidden="true"></canvas>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+/* 3D bee: model + procedural wings from the Melli spec, driven by the bee cursor above */
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const BEE_GLB="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132918_e8364d8f-7df2-4788-a725-dec28ec19af8.glb";
+const WING_TEX="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132814_3a56ac14-47d8-4e49-a163-94234dea5639.png";
+const BEE_PX=64; /* bee size on screen, in pixels */
+const sec=document.querySelector(".comb-full"),canvas=document.getElementById("bee3d");
+if(sec&&canvas&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(hover:hover)").matches){
+  let started=false;
+  new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;init()}},{rootMargin:"800px 0px"}).observe(sec);
+}
+function init(){
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+  const camera=new THREE.PerspectiveCamera(30,1,.1,100);camera.position.set(0,0,10);
+  function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+  resize();addEventListener("resize",resize);
+  scene.add(new THREE.HemisphereLight(0xf2eeff,0x7a62c9,1.3));
+  const d1=new THREE.DirectionalLight(0xfff1d6,2.6);d1.position.set(3,5,6);scene.add(d1);
+  const d2=new THREE.DirectionalLight(0xc8b8ff,2.2);d2.position.set(-5,2,-4);scene.add(d2);
+  const flight=new THREE.Group(),beeRoot=new THREE.Group();flight.add(beeRoot);scene.add(flight);
+  const flaps=[];let loaded=false;
+
+  /* wing texture: black background keyed out, wing brightened */
+  const wcv=document.createElement("canvas");wcv.width=1024;wcv.height=576;
+  const wingTex=new THREE.CanvasTexture(wcv);wingTex.colorSpace=THREE.SRGBColorSpace;
+  const img=new Image();img.crossOrigin="anonymous";
+  img.onload=()=>{const c=wcv.getContext("2d");c.drawImage(img,0,0,1024,576);const d=c.getImageData(0,0,1024,576),p=d.data;
+    for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],l=(r*.3+g*.59+b*.11)/255;
+      p[i+3]=Math.min(1,Math.max(0,(l-.035)*4.2))*255;p[i]=Math.min(255,r*1.5+30);p[i+1]=Math.min(255,g*1.5+30);p[i+2]=Math.min(255,b*1.5+40)}
+    c.putImageData(d,0,0);wingTex.needsUpdate=true};
+  img.src=WING_TEX;
+  function wingGeo(span){const g=new THREE.PlaneGeometry(span,span*9/16);g.translate(span/2-span*.03,0,0);g.rotateX(-Math.PI/2);g.rotateY(-Math.PI/2);return g}
+  function buildSide(anchor,mirror){
+    const side=new THREE.Group();side.position.copy(anchor);if(mirror)side.scale.z=-1;
+    [{span:.72,sweep:-.42,phase:0,lift:.02},{span:.52,sweep:-.95,phase:-.5,lift:-.01}].forEach(w=>{
+      const sweep=new THREE.Group();sweep.rotation.y=w.sweep;sweep.position.y=w.lift;
+      [[0,.95],[.55,.28],[-.55,.28]].forEach(([off,op])=>{
+        const flap=new THREE.Group();
+        const m=new THREE.Mesh(wingGeo(w.span),new THREE.MeshBasicMaterial({map:wingTex,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false,color:0xffffff,blending:THREE.NormalBlending}));
+        m.frustumCulled=false;flap.add(m);sweep.add(flap);flaps.push({g:flap,phase:w.phase+off});
+      });
+      side.add(sweep);
+    });
+    beeRoot.add(side);
+  }
+
+  new GLTFLoader().load(BEE_GLB,gltf=>{
+    const model=gltf.scene;
+    model.traverse(o=>{if(o.isMesh){o.frustumCulled=false;if(o.material)o.material.envMapIntensity=.7}});
+    const holder=new THREE.Group();holder.add(model);model.rotation.set(0,Math.PI/2,0);
+    let box=new THREE.Box3().setFromObject(holder),size=box.getSize(new THREE.Vector3());
+    model.scale.multiplyScalar(1/Math.max(size.x,size.y,size.z));
+    box=new THREE.Box3().setFromObject(holder);model.position.sub(box.getCenter(new THREE.Vector3()));
+    box=new THREE.Box3().setFromObject(holder);
+    beeRoot.add(holder);
+    const anchor=new THREE.Vector3(box.min.x+(box.max.x-box.min.x)*.66,box.max.y*.86,(box.max.z-box.min.z)*.05);
+    buildSide(anchor,false);buildSide(anchor,true);
+    loaded=true;document.body.classList.add("bee3d-ready");
+  },undefined,()=>{/* fall back to the drawn bee */});
+
+  const clock=new THREE.Clock(),D=Math.PI/180;
+  const cur={yaw:20,pitch:0,roll:0,mv:1};
+  const lerpAngle=(a,b,t)=>{const d=((b-a+540)%360)-180;return a+d*t};
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function loop(){
+    requestAnimationFrame(loop);
+    const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,S=window.__bee;
+    const show=loaded&&S&&S.show;canvas.classList.toggle("on",!!show);
+    if(!loaded||!S||(!S.show&&!canvas.classList.contains("on")))return;
+    const halfH=Math.tan(15*D)*camera.position.z,halfW=halfH*camera.aspect;
+    const tyaw=S.landed?115:(S.face>0?25:155);
+    cur.yaw=lerpAngle(cur.yaw,tyaw,1-Math.exp(-dt*6));
+    cur.mv+=((S.landed?0:1)-cur.mv)*(1-Math.exp(-dt*5));
+    const k=1-Math.exp(-dt*8);
+    cur.pitch+=((-clamp(S.vy*1.6,-28,28))-cur.pitch)*k;
+    cur.roll+=((clamp(S.vx*1.2,-30,30)*S.face)-cur.roll)*k;
+    const hover=(Math.sin(t*2.1)*.045+Math.sin(t*3.7)*.015)*cur.mv;
+    const px=S.x,py=S.y-(S.landed?14:4);
+    const sc=(BEE_PX/innerHeight)*2*halfH;
+    flight.position.set((px/innerWidth*2-1)*halfW,-(py/innerHeight*2-1)*halfH+hover*sc,0);
+    flight.scale.setScalar(sc);
+    flight.rotation.set(0,-cur.yaw*D,0);
+    const pitch=cur.pitch+Math.sin(t*2.1+1)*3*cur.mv,roll=cur.roll+Math.sin(t*1.7)*4*cur.mv;
+    beeRoot.rotation.set(roll*D,0,pitch*D,"YZX");
+    const freq=2*Math.PI*(4+cur.mv*18),amp=.25+cur.mv*.7;
+    for(const f of flaps){const a=Math.sin(t*freq+f.phase);f.g.rotation.x=-.25+a*amp;f.g.rotation.y=a*.18*cur.mv}
+    renderer.render(scene,camera);
+  }
+  loop();
+}
 </script>
 </body>
 </html>
