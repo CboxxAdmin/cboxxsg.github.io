@@ -573,7 +573,7 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
       <a class="pd-out pd-a" style="--d:.5s" href="creators.html"><p><span>Join us</span><b>Creators &amp; creatives</b><span>[2026]</span></p><div class="pd-qi"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/9340eb08-877d-4d08-91fb-b70754541d98.webp" alt="" loading="lazy"><span class="pd-arr"><svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="pd-prog"><i></i></i></div></a>
       <div class="pd-fly" id="pdFly">
         <a class="pf-box" href="creators.html"><p><b>Creators</b><span>↓</span></p><div class="pf-win"><iframe title="Creators page preview" data-src="creators.html?preview=1" data-dir="1" tabindex="-1" aria-hidden="true"></iframe><i class="pf-load"></i></div></a>
-        <a class="pf-box" href="creatives.html"><p><b>Creatives</b><span>↑</span></p><div class="pf-win"><iframe title="Creatives page preview" data-src="creatives.html?preview=1" data-dir="-1" tabindex="-1" aria-hidden="true"></iframe><i class="pf-load"></i></div></a>
+        <a class="pf-box" href="creatives.html"><p><b>Creatives</b><span>↓</span></p><div class="pf-win"><iframe title="Creatives page preview" data-src="creatives.html?preview=1" data-dir="1" tabindex="-1" aria-hidden="true"></iframe><i class="pf-load"></i></div></a>
       </div>
     </div>
   </section>
@@ -898,7 +898,7 @@ addEventListener("pageshow",function(){busy=false;ov.classList.remove("go");hero
 var fly=document.getElementById("pdFly"),card=fly&&fly.previousElementSibling;if(!fly||!card||!matchMedia("(hover:hover) and (min-width:761px)").matches)return;
 var wins=[].slice.call(fly.querySelectorAll(".pf-win")),open=false,raf=0,started=false;
 function size(w){var f=w.querySelector("iframe"),s=w.clientWidth/390;f.style.height=Math.ceil(w.clientHeight/s)+"px";f.style.transform="scale("+s+")"}
-function prep(w){var f=w.querySelector("iframe"),d=+f.dataset.dir;try{var win=f.contentWindow,max=win.document.documentElement.scrollHeight-win.innerHeight;w._y=d>0?0:max;win.scrollTo(0,w._y);w._hold=performance.now()+(d>0?2800:700);w._end=false}catch(e){}}
+function prep(w){var f=w.querySelector("iframe"),d=+f.dataset.dir;try{var win=f.contentWindow,max=win.document.documentElement.scrollHeight-win.innerHeight;w._y=d>0?0:max;win.scrollTo(0,w._y);w._hold=performance.now()+(/creatives/.test(f.dataset.src)?3600:2800);w._end=false}catch(e){}}
 function start(){if(started)return;started=true;wins.forEach(function(w){var f=w.querySelector("iframe");size(w);f.addEventListener("load",function(){w.classList.add("ready");prep(w)});f.src=f.dataset.src})}
 function reload(w){var f=w.querySelector("iframe");w._hold=Infinity;try{f.contentWindow.location.reload()}catch(e){f.src=f.dataset.src}}
 function tick(now){wins.forEach(function(w){var f=w.querySelector("iframe");if(!w.classList.contains("ready")||now<w._hold)return;
