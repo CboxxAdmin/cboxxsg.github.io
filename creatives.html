@@ -393,6 +393,7 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 @media (max-width:900px){.comb-grid{grid-template-columns:1fr}}
 </style>
 <style>/* no label dots */.eyebrow::before{display:none!important}.btn .dot{display:none!important}</style>
+<style>.item .cat{font:700 clamp(13px,1.1vw,15px)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:.14em;text-transform:uppercase}</style>
 </head>
 <body>
 
@@ -572,7 +573,7 @@ var SOC='<em class="soc" aria-hidden="true"><b class="ig"><svg viewBox="0 0 24 2
  var x0=Math.min.apply(null,xs)-R-m,x1=Math.max.apply(null,xs)+R+m,y0=Math.min.apply(null,ys)-h/2-m,y1=Math.max.apply(null,ys)+h/2+m;
  var el=$("fields");el.classList.add("hexflower");el.innerHTML='<svg viewBox="'+x0+' '+y0+' '+(x1-x0)+' '+(y1-y0)+'" role="list" aria-label="Fields we work in">'+cells+'</svg>';})();
 var n=C.work.length;function pad(k){return (k<10?"0":"")+k}
-$("work").innerHTML=C.work.map(function(w,i){return '<a class="item" href="'+esc(w.link)+'"><img src="'+src(w.photo,2000)+'" alt="" loading="lazy"><div class="in-wrap"><h3>'+esc(w.title)+'</h3><div class="mid"><img src="'+src(w.small,700)+'" alt="" loading="lazy"><span class="disc cap">Discover more</span></div><p class="cat">( '+esc(w.tag)+' )</p><div class="count"><span>'+pad(i+1)+' / '+pad(n)+'</span><span>'+esc(w.note)+'</span></div></div></a>'}).join("");
+$("work").innerHTML=C.work.map(function(w,i){return '<a class="item" href="'+esc(w.link)+'"><img src="'+src(w.photo,2000)+'" alt="" loading="lazy"><div class="in-wrap"><h3>'+esc(w.title)+'</h3><div class="mid"><img src="'+src(w.small,700)+'" alt="" loading="lazy"><span class="disc cap">Discover more</span></div><p class="cat">'+esc(w.tag)+'</p><div class="count"><span>'+pad(i+1)+' / '+pad(n)+'</span><span>'+esc(w.note)+'</span></div></div></a>'}).join("");
 $("steps").innerHTML=C.steps.map(function(s,i){return '<li class="reveal">'+(s.photo?'<img src="'+src(s.photo,900)+'" alt="" loading="lazy">':'')+'<span class="n">0'+(i+1)+'</span><h4>'+esc(s.name)+'</h4><p>'+esc(s.text)+'</p></li>'}).join("");
 $("who").innerHTML=C.cards.map(function(c){return '<a class="card reveal" href="'+esc(c.link)+'"><p class="eyebrow">'+esc(c.label)+'</p><h4>'+esc(c.title)+'</h4><p>'+esc(c.text)+'</p><b>'+esc(c.button)+' ↗</b></a>'}).join("");
 document.title="Seaport "+C.heroWord+" | A home for creative people";
