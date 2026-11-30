@@ -549,7 +549,7 @@ function init(){
     cur.pitch+=((-clamp(S.vy*1.6,-28,28))-cur.pitch)*k;
     cur.roll+=((clamp(S.vx*1.2,-30,30)*S.face)-cur.roll)*k;
     const hover=(Math.sin(t*2.1)*.045+Math.sin(t*3.7)*.015)*cur.mv;
-    const px=S.x,py=S.y-(S.landed?14:4);
+    const px=S.x,py=S.y-(S.landed?30:4);
     const sc=(BEE_PX/innerHeight)*2*halfH;
     flight.position.set((px/innerWidth*2-1)*halfW,-(py/innerHeight*2-1)*halfH+hover*sc,0);
     flight.scale.setScalar(sc);
