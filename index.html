@@ -505,6 +505,25 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 @keyframes qiPulse{0%{box-shadow:0 0 0 0 rgba(255,111,156,.55)}80%,100%{box-shadow:0 0 0 calc(14*var(--u)) rgba(255,111,156,0)}}
 .pd-out:hover .pd-qi::before{opacity:.6}
 @media (prefers-reduced-motion:reduce){.pd-qi img,.pd-qi::before,.pd-qi::after,.pd-arr{animation:none}}
+</style><style>/* creator or creative chooser */
+.who-dlg{border:0;padding:clamp(24px,4vw,40px);border-radius:22px;width:min(720px,calc(100vw - 32px));background:#fff;color:#141416;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:var(--display,Inter,sans-serif)}
+.who-dlg::backdrop{background:rgba(10,10,12,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.who-dlg[open]{animation:whoIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes whoIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.who-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1.5px solid #ddd;background:#fff;font-size:22px;line-height:1;cursor:pointer;color:#141416}
+.who-x:hover{border-color:#141416}
+.who-k{margin:0 0 6px;font:600 12px var(--mono,Inter,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:#D2231C}
+.who-dlg h2{margin:0 0 22px;font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.03em}
+.who-opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.who-o{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:16px;text-decoration:none;color:#141416;border:2px solid transparent;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.who-o.cr{background:#ffe3ec}.who-o.ct{background:#e3f6ee}
+.who-o:hover,.who-o:focus-visible{transform:translateY(-4px);border-color:#141416;box-shadow:0 12px 26px rgba(0,0,0,.12);outline:none}
+.who-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;color:#141416}.who-ic svg{width:24px;height:24px}
+.who-o b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.who-o p{margin:0;font-size:15px;line-height:1.5;color:#3b3c42}
+.who-o em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:700;font-size:15px}
+.who-o.cr em{color:#D2231C}.who-o.ct em{color:#1d8a68}
+@media (max-width:600px){.who-opts{grid-template-columns:1fr}}
 </style></head><body>
 <script>
 /* always open the home page at the top */
@@ -888,12 +907,34 @@ if(MOB.matches){intro.remove();main.classList.add("in")}else if(reduce){reveal()
 })();
 </script>
 <script>/* face-safe crops */(function(){var P="50% 25%";function fix(r){(r||document).querySelectorAll('[style*="background-image"]').forEach(function(e){var b=e.style.backgroundImage||"";if(/unsplash|assets\/img\/creators/.test(b)&&e.dataset.fp!==b){e.style.backgroundPosition=P;e.dataset.fp=b}})}fix();new MutationObserver(function(){fix()}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["style"],childList:true})})();</script>
-<a class="sw-cue off" id="swCue" href="creatives.html" aria-label="Swipe or click to see Seaport for creatives and creators"><span><small>Swipe</small>Creatives &amp; creators</span><i aria-hidden="true">→</i></a>
+<a class="sw-cue off" id="swCue" href="creatives.html" aria-label="Swipe or click to see Seaport for creatives and creators"><span><small>Swipe</small>Creators &amp; creatives</span><i aria-hidden="true">→</i></a>
+<dialog class="who-dlg" id="whoDlg" aria-labelledby="whoTitle">
+  <button type="button" class="who-x" aria-label="Close">×</button>
+  <p class="who-k">Seaport for</p>
+  <h2 id="whoTitle">Which one are you?</h2>
+  <div class="who-opts">
+    <a class="who-o cr" href="creators.html" data-go="Creators">
+      <span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l5-3v10l-5-3z" fill="currentColor"/></svg></span>
+      <b>Creator</b>
+      <p>You make TikTok and Instagram videos or go live. Brands pay you for content, with clear briefs and no joining fee.</p>
+      <em>Join as a creator →</em>
+    </a>
+    <a class="who-o ct" href="creatives.html" data-go="Creatives">
+      <span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.4-1-2.4 0-.9.7-1.5 1.6-1.5H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.4" fill="currentColor"/><circle cx="15" cy="7.8" r="1.4" fill="currentColor"/></svg></span>
+      <b>Creative</b>
+      <p>You design, film, shoot, draw, paint, write or make music. We develop you, back your work and match you with companies.</p>
+      <em>Explore creatives →</em>
+    </a>
+  </div>
+</dialog>
 <div class="sw-ov" id="swOv" aria-hidden="true"><p>Seaport for</p><b>Creatives<br>&amp; creators</b></div>
 <script>/* swipe hero -> creatives */
 (function(){var hero=document.querySelector(".pd-hero"),cue=document.getElementById("swCue"),ov=document.getElementById("swOv");if(!hero||!cue)return;
 var URL="creatives.html",busy=false,sx=0,sy=0,dx=0,on=false,lock=null;
-function go(){if(busy)return;busy=true;cue.classList.add("off");ov.classList.add("go");setTimeout(function(){location.href=URL},matchMedia("(prefers-reduced-motion:reduce)").matches?0:520)}
+function leave(u,label){busy=true;cue.classList.add("off");ov.querySelector("b").innerHTML=label;ov.classList.add("go");setTimeout(function(){location.href=u},matchMedia("(prefers-reduced-motion:reduce)").matches?0:520)}
+var dlg=document.getElementById("whoDlg");
+function go(){if(busy)return;hero.style.transform="";if(dlg&&dlg.showModal){if(!dlg.open)dlg.showModal()}else{leave(URL,"Creatives")}}
+if(dlg){dlg.addEventListener("click",function(e){var a=e.target.closest("[data-go]");if(a){e.preventDefault();dlg.close();leave(a.getAttribute("href"),a.dataset.go);return}if(e.target===dlg||e.target.closest(".who-x"))dlg.close()})}
 cue.addEventListener("click",function(e){e.preventDefault();go()});
 var sec=document.getElementById("creators");
 function vis(){var r=sec.getBoundingClientRect(),inView=r.top<innerHeight*.5&&r.bottom>innerHeight*.5,ie=document.getElementById("intro"),intro=ie&&!ie.classList.contains("gone")&&getComputedStyle(ie).display!=="none";cue.classList.toggle("off",!inView||busy||intro)}
