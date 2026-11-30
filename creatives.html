@@ -800,12 +800,16 @@ wrap.innerHTML=''+
 host.appendChild(wrap);
 var cat=wrap.querySelector(".cp-cat"),flip=wrap.querySelector(".cp-flip"),ball=wrap.querySelector(".cp-ball"),spin=wrap.querySelector("#cpSpin"),line=null;
 var CW=84,CH=58,BR=12,V=215,LEAD=84,H=50;
-function cards(){var hr=host.getBoundingClientRect(),out=[];[].forEach.call(list.querySelectorAll("li img"),function(im){var r=im.getBoundingClientRect();if(r.width>0)out.push({l:r.left-hr.left,r:r.right-hr.left,t:r.top-hr.top})});
+/* layout positions (ignore the cards' slide-in transform, so the platforms never move under the cat) */
+function off(el){var l=0,t=0;while(el&&el!==host){l+=el.offsetLeft;t+=el.offsetTop;el=el.offsetParent}return el===host?{l:l,t:t}:null}
+function cards(){var out=[],hr=host.getBoundingClientRect();[].forEach.call(list.querySelectorAll("li img"),function(im){if(!im.offsetWidth)return;var o=off(im);if(!o){var r=im.getBoundingClientRect();o={l:r.left-hr.left,t:r.top-hr.top}}out.push({l:o.l,r:o.l+im.offsetWidth,t:o.t})});
  if(!out.length)return out;var t0=out[0].t;return out.filter(function(c){return Math.abs(c.t-t0)<8})}
 function surf(cs,x){for(var i=0;i<cs.length;i++){var c=cs[i];
   if(i<cs.length-1){var n=cs[i+1],a=c.r-14,b=n.l+14;if(x>a&&x<b){var u=(x-a)/(b-a);return {y:c.t+(n.t-c.t)*u-H*4*u*(1-u),air:true}}}
   if(x>=c.l-2&&x<=c.r+2)return {y:c.t,air:false}}
  return {y:cs[0].t,air:false}}
+/* true when x is over a gap, or close to the edge before one, in the direction of travel: the ball keeps rolling there so the cat never stops at a take-off */
+function nearGap(cs,x,dir){for(var i=0;i<cs.length-1;i++){var a=cs[i].r-14,b=cs[i+1].l+14;if(dir>0?(x>a-90&&x<b):(x<b+90&&x>a))return true}return false}
 var x=null,bx=0,bv=0,d=1,st="run",tm=0,hx0=0,hx1=0,ang=0,last=0,on=false,raf=0,TOUCH=30,KICK=560,FR=2.3;
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function cls(s){cat.classList.toggle("run",s==="run");cat.classList.toggle("air",s==="air");cat.classList.toggle("play",s==="play")}
@@ -817,7 +821,7 @@ function frame(now){raf=requestAnimationFrame(frame);var dt=Math.min(.05,(now-(l
  if(x===null){x=L;bx=x+TOUCH*d}
  if(!reduce){
   /* ball physics */
-  if(bv){bx+=bv*dt;ang+=bv*dt/BR*57.3;bv*=Math.exp(-FR*dt);if(surf(cs,bx).air){if(Math.abs(bv)<V+40)bv=(V+40)*(bv<0?-1:1)}else if(Math.abs(bv)<18)bv=0;
+  if(bv){bx+=bv*dt;ang+=bv*dt/BR*57.3;bv*=Math.exp(-FR*dt);if(nearGap(cs,bx,bv<0?-1:1)){if(Math.abs(bv)<V+40)bv=(V+40)*(bv<0?-1:1)}else if(Math.abs(bv)<18)bv=0;
    if(bx>bR){bx=bR;bv=0}if(bx<bL){bx=bL;bv=0}}
   var gap=(bx-x)*d;
   if(st==="run"){
