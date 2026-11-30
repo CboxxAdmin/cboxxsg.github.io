@@ -479,14 +479,18 @@ var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var stack=document.getElementById("stack"),imgs=stack?[].slice.call(stack.querySelectorAll("img")):[];
 function ready(){document.body.classList.add("ready")}
 /* intro: wipe through images full screen, then shrink into the hero card */
-if(window.PV&&stack){stack.classList.add("shrink","docked");imgs[0].classList.add("on");ready()}
-else if(reduce||!stack){ready()}else{
-  document.documentElement.style.overflow="hidden";
+var loopT=0;
+function runIntro(lock){
+  clearInterval(loopT);stack.classList.remove("shrink","docked");imgs.forEach(function(im){im.classList.remove("on")});
+  if(lock)document.documentElement.style.overflow="hidden";
   var i=0;function next(){if(i<imgs.length){imgs[i].classList.add("on");i++;setTimeout(next,i===1?300:230)}else{shrink()}}
-  function shrink(){stack.classList.add("shrink");ready();setTimeout(function(){stack.classList.add("docked");document.documentElement.style.overflow="";loop()},850)}
-  function loop(){var k=imgs.length-1;setInterval(function(){imgs.forEach(function(im){im.classList.remove("on")});k=(k+1)%imgs.length;imgs[k].classList.add("on");},2600)}
+  function shrink(){stack.classList.add("shrink");ready();setTimeout(function(){stack.classList.add("docked");if(lock)document.documentElement.style.overflow="";loop()},850)}
+  function loop(){var k=imgs.length-1;loopT=setInterval(function(){imgs.forEach(function(im){im.classList.remove("on")});k=(k+1)%imgs.length;imgs[k].classList.add("on");},2600)}
   setTimeout(next,250);
 }
+if(reduce||!stack){ready()}
+else if(window.PV){runIntro(false);window.__replayIntro=function(){document.body.classList.remove("ready");void document.body.offsetWidth;runIntro(false)}}
+else{runIntro(true)}
 /* fit the giant words to the width */
 function fit(){document.querySelectorAll(".word").forEach(function(el){var w=el.parentElement.clientWidth;el.style.fontSize="100px";el.style.display="inline-block";var s=el.scrollWidth;el.style.display="";el.style.fontSize=Math.floor(100*w/s*0.98)+"px"})}
 fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);
