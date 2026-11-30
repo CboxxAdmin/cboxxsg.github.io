@@ -420,6 +420,18 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 </style>
 <style>/* no label dots */.eyebrow::before{display:none!important}.btn .dot{display:none!important}</style>
 <style>.item .cat{font:700 clamp(13px,1.1vw,15px)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:.14em;text-transform:uppercase}</style>
+<style>/* phone: the four fields as a 2 x 2 grid of pictures instead of four full screens */
+@media (max-width:760px){
+ .gray .work{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:24px max(16px,env(safe-area-inset-left,0px)) 32px}
+ .gray .work .item{position:relative;top:auto;height:auto;aspect-ratio:3/4;border-radius:14px}
+ .gray .work .item>img{transform:none}
+ .gray .work .item .in-wrap{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:6px;height:100%;padding:14px}
+ .gray .work .item .mid,.gray .work .item .count{display:none}
+ .gray .work .item h3{font-size:24px!important;line-height:1!important;letter-spacing:-.02em!important}
+ .gray .work .item .cat{font-size:10px!important;letter-spacing:.12em;margin:0}
+ .gray .work .item::before{background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.6))}
+}
+</style>
 </head>
 <body>
 <div class="trial-flag"><span>Trial</span> · panel feedback version · yellow boxes = to fill in</div>
