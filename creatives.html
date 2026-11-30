@@ -392,6 +392,7 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 .comb-grid .fields.hexflower{width:min(100%,500px,calc((100svh - 150px)*.95));margin:0 auto}
 @media (max-width:900px){.comb-grid{grid-template-columns:1fr}}
 </style>
+<style>/* no label dots */.eyebrow::before{display:none!important}.btn .dot{display:none!important}</style>
 </head>
 <body>
 
@@ -495,7 +496,6 @@ var CREATIVES = {
     <div class="comb-copy">
       <p class="eyebrow reveal" data-t="aboutLabel"></p>
       <h2 class="h-big reveal" data-t="aboutTitle"></h2>
-      <h5 class="comb-sub reveal" data-t="heroLine"></h5>
       <p class="comb-text reveal" data-t="heroText"></p>
       <div class="row reveal" id="heroBtns"></div>
     </div>
