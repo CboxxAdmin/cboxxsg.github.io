@@ -366,6 +366,11 @@ body{background:var(--cream);color:#24324a}
 @media (max-width:860px){.tx-two{grid-template-columns:1fr}.tx-stats{grid-template-columns:1fr}}
 </style>
 <style>/* fields honeycomb flower */
+.comb-full .title-row{margin-bottom:6px!important;grid-template-columns:1fr}
+.comb-full{background:linear-gradient(115deg,#fff8ec 0%,#fbeef3 45%,#ece8ff 100%)!important}
+.comb-full::before{background:radial-gradient(60% 70% at 85% 90%,rgba(169,144,255,.18),transparent 65%),radial-gradient(50% 60% at 10% 10%,rgba(255,143,177,.12),transparent 60%)!important}
+.comb-full .h-big{color:#34507a!important}
+.comb-full .eyebrow{color:#34507a!important}.comb-full .eyebrow::before{background:#ff8fb1!important}
 .fields.hexflower{display:block;width:min(500px,92vw,calc((100svh - 150px)*.95));margin:0 auto;height:auto;--hw:auto}
 .fields.hexflower svg{display:block;width:100%;height:auto;overflow:visible}
 .fields.hexflower .hc polygon{fill:#f6f6f4;stroke:#141416;stroke-width:4;stroke-linejoin:round;transition:fill .25s ease}
@@ -485,7 +490,6 @@ var CREATIVES = {
 <section class="comb-full"><div class="wrap">
   <div class="title-row">
     <div><p class="eyebrow reveal" data-t="aboutLabel"></p><h2 class="h-big reveal" data-t="aboutTitle"></h2></div>
-    <p class="reveal" data-t="fieldsLabel"></p>
   </div>
   <div class="fields" id="fields"></div>
 </div></section>
