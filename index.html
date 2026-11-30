@@ -897,13 +897,13 @@ if(MOB.matches){intro.remove();main.classList.add("in")}else if(reduce){reveal()
   });
   let speed=2.2,warp=false,start=performance.now(),done=false;
   addEventListener("pointermove",e=>{if(!intro.isConnected)return;const rx=(e.clientY/H()-.5)*-8,ry=(e.clientX/W()-.5)*10;field.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`});
-  function go(){if(warp)return;warp=true;setTimeout(reveal,300)}
+  function go(){if(warp)return;warp=true;setTimeout(reveal,350)}
   intro.addEventListener("click",go);document.getElementById("skip").addEventListener("click",e=>{e.stopPropagation();go()});
   addEventListener("keydown",e=>{if(intro.isConnected&&(e.key==="Enter"||e.key===" "||e.key==="Escape")){e.preventDefault();go()}});
   function frame(t){
     if(!intro.isConnected)return;
     if(warp)speed=Math.min(speed*1.25,90);
-    const pr=Math.min(1,(t-start)/1200),pct=Math.floor(100*pr*pr);if(!warp)speed=2.2+22*pr*pr;count.textContent=String(pct).padStart(3,"0");
+    const pr=Math.min(1,(t-start)/1600),pct=Math.floor(100*pr*pr);if(!warp)speed=2.2+22*pr*pr;count.textContent=String(pct).padStart(3,"0");
     if(pct>=100&&!done){done=true;go()}
     for(const p of tiles){
       p.z+=speed;
