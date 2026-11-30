@@ -395,7 +395,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
             <a href="services.html#deals"><b>Coupon deals</b><span>Coupon deals that bring walk-ins</span></a>
             <a href="services.html#industries"><b>Industries we serve</b><span>From cafes to corporates</span></a></div>
         </div></div>
-      <a href="creators.html">Creators</a><a href="contact.html" class="on">Contact</a>
+      <a href="creators.html">Creators</a><a href="creatives.html">Creatives</a><a href="contact.html" class="on">Contact</a>
       <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch between light and dark mode">Dark</button>
     </nav>
     <button type="button" class="m-menu-btn" id="mMenuBtn" aria-controls="mNav" aria-expanded="false">Menu</button>
@@ -412,7 +412,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
     </div>
     <div class="ct-grid">
       <aside class="ct-info">
-        <div><h3>Email us</h3><button type="button" class="ct-mail" data-copy="team@getseaport.com">team@getseaport.com</button><p class="ct-for">Businesses, creators and everything else.</p></div>
+        <div><h3>Email us</h3><button type="button" class="ct-mail" data-copy="team@getseaport.com">team@getseaport.com</button><p class="ct-for">Businesses, creators, creatives and everything else.</p></div>
         <div><h3>Office</h3><p>one-north, Singapore. Working with businesses around the world.</p></div>
         <p class="ct-hint">Click an address to copy it.</p>
         <div class="ct-photo"><img src="https://images.unsplash.com/photo-1508964942454-1a56651d54ac?w=1200&q=72&auto=format&fit=crop" alt="Gardens by the Bay, Singapore" loading="lazy"><p class="ct-pill"><i>✓</i>Now taking founding brands</p><p class="ct-pc"><b>1 day</b>Usual reply time</p></div>
@@ -421,6 +421,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
         <fieldset class="ct-role"><legend>I'm a</legend>
           <label><input type="radio" name="role" id="role-biz" value="business" checked><span>Business</span></label>
           <label><input type="radio" name="role" id="role-creator" value="creator"><span>Creator</span></label>
+          <label><input type="radio" name="role" id="role-creative" value="creative"><span>Creative</span></label>
           <label><input type="radio" name="role" id="role-other" value="other"><span>Something else</span></label>
         </fieldset>
         <div class="ct-row">
@@ -657,8 +658,8 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
   document.querySelectorAll(".ct-mail").forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.copy;
     const done=()=>{b.classList.add("copied");setTimeout(()=>b.classList.remove("copied"),1600)};
     try{navigator.clipboard.writeText(t).then(done,()=>{const r=document.createRange();r.selectNodeContents(b);const s=getSelection();s.removeAllRanges();s.addRange(r)})}catch(e){}}));
-  const TO={business:"team@getseaport.com",creator:"team@getseaport.com",other:"team@getseaport.com"};
-  const LBL={business:"What do you sell, and who do you want to reach?",creator:"What do you make? Drop your TikTok or Instagram handle.",other:"How can we help?"};
+  const TO={business:"team@getseaport.com",creator:"team@getseaport.com",creative:"team@getseaport.com",other:"team@getseaport.com"};
+  const LBL={business:"What do you sell, and who do you want to reach?",creator:"What do you make? Drop your TikTok or Instagram handle.",creative:"What's your field (design, film, photo, art, music)? Drop a portfolio link.",other:"How can we help?"};
   const lbl=document.getElementById("msgLabel"),st=document.getElementById("ctStatus");
   const P=new URLSearchParams(location.search),Q={plan:P.get("plan")||"",addons:(P.get("addons")||"").split("|").filter(Boolean)};
   if(Q.plan||Q.addons.length){const m=document.getElementById("ct-msg");const lines=[];if(Q.plan)lines.push("Plan: "+Q.plan);if(Q.addons.length)lines.push("Add-ons: "+Q.addons.join(", "));m.value=lines.join("\n")+"\n\nAbout my business: ";
@@ -669,7 +670,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     const role=f.role.value,name=f.name.value.trim(),email=f.email.value.trim(),msg=f.message.value.trim();let ok=true;
     [["ct-name",name],["ct-email",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?email:""],["ct-msg",msg]].forEach(([id,v])=>{const fl=document.getElementById(id).closest(".ct-field");fl.classList.toggle("bad",!v);if(!v)ok=false});
     if(!ok){st.textContent="Fill in your name, a valid email and a message.";return}
-    const subj=`${role==="creator"?"Creator":role==="business"?"Business":"Enquiry"}: ${name}`;
+    const subj=`${role==="creator"?"Creator":role==="creative"?"Creative":role==="business"?"Business":"Enquiry"}: ${name}`;
     const btn=f.querySelector(".ct-btn");btn.disabled=true;btn.textContent="Sending...";st.textContent="";
     fetch("https://formspree.io/f/xdeajnjp",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
       body:JSON.stringify({name:name,email:email,role:role,plan:Q.plan||"",addons:Q.addons.join(", "),message:msg,_subject:subj+(Q.plan?" ("+Q.plan+")":""),_replyto:email})})
@@ -767,6 +768,7 @@ if(!intro){main.classList.add("in")}else if(reduce){reveal()}else{
     <li><a href="why.html">Why Seaport<span>How we work, step by step</span></a></li>
     <li><a href="services.html">Services<span>Creator videos, ads boost, industries</span></a></li>
     <li><a href="creators.html">Creators<span>Join as a founding creator</span></a></li>
+    <li><a href="creatives.html">Creatives<span>Artists, designers, film and more</span></a></li>
     <li><a href="contact.html">Contact<span>Talk to us</span></a></li>
   </ul>
   <div class="m-nav-foot"><span class="ft-social m-social"><a href="https://www.instagram.com/getseaport/" target="_blank" rel="noopener" aria-label="Seaport on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://www.facebook.com/profile.php?id=61592977871526" target="_blank" rel="noopener" aria-label="Seaport on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg></a><span class="soon" title="TikTok coming soon" aria-label="TikTok coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.6-.3-3.9-1.1v5.6c0 3.7-3.2 6.2-6.6 5.4-3.6-.8-4.9-5.4-2.3-8 1.1-1.1 2.6-1.6 4.4-1.4v3.1c-.8-.2-1.8-.1-2.4.5-1.2 1.2-.5 3.4 1.3 3.6 1.4.2 2.6-.8 2.6-2.4V3z"/></svg><small>soon</small></span></span><button type="button" id="mTheme">Light / dark</button></div>
