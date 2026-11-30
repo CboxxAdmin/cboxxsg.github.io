@@ -853,11 +853,11 @@ if(MOB.matches){intro.remove();main.classList.add("in")}else if(reduce){reveal()
 })();
 </script>
 <script>/* face-safe crops */(function(){var P="50% 25%";function fix(r){(r||document).querySelectorAll('[style*="background-image"]').forEach(function(e){var b=e.style.backgroundImage||"";if(/unsplash|assets\/img\/creators/.test(b)&&e.dataset.fp!==b){e.style.backgroundPosition=P;e.dataset.fp=b}})}fix();new MutationObserver(function(){fix()}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["style"],childList:true})})();</script>
-<a class="sw-cue off" id="swCue" href="join-creatives.html" aria-label="Swipe or click to see Seaport for creatives and creators"><span><small>Swipe</small>Creatives &amp; creators</span><i aria-hidden="true">→</i></a>
+<a class="sw-cue off" id="swCue" href="creatives.html" aria-label="Swipe or click to see Seaport for creatives and creators"><span><small>Swipe</small>Creatives &amp; creators</span><i aria-hidden="true">→</i></a>
 <div class="sw-ov" id="swOv" aria-hidden="true"><p>Seaport for</p><b>Creatives<br>&amp; creators</b></div>
 <script>/* swipe hero -> creatives */
 (function(){var hero=document.querySelector(".pd-hero"),cue=document.getElementById("swCue"),ov=document.getElementById("swOv");if(!hero||!cue)return;
-var URL="join-creatives.html",busy=false,sx=0,sy=0,dx=0,on=false,lock=null;
+var URL="creatives.html",busy=false,sx=0,sy=0,dx=0,on=false,lock=null;
 function go(){if(busy)return;busy=true;cue.classList.add("off");ov.classList.add("go");setTimeout(function(){location.href=URL},matchMedia("(prefers-reduced-motion:reduce)").matches?0:520)}
 cue.addEventListener("click",function(e){e.preventDefault();go()});
 var sec=document.getElementById("creators");
