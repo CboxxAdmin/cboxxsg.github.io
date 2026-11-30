@@ -116,7 +116,7 @@ html.bee-cursor,html.bee-cursor *{cursor:none!important}
 @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
 @media (prefers-reduced-motion:reduce){.beec,.bee-dot{display:none}}
 /* site footer (same as other pages) */
-.sf{--ink:#141416;--muted:#55575e;--rule:#c9cbd0;--display:Inter,"Helvetica Neue",Arial,sans-serif;--mono:Inter,"Helvetica Neue",Arial,sans-serif;background:#dadada;margin-top:0!important}
+.sf{--ink:#fff;--muted:#9a9ba1;--rule:#2e2f34;--display:Inter,"Helvetica Neue",Arial,sans-serif;--mono:Inter,"Helvetica Neue",Arial,sans-serif;background:#000;margin-top:0!important}
 .sf{margin-top:72px;font-family:var(--display);color:var(--ink)}
 .sf-bar{height:4px;background:#D2231C}
 .sf .wrap{display:block;padding-block:48px 28px;font-family:var(--display);font-size:15px;color:var(--ink)}
@@ -147,6 +147,7 @@ html.bee-cursor,html.bee-cursor *{cursor:none!important}
 .sf-bottom a:hover{color:#F0142A}
 @media (max-width:720px){.sf-top{gap:32px}.sf-cols{gap:28px 40px}.sf-bottom{flex-direction:column}}
 .sf .wrap{max-width:var(--wrap)}
+.sf .ft-social .soon{border-color:#555}
 /* stacked work list */
 .gray{background:var(--alt)}
 .gray .sec{padding-bottom:40px}
@@ -188,7 +189,21 @@ html.bee-cursor,html.bee-cursor *{cursor:none!important}
 .steps4 p{margin:0;color:#444;font-size:15px}
 @media (max-width:991px){.steps4{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.steps4{grid-template-columns:1fr}}
-.who-head{margin:64px 0 20px;padding-top:28px;border-top:1px solid var(--line)}
+.who-head{margin:48px 0 20px}
+/* SEAPORT pushing the train */
+.tr{position:relative;width:100vw;margin:72px 0 0 calc(50% - 50vw);height:clamp(130px,17vw,250px);overflow:hidden}
+.tr-rail{position:absolute;left:0;right:0;bottom:6px;height:4px;background:repeating-linear-gradient(90deg,#141414 0 26px,transparent 26px 34px)}
+.tr-rail::after{content:"";position:absolute;left:0;right:0;top:-6px;height:2px;background:#141414}
+.tr-loco{position:absolute;left:0;bottom:12px;height:58%;will-change:transform}
+.tr-loco svg{height:100%;width:auto;display:block;overflow:visible}
+.tr-word{position:absolute;left:0;bottom:8px;margin:0;font:700 clamp(84px,15vw,220px)/.8 var(--logo);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;will-change:transform}
+.tr .sp{transform-box:fill-box;transform-origin:center}
+.tr.run .sp{animation:wspin .5s linear infinite}
+@keyframes wspin{to{transform:rotate(-360deg)}}
+.tr .pf{fill:#cfcfcf;opacity:0}
+.tr.run .pf{animation:puff 1.4s ease-out infinite}.tr.run .p2{animation-delay:.45s}.tr.run .p3{animation-delay:.9s}
+@keyframes puff{0%{opacity:.8;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(46px,-34px) scale(1.6)}}
+.tr .pf{transform-box:fill-box;transform-origin:center}
 /* split wordmark + who it's for */
 .split{position:relative;background:var(--paper);height:clamp(110px,19vw,280px);margin:20px 0 56px;overflow:hidden}
 .split span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 clamp(96px,19vw,280px)/1 var(--logo);text-transform:uppercase;letter-spacing:-.01em;transition:transform 1.1s var(--ease),opacity .6s}
@@ -373,6 +388,27 @@ var CREATIVES = {
 </section>
 <section class="wrap" style="padding-bottom:88px;margin-top:-24px">
   <ol class="steps4" id="steps"></ol>
+<div class="tr" id="train" aria-label="Seaport">
+  <div class="tr-rail" aria-hidden="true"></div>
+  <div class="tr-loco" id="trLoco" aria-hidden="true"><svg viewBox="0 0 520 150" width="520" height="150">
+    <g class="puffs"><circle class="pf p1" cx="62" cy="10" r="12"/><circle class="pf p2" cx="62" cy="10" r="9"/><circle class="pf p3" cx="62" cy="10" r="14"/></g>
+    <path d="M18 112V62q0-10 10-10h22V26h26v26h58v-24h48v84z" fill="#111"/>
+    <rect x="40" y="18" width="46" height="10" rx="3" fill="#111"/>
+    <rect x="140" y="38" width="36" height="30" rx="3" fill="#f2efe6"/>
+    <path d="M6 112l14-16h170v16z" fill="#D2231C"/>
+    <rect x="196" y="48" width="150" height="64" rx="6" fill="#111"/><rect x="206" y="58" width="36" height="24" rx="3" fill="#f2efe6"/><rect x="252" y="58" width="36" height="24" rx="3" fill="#f2efe6"/><rect x="298" y="58" width="36" height="24" rx="3" fill="#f2efe6"/><rect x="196" y="92" width="150" height="6" fill="#D2231C"/>
+    <rect x="352" y="48" width="150" height="64" rx="6" fill="#111"/><rect x="362" y="58" width="36" height="24" rx="3" fill="#f2efe6"/><rect x="408" y="58" width="36" height="24" rx="3" fill="#f2efe6"/><rect x="454" y="58" width="36" height="24" rx="3" fill="#f2efe6"/><rect x="352" y="92" width="150" height="6" fill="#D2231C"/>
+    <rect x="186" y="100" width="12" height="5" fill="#111"/><rect x="344" y="100" width="12" height="5" fill="#111"/>
+    <g class="wh"><g transform="translate(50 124)"><circle r="16" fill="#111"/><circle r="6" fill="#f2efe6"/><path class="sp" d="M-14 0h28M0 -14v28" stroke="#f2efe6" stroke-width="2.5"/></g>
+    <g transform="translate(110 124)"><circle r="16" fill="#111"/><circle r="6" fill="#f2efe6"/><path class="sp" d="M-14 0h28M0 -14v28" stroke="#f2efe6" stroke-width="2.5"/></g>
+    <g transform="translate(160 124)"><circle r="16" fill="#111"/><circle r="6" fill="#f2efe6"/><path class="sp" d="M-14 0h28M0 -14v28" stroke="#f2efe6" stroke-width="2.5"/></g>
+    <g transform="translate(230 124)"><circle r="13" fill="#111"/><circle r="5" fill="#f2efe6"/><path class="sp" d="M-11 0h22M0 -11v22" stroke="#f2efe6" stroke-width="2.2"/></g>
+    <g transform="translate(312 124)"><circle r="13" fill="#111"/><circle r="5" fill="#f2efe6"/><path class="sp" d="M-11 0h22M0 -11v22" stroke="#f2efe6" stroke-width="2.2"/></g>
+    <g transform="translate(386 124)"><circle r="13" fill="#111"/><circle r="5" fill="#f2efe6"/><path class="sp" d="M-11 0h22M0 -11v22" stroke="#f2efe6" stroke-width="2.2"/></g>
+    <g transform="translate(468 124)"><circle r="13" fill="#111"/><circle r="5" fill="#f2efe6"/><path class="sp" d="M-11 0h22M0 -11v22" stroke="#f2efe6" stroke-width="2.2"/></g></g>
+  </svg></div>
+  <p class="tr-word" id="trWord">Seaport</p>
+</div>
   <div class="who-head"><p class="eyebrow reveal" data-t="whoLabel"></p></div>
   <div class="who" id="who"></div>
 </section>
@@ -598,6 +634,36 @@ function init(){
   }
   loop();
 }
+</script>
+<script>
+/* SEAPORT rolls in from the right pushing the train; the word stops in the middle, the train rolls on out of frame */
+(function(){
+var tr=document.getElementById("train"),loco=document.getElementById("trLoco"),word=document.getElementById("trWord");
+if(!tr)return;
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,done=false;
+function place(wx,lx){word.style.transform="translateX("+wx+"px)";loco.style.transform="translateX("+lx+"px)"}
+function endX(){return (tr.clientWidth-word.offsetWidth)/2}
+function idle(){place(endX(),-loco.offsetWidth-40)}
+function run(){
+  var W=tr.clientWidth,ww=word.offsetWidth,lw=loco.offsetWidth,gap=6,x0=W+lw+gap,x1=endX(),T=2600,t0=null,split=null,v=0,lx=0,prev=null;
+  tr.classList.add("run");
+  function ease(p){return 1-Math.pow(1-p,3)}
+  function f(ts){
+    if(t0===null){t0=ts;prev=ts}
+    var p=Math.min(1,(ts-t0)/T),wx=x0+(x1-x0)*ease(p),dt=ts-prev;prev=ts;
+    var speed=3*(x0-x1)*Math.pow(1-p,2)/T; /* px per ms the word is moving */
+    if(split===null){lx=wx-lw-gap;if(p>.32){split=speed}}
+    else{lx-=split*dt}
+    place(wx,lx);
+    if(p<1||lx>-lw-20)requestAnimationFrame(f);else tr.classList.remove("run");
+  }
+  place(x0,x0-lw-gap);requestAnimationFrame(f);
+}
+if(reduce){idle();return}
+place(tr.clientWidth+40,tr.clientWidth+40);
+new IntersectionObserver(function(es){if(es[0].isIntersecting&&!done){done=true;run()}},{threshold:.5}).observe(tr);
+addEventListener("resize",function(){if(done&&!tr.classList.contains("run"))idle()});
+})();
 </script>
 </body>
 </html>
