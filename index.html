@@ -551,6 +551,15 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .who-o p{font-size:13.5px;line-height:1.45}.who-o.cr b{font-size:34px}.who-o.cr em{font-size:19px}.who-o.ct b{font-size:44px}.who-o.ct em{font-size:26px}}
 </style><style>/* footer keeps its original Inter type */
 footer.sf,.sf{--display:"Inter","Helvetica Neue",Arial,sans-serif;--mono:"Inter","Helvetica Neue",Arial,sans-serif;font-family:var(--display)}
+</style><style>/* chooser, picture version (opened from the Join us studio card): blurred photos, text straight on the picture, no panels */
+.who-o>.who-pic{display:none;position:absolute;inset:-20px;z-index:0;background-size:cover;background-position:center 30%;filter:blur(7px) brightness(.72)}
+.who-dlg.pics .who-bg{display:none}
+.who-dlg.pics .who-o>.who-pic{display:block}
+.who-dlg.pics .who-o{background:#141416!important}
+.who-dlg.pics .who-o::after{display:block;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.45))}
+.who-dlg.pics .who-t{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;margin:0;padding:clamp(20px,3vw,30px);border-radius:0}
+.who-dlg.pics .who-o b,.who-dlg.pics .who-o p,.who-dlg.pics .who-o em{color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.who-dlg.pics .who-o p{opacity:.92}
 </style></head><body>
 <script>
 /* always open the home page at the top */
@@ -939,26 +948,31 @@ if(MOB.matches){intro.remove();main.classList.add("in")}else if(reduce){reveal()
   <button type="button" class="who-x" aria-label="Close">×</button>
   <div class="who-opts">
     <a class="who-o cr" href="creators.html" data-go="Creators">
-      <div class="who-bg"><iframe title="" tabindex="-1" aria-hidden="true" data-src="creators.html?preview=1"></iframe></div>
+      <div class="who-bg"><iframe title="" tabindex="-1" aria-hidden="true" data-src="creators.html?preview=1"></iframe></div><div class="who-pic" style="background-image:url(assets/img/hero-brand-shoot.jpg)"></div>
       <div class="who-t"><b>Creator</b>
       <p>You make TikTok and Instagram videos or go live. Brands pay you for content, with clear briefs and no joining fee.</p>
       <em>Join as a creator →</em></div>
     </a>
     <a class="who-o ct" href="creatives.html" data-go="Creatives">
-      <div class="who-bg"><iframe title="" tabindex="-1" aria-hidden="true" data-src="creatives.html?preview=1"></iframe></div>
+      <div class="who-bg"><iframe title="" tabindex="-1" aria-hidden="true" data-src="creatives.html?preview=1"></iframe></div><div class="who-pic" style="background-image:url(assets/img/seaport-creator-filming.jpg)"></div>
       <div class="who-t"><b>Creative</b>
       <p>You design, film, shoot, draw, paint, write or make music. We develop you, back your work and match you with companies.</p>
       <em>Explore creatives →</em></div>
     </a>
   </div>
 </dialog>
+<script>/* Join us studio card opens the chooser with blurred photos */
+(function(){var c=document.querySelector(".pd-out"),d=document.getElementById("whoDlg");if(!c||!d||!d.showModal)return;
+c.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();d.classList.add("pics");if(!d.open)d.showModal()});
+d.addEventListener("close",function(){d.classList.remove("pics")})})();
+</script>
 <div class="sw-ov" id="swOv" aria-hidden="true"><p>Seaport for</p><b>Creatives<br>&amp; creators</b></div>
 <script>/* swipe hero -> creatives */
 (function(){var hero=document.querySelector(".pd-hero"),cue=document.getElementById("swCue"),ov=document.getElementById("swOv");if(!hero||!cue)return;
 var URL="creatives.html",busy=false,sx=0,sy=0,dx=0,on=false,lock=null;
 function leave(u,label){busy=true;cue.classList.add("off");ov.querySelector("b").innerHTML=label;ov.classList.add("go");setTimeout(function(){location.href=u},matchMedia("(prefers-reduced-motion:reduce)").matches?0:520)}
 var dlg=document.getElementById("whoDlg");
-function go(){if(busy)return;hero.style.transform="";if(dlg&&dlg.showModal){if(!dlg.open)dlg.showModal()}else{leave(URL,"Creatives")}}
+function go(){if(busy)return;hero.style.transform="";if(dlg&&dlg.showModal){if(!dlg.open){dlg.classList.remove("pics");dlg.showModal()}}else{leave(URL,"Creatives")}}
 if(dlg){dlg.addEventListener("click",function(e){var a=e.target.closest("[data-go]");if(a){e.preventDefault();dlg.close();leave(a.getAttribute("href"),a.dataset.go);return}if(e.target===dlg||e.target.closest(".who-x"))dlg.close()})}
 cue.addEventListener("click",function(e){e.preventDefault();go()});
 var sec=document.getElementById("creators");
@@ -1006,7 +1020,7 @@ addEventListener("resize",function(){if(started)wins.forEach(size)});
 function size(b){var f=b.querySelector("iframe"),s=b.clientWidth/390;f.style.height=Math.ceil(b.clientHeight/s)+"px";f.style.transform="scale("+s+")"}
 function load(){if(loaded)return;loaded=true;bgs.forEach(function(b){var f=b.querySelector("iframe");size(b);f.addEventListener("load",function(){b.classList.add("ready")});f.src=f.dataset.src})}
 function tick(now){if(!t0)t0=now;var p=((now-t0)/30000)%1;bgs.forEach(function(b){var f=b.querySelector("iframe");try{var w=f.contentWindow,m=w.document.documentElement.scrollHeight-w.innerHeight;w.scrollTo(0,p*m)}catch(e){}});if(dlg.open)raf=requestAnimationFrame(tick)}
-new MutationObserver(function(){if(dlg.open){load();setTimeout(function(){bgs.forEach(size)},50);t0=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}}).observe(dlg,{attributes:true,attributeFilter:["open"]});
+new MutationObserver(function(){if(dlg.open&&!dlg.classList.contains("pics")){load();setTimeout(function(){bgs.forEach(size)},50);t0=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}}).observe(dlg,{attributes:true,attributeFilter:["open"]});
 })();
 </script>
 </body></html>
