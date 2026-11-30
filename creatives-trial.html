@@ -379,6 +379,18 @@ body{background:var(--cream);color:#24324a}
 .fields.hexflower .hc polygon{transition:filter .25s ease}.fields.hexflower .hc:not(.hc-mid):hover polygon{filter:brightness(1.07) saturate(1.25)}
 .fields.hexflower .hc-mid text{fill:#fff;font:700 46px var(--hand,"Amatic SC",sans-serif);letter-spacing:.01em}
 </style>
+<style>/* typography follows the art-institution sources: Helvetica Neue (UAL), Akzidenz-Grotesk (National Gallery Singapore), Frutiger/Roboto (NUS).
+   Helvetica Neue where installed, Arial as UAL's own fallback. Footer keeps its own font. */
+:root{--hand:"Helvetica Neue",Helvetica,Arial,sans-serif!important;--hd:"Helvetica Neue",Helvetica,Arial,sans-serif!important}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.word,.h-big,.intro h5,.item h3,.steps4 h4,.card h4{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:700!important;letter-spacing:-.025em!important;-webkit-mask-image:none!important;mask-image:none!important}
+.h-big{line-height:1.04!important;font-size:clamp(34px,4.4vw,60px)!important}
+.intro h5{font-size:clamp(24px,2.6vw,34px)!important;line-height:1.12!important}
+.item h3{font-size:clamp(48px,7.5vw,112px)!important;line-height:.95!important}
+.steps4 h4,.card h4{font-size:24px!important;line-height:1.15!important}
+.fields.hexflower .hc text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+.fields.hexflower .hc-mid text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:30px;letter-spacing:-.01em}
+</style>
 </head>
 <body>
 <div class="trial-flag"><span>Trial</span> · panel feedback version · yellow boxes = to fill in</div>
@@ -422,16 +434,16 @@ var CREATIVES = {
     "1572044162444-ad60f128bdea"
   ],
 
-  railFields:   ["Content creation", "Design", "Film and edit", "Art and music"],
+  railFields:   ["Design", "Film and photography", "Illustration and fine art", "Music and writing"],
   railLocation: ["Singapore", "Southeast Asia", "Worldwide"],
 
-  heroLine: "A home for creative people, backed and put to work.",
-  heroText: "Seaport brings in creative people from every field. We develop your craft, find backing for your work and connect you with companies that pay, while our marketing team puts that work in front of real customers.",
+  heroLine: "A development and representation platform for creative professionals.",
+  heroText: "Seaport works with creative professionals across disciplines. We develop your practice, secure backing for your projects and connect you with clients who commission paid work, while our marketing team brings that work to real audiences.",
   button1: { text: "Apply now",       link: "join-creatives.html#join" },
   button2: { text: "Hire a creative", link: "contact.html" },
 
-  aboutLabel: "About Seaport creatives",
-  aboutTitle: "We grow creative people the way incubators grow startups.",
+  aboutLabel: "About Seaport Creatives",
+  aboutTitle: "We develop creative talent the way incubators develop startups.",
   fieldsLabel: "Fields we work in",
   /* add  {social:true}  to show the Instagram, Facebook and TikTok badges on a cell */
   fields: [
@@ -439,8 +451,8 @@ var CREATIVES = {
   ],
 
   workLabel: "Creative fields",
-  workTitle: "Every kind of creative. One team behind them.",
-  workText:  "Pick your field to see what Seaport does for you, from first brief to steady paid work.",
+  workTitle: "Every discipline. One team behind it.",
+  workText:  "Explore your discipline to see how Seaport supports you, from first brief to sustained paid work.",
   work: [
     { title: "Content creators", tag: "TikTok and live",  note: "Paid brand briefs",          link: "creators.html",            photo: "1786372546514-1d524effae64", small: "1633410465502-6eaa81fdf5eb" },
     { title: "Design",           tag: "Brand and print",  note: "Placed with companies",      link: "join-creatives.html#join", photo: "1572044162444-ad60f128bdea", small: "1498075702571-ecb018f3752d" },
@@ -449,20 +461,20 @@ var CREATIVES = {
   ],
 
   howLabel: "How it works",
-  howTitle: "From first portfolio to paid, backed work.",
-  howText:  "Four steps, and no joining fee. You keep ownership of your work. Seaport takes [X]% of what you earn, and only when you get paid.",
+  howTitle: "From first portfolio to paid, supported work.",
+  howText:  "Four stages, with no joining fee. You retain full ownership of your work. Seaport takes [X]% of your fee, and only when you are paid.",
   steps: [
-    { name: "Develop",  text: "Feedback, mentoring and a plan for your craft and your business.",            photo: "1506585345028-d9d1525ecb21" },
-    { name: "Back",     text: "Today that means [WHAT BACKING INCLUDES TODAY]. More backing comes as Seaport grows.",         photo: "1727383196205-7205669078f7" },
-    { name: "Place",    text: "Matched with companies for paid projects, retainers and full-time roles.",   photo: "1590486803833-1c5dc8ddd4c8" },
-    { name: "Showcase", text: "Your work shown in real shops, malls and venues across Singapore.",           photo: "1501084817091-a4f3d1d19e07" }
+    { name: "Develop",  text: "Feedback, mentoring and a clear plan for your practice and your business.",            photo: "1506585345028-d9d1525ecb21" },
+    { name: "Back",     text: "Currently [WHAT BACKING INCLUDES TODAY], with more support as Seaport grows.",         photo: "1727383196205-7205669078f7" },
+    { name: "Place",    text: "Matched with clients for commissioned projects, retainers and full-time roles.",   photo: "1590486803833-1c5dc8ddd4c8" },
+    { name: "Showcase", text: "Your work exhibited in shops, malls and venues across Singapore.",           photo: "1501084817091-a4f3d1d19e07" }
   ],
 
-  whoLabel: "Who it's for",
+  whoLabel: "Who it is for",
   cards: [
-    { label: "For creatives", title: "Make it your career",     text: "Get developed, backed and matched with companies that pay. No joining fee, ever.",          button: "Apply now",       link: "join-creatives.html#join" },
-    { label: "For companies", title: "Hire the right creative", text: "Designers, editors, photographers and creators, for one project or for your team.",        button: "Hire a creative", link: "contact.html" },
-    { label: "For partners / investors", title: "Back the talent", text: "Venues, brands and backers who want to grow Singapore's creative scene with us.",          button: "Get in touch",    link: "contact.html" }
+    { label: "For creatives", title: "Build your career",     text: "Professional development, project backing and paid client work. No joining fee.",          button: "Apply now",       link: "join-creatives.html#join" },
+    { label: "For companies", title: "Hire the right creative", text: "Designers, editors, photographers and artists for single projects or ongoing work.",        button: "Hire a creative", link: "contact.html" },
+    { label: "For partners / investors", title: "Back the talent", text: "Venues, brands and investors who want to help grow creative talent with us.",          button: "Contact us",    link: "contact.html" }
   ]
 };
 /* ======================= END OF EDIT HERE ============================ */
@@ -509,30 +521,30 @@ var CREATIVES = {
 </section>
 <section class="wrap sec">
   <div class="title-row">
-    <div><p class="eyebrow reveal">The numbers, up front</p><h2 class="h-big reveal">What it costs you, and what you keep.</h2></div>
-    <p class="reveal">No hidden fees. You see the numbers before you apply.</p>
+    <div><p class="eyebrow reveal">Terms</p><h2 class="h-big reveal">Clear terms from the start.</h2></div>
+    <p class="reveal">No hidden fees. You see the terms before you apply.</p>
   </div>
 </section>
 <section class="wrap" style="padding-bottom:88px;margin-top:-24px">
-  <ol class="steps4"><li class="reveal"><img src="https://images.unsplash.com/photo-1562564055-71e051d33c19?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">01</span><h4>$0 to join</h4><p>No joining fee, ever. Applying is free.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">02</span><h4><i class="ph">[X]%</i> our cut</h4><p>Seaport takes its cut only when you get paid. Nothing before.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1500628550463-c8881a54d4d4?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">03</span><h4>100% yours</h4><p>You keep ownership of everything you make.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1552838333-b415b58a4c2b?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">04</span><h4>Typical pay</h4><p>Short brand video <i class="ph">[RANGE]</i>. Design project <i class="ph">[RANGE]</i>. Edit <i class="ph">[RANGE]</i>. Half-day shoot <i class="ph">[RANGE]</i>.</p></li></ol>
+  <ol class="steps4"><li class="reveal"><img src="https://images.unsplash.com/photo-1562564055-71e051d33c19?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">01</span><h4>No joining fee</h4><p>Applying and joining are free.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">02</span><h4><i class="ph">[X]%</i> commission</h4><p>Charged only when you are paid. Nothing upfront.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1500628550463-c8881a54d4d4?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">03</span><h4>Full ownership</h4><p>You retain the rights to everything you create.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1552838333-b415b58a4c2b?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">04</span><h4>Typical fees</h4><p>Short brand video <i class="ph">[RANGE]</i>. Design project <i class="ph">[RANGE]</i>. Edit <i class="ph">[RANGE]</i>. Half-day shoot <i class="ph">[RANGE]</i>.</p></li></ol>
 </section>
 <section class="wrap sec">
   <div class="title-row">
-    <div><p class="eyebrow reveal">Backing, in plain words</p><h2 class="h-big reveal">What backing means today.</h2></div>
-    <p class="reveal">What you get from Seaport now, not someday.</p>
+    <div><p class="eyebrow reveal">Support</p><h2 class="h-big reveal">What Seaport provides today.</h2></div>
+    <p class="reveal">Practical support, available now.</p>
   </div>
 </section>
 <section class="wrap" style="padding-bottom:88px;margin-top:-24px">
-  <ol class="steps4"><li class="reveal"><img src="https://images.unsplash.com/photo-1758691737278-3af15b37af48?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">01</span><h4>Mentoring</h4><p>A plan for your craft and your business, with check-ins from our team.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1758518731706-be5d5230e5a5?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">02</span><h4>Paid matching</h4><p>We bring briefs from companies and negotiate the fee for you.</p></li><li class="reveal"><img src="assets/img/hero-storefront.jpg" alt="" loading="lazy"><span class="n">03</span><h4>Showcase</h4><p>Space for your work in shops, malls and venues across Singapore.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1498075702571-ecb018f3752d?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">04</span><h4>Project support</h4><p><i class="ph">[EQUIPMENT, MATERIALS, GRANTS OR "COMING LATER"]</i></p></li></ol>
+  <ol class="steps4"><li class="reveal"><img src="https://images.unsplash.com/photo-1758691737278-3af15b37af48?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">01</span><h4>Mentoring</h4><p>A structured plan for your practice and your business, with regular reviews.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1758518731706-be5d5230e5a5?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">02</span><h4>Client matching</h4><p>We source briefs from companies and negotiate fees on your behalf.</p></li><li class="reveal"><img src="assets/img/hero-storefront.jpg" alt="" loading="lazy"><span class="n">03</span><h4>Exhibition</h4><p>Exhibition space in shops, malls and venues across Singapore.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1498075702571-ecb018f3752d?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">04</span><h4>Project support</h4><p><i class="ph">[EQUIPMENT, MATERIALS, GRANTS OR "COMING LATER"]</i></p></li></ol>
 </section>
 <section class="wrap sec">
   <div class="title-row">
-    <div><p class="eyebrow reveal">After you apply</p><h2 class="h-big reveal">What happens next.</h2></div>
-    <p class="reveal">A real person reads every application.</p>
+    <div><p class="eyebrow reveal">Process</p><h2 class="h-big reveal">After you apply.</h2></div>
+    <p class="reveal">Every application is reviewed by our team.</p>
   </div>
 </section>
 <section class="wrap" style="padding-bottom:88px;margin-top:-24px">
-  <ol class="steps4"><li class="reveal"><img src="assets/img/hero-app-phone.jpg" alt="" loading="lazy"><span class="n">01</span><h4>Apply</h4><p>A short form with your links or portfolio. About <i class="ph">[X]</i> minutes.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">02</span><h4>We review</h4><p>Our team looks at your work. Reply within <i class="ph">[X]</i> days.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1532622785990-d2c36a76f5a6?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">03</span><h4>A chat</h4><p>A call about your goals and the kind of work you want.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1766039132515-ea88dc3950bd?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">04</span><h4>Your plan</h4><p>Your first brief, showcase slot or development plan.</p></li></ol>
+  <ol class="steps4"><li class="reveal"><img src="assets/img/hero-app-phone.jpg" alt="" loading="lazy"><span class="n">01</span><h4>Apply</h4><p>Submit a short form with your portfolio or links. About <i class="ph">[X]</i> minutes.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">02</span><h4>Review</h4><p>Our team reviews your work personally. Reply within <i class="ph">[X]</i> days.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1532622785990-d2c36a76f5a6?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">03</span><h4>Introductory call</h4><p>A conversation about your goals and the work you want to do.</p></li><li class="reveal"><img src="https://images.unsplash.com/photo-1766039132515-ea88dc3950bd?w=900&q=72&auto=format&fit=crop" alt="" loading="lazy"><span class="n">04</span><h4>Your plan</h4><p>Your first brief, exhibition slot or development plan.</p></li></ol>
 </section>
 <section class="wrap" style="padding-bottom:88px">
 <div class="tr" id="train" aria-label="Seaport">
