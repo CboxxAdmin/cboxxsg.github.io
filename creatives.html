@@ -222,7 +222,7 @@ html.bee-cursor,html.bee-cursor *{cursor:none!important}
 .tr-loco svg{height:100%;width:auto;display:block;overflow:visible}
 .tr-word{position:absolute;left:0;bottom:8px;margin:0;font:700 clamp(84px,15vw,220px)/.8 var(--logo);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;will-change:transform}
 .tr .sp{transform-box:fill-box;transform-origin:center}
-.tr.run .sp{animation:wspin .5s linear infinite}
+.tr.run .sp{animation:wspin .8s linear infinite}
 @keyframes wspin{to{transform:rotate(-360deg)}}
 .tr .pf{fill:#cfcfcf;opacity:0}
 .tr.run .pf{animation:puff 1.4s ease-out infinite}.tr.run .p2{animation-delay:.45s}.tr.run .p3{animation-delay:.9s}
@@ -663,7 +663,7 @@ function endX(){return (tr.clientWidth-word.offsetWidth)/2}
 function idle(){place(endX(),-loco.offsetWidth-40)}
 function reset(){run_id++;running=false;tr.classList.remove("run");place(tr.clientWidth+40,tr.clientWidth+40)}
 function run(){
-  var id=++run_id,W=tr.clientWidth,lw=loco.offsetWidth,gap=6,x0=W+lw+gap,x1=endX(),T=2600,t0=null,split=null,lx=0,prev=null;
+  var id=++run_id,W=tr.clientWidth,lw=loco.offsetWidth,gap=6,x0=W+lw+gap,x1=endX(),T=4600,t0=null,split=null,lx=0,prev=null;
   running=true;tr.classList.add("run");
   function ease(p){return 1-Math.pow(1-p,3)}
   function f(ts){
@@ -671,7 +671,7 @@ function run(){
     if(t0===null){t0=ts;prev=ts}
     var p=Math.min(1,(ts-t0)/T),wx=x0+(x1-x0)*ease(p),dt=ts-prev;prev=ts;
     var speed=3*(x0-x1)*Math.pow(1-p,2)/T;
-    if(split===null){lx=wx-lw-gap;if(p>.32){split=speed}}else{lx-=split*dt}
+    if(split===null){lx=wx-lw-gap;if(p>.32){split=Math.max(speed,.25)}}else{lx-=split*dt}
     place(wx,lx);
     if(p<1||lx>-lw-20)requestAnimationFrame(f);else{running=false;tr.classList.remove("run")}
   }
