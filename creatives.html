@@ -658,33 +658,35 @@ function init(){
 }
 </script>
 <script>
-/* SEAPORT rolls in from the right pushing the train; the word stops in the middle, the train rolls on out of frame */
+/* SEAPORT rolls in from the right pushing the train; the word stops in the middle, the train rolls on out of frame.
+   Replays every time the strip scrolls back into view. */
 (function(){
 var tr=document.getElementById("train"),loco=document.getElementById("trLoco"),word=document.getElementById("trWord");
 if(!tr)return;
-var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,done=false;
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,run_id=0,running=false;
 function place(wx,lx){word.style.transform="translateX("+wx+"px)";loco.style.transform="translateX("+lx+"px)"}
 function endX(){return (tr.clientWidth-word.offsetWidth)/2}
 function idle(){place(endX(),-loco.offsetWidth-40)}
+function reset(){run_id++;running=false;tr.classList.remove("run");place(tr.clientWidth+40,tr.clientWidth+40)}
 function run(){
-  var W=tr.clientWidth,ww=word.offsetWidth,lw=loco.offsetWidth,gap=6,x0=W+lw+gap,x1=endX(),T=2600,t0=null,split=null,v=0,lx=0,prev=null;
-  tr.classList.add("run");
+  var id=++run_id,W=tr.clientWidth,lw=loco.offsetWidth,gap=6,x0=W+lw+gap,x1=endX(),T=2600,t0=null,split=null,lx=0,prev=null;
+  running=true;tr.classList.add("run");
   function ease(p){return 1-Math.pow(1-p,3)}
   function f(ts){
+    if(id!==run_id)return;
     if(t0===null){t0=ts;prev=ts}
     var p=Math.min(1,(ts-t0)/T),wx=x0+(x1-x0)*ease(p),dt=ts-prev;prev=ts;
-    var speed=3*(x0-x1)*Math.pow(1-p,2)/T; /* px per ms the word is moving */
-    if(split===null){lx=wx-lw-gap;if(p>.32){split=speed}}
-    else{lx-=split*dt}
+    var speed=3*(x0-x1)*Math.pow(1-p,2)/T;
+    if(split===null){lx=wx-lw-gap;if(p>.32){split=speed}}else{lx-=split*dt}
     place(wx,lx);
-    if(p<1||lx>-lw-20)requestAnimationFrame(f);else tr.classList.remove("run");
+    if(p<1||lx>-lw-20)requestAnimationFrame(f);else{running=false;tr.classList.remove("run")}
   }
   place(x0,x0-lw-gap);requestAnimationFrame(f);
 }
 if(reduce){idle();return}
-place(tr.clientWidth+40,tr.clientWidth+40);
-new IntersectionObserver(function(es){if(es[0].isIntersecting&&!done){done=true;run()}},{threshold:.5}).observe(tr);
-addEventListener("resize",function(){if(done&&!tr.classList.contains("run"))idle()});
+reset();
+new IntersectionObserver(function(es){var e=es[0];if(e.isIntersecting&&e.intersectionRatio>=.5){if(!running)run()}else if(!e.isIntersecting){reset()}},{threshold:[0,.5]}).observe(tr);
+addEventListener("resize",function(){if(!running)idle()});
 })();
 </script>
 </body>
