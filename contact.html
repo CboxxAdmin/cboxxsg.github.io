@@ -419,6 +419,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
         <div class="ct-photo"><img src="https://images.unsplash.com/photo-1508964942454-1a56651d54ac?w=1200&q=72&auto=format&fit=crop" alt="Gardens by the Bay, Singapore" loading="lazy"><p class="ct-pill"><i>✓</i>Now taking founding brands</p><p class="ct-pc"><b>1 day</b>Usual reply time</p></div>
       </aside>
       <form class="ct-form" id="ctForm" novalidate>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <fieldset class="ct-role"><legend>I'm a</legend>
           <label><input type="radio" name="role" id="role-biz" value="business" checked><span>Business</span></label>
           <label><input type="radio" name="role" id="role-creator" value="creator"><span>Creator</span></label>
@@ -673,9 +674,10 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     if(!ok){st.textContent="Fill in your name, a valid email and a message.";return}
     const subj=`${role==="creator"?"Creator":role==="creative"?"Creative":role==="business"?"Business":"Enquiry"}: ${name}`;
     const btn=f.querySelector(".ct-btn");btn.disabled=true;btn.textContent="Sending...";st.textContent="";
-    fetch("https://formspree.io/f/xdeajnjp",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
-      body:JSON.stringify({name:name,email:email,role:role,plan:Q.plan||"",addons:Q.addons.join(", "),message:msg,_subject:subj+(Q.plan?" ("+Q.plan+")":""),_replyto:email})})
-    .then(r=>{if(!r.ok)return r.json().catch(()=>({})).then(j=>{throw (j.errors&&j.errors.map(x=>x.message).join(" ")) || j.error || ("Error "+r.status)});f.reset();lbl.textContent=LBL.business;btn.textContent="Sent";st.textContent="Thanks "+name.split(" ")[0]+". We got your message and will reply to "+email+" soon.";setTimeout(()=>{btn.disabled=false;btn.textContent="Send message"},4000)})
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
+      body:JSON.stringify({access_key:"a8ef825d-75b6-4b35-9f97-510e2d0a1200",botcheck:f.botcheck&&f.botcheck.checked?true:"",subject:subj+(Q.plan?" ("+Q.plan+")":""),from_name:"Seaport website",name:name,email:email,replyto:email,role:role,plan:Q.plan||"",addons:Q.addons.join(", "),message:msg})})
+    .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success===false)throw (j.message||("Error "+r.status));return j}))
+    .then(()=>{f.reset();lbl.textContent=LBL.business;btn.textContent="Sent";st.textContent="Thanks "+name.split(" ")[0]+". We got your message and will reply to "+email+" soon.";setTimeout(()=>{btn.disabled=false;btn.textContent="Send message"},4000)})
     .catch(err=>{btn.disabled=false;btn.textContent="Send message";
       const body="Name: "+name+"\nEmail: "+email+(Q.plan?"\nPlan: "+Q.plan:"")+(Q.addons.length?"\nAdd-ons: "+Q.addons.join(", "):"")+"\n\n"+msg;
       const wa="https://wa.me/6584988225?text="+encodeURIComponent(subj+"\n"+body);
