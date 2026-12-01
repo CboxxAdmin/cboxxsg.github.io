@@ -57,7 +57,7 @@
 .dl-faq p{margin:0 0 18px;color:var(--muted);font-size:16px;line-height:1.55;max-width:60ch}
 .dl-join{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;padding-bottom:96px!important}
 .dl-note{color:var(--muted);font-size:16px;line-height:1.55}.dl-note a{color:var(--ink)}
-.dl-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;background:#fff;padding:32px;border-radius:4px}
+.dl-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;background:#fff;padding:32px;border-radius:4px}
 .dl-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#141416}
 .dl-form .full{grid-column:1/-1}
 .dl-form input,.dl-form select,.dl-form textarea{font:inherit;font-size:15px;font-weight:400;padding:12px 14px;border:1px solid #cfd0d4;border-radius:4px;background:#fafafa;color:#141416}
@@ -491,7 +491,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .dr p{margin:0 0 18px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.85)}
 .dr b{font-size:15px;font-weight:600}
 .dr:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media (max-width:860px){.dr-grid{grid-template-columns:1fr}.dr{aspect-ratio:4/3}}</style></head><body>
+@media (max-width:860px){.dr-grid{grid-template-columns:1fr}.dr{aspect-ratio:4/3}}</style><style>.dl-form label{min-width:0}.dl-form input:not([type=checkbox]),.dl-form textarea,.dl-form select{min-width:0;width:100%;box-sizing:border-box}</style></head><body>
 <canvas id="ink" aria-hidden="true"></canvas>
 
 <main id="main" data-page="start">
