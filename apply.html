@@ -435,26 +435,26 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
       <form class="ct-form ap-form" id="apForm" novalidate>
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <div class="ct-row">
-          <label class="ct-field"><span>Full name *</span><input id="ap-name" name="name" type="text" autocomplete="name" required></label>
-          <label class="ct-field"><span>Email *</span><input id="ap-email" name="email" type="email" autocomplete="email" required></label>
+          <label class="ct-field"><span>Full name *</span><input id="ap-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sarah Tan" required></label>
+          <label class="ct-field"><span>Email *</span><input id="ap-email" name="email" type="email" autocomplete="email" placeholder="e.g. you@gmail.com" required></label>
         </div>
         <label class="ct-field"><span>Based in</span><input name="country" type="text" data-country placeholder="Start typing, e.g. Singapore"></label>
         <label class="ct-field"><span>WhatsApp number (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+65"></label>
         <div class="ct-field ap-group"><span>Which platforms do you post on?</span><div class="ap-chips"><label><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label><label><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label><label><input type="checkbox" name="platforms" value="YouTube"><span>YouTube</span></label><label><input type="checkbox" name="platforms" value="Xiaohongshu"><span>Xiaohongshu</span></label><label><input type="checkbox" name="platforms" value="Facebook"><span>Facebook</span></label><label><input type="checkbox" name="platforms" value="Other"><span>Other</span></label></div></div>
         <div class="ct-row">
           <label class="ct-field"><span>TikTok username</span><input name="tiktok" type="text" placeholder="@"></label>
-          <label class="ct-field"><span>TikTok followers</span><input name="tiktokFollowers" type="number" min="0" inputmode="numeric"></label>
+          <label class="ct-field"><span>TikTok followers</span><input name="tiktokFollowers" type="number" min="0" placeholder="e.g. 12000" inputmode="numeric"></label>
         </div>
         <div class="ct-row">
           <label class="ct-field"><span>Instagram username</span><input name="instagram" type="text" placeholder="@"></label>
-          <label class="ct-field"><span>Instagram followers</span><input name="instagramFollowers" type="number" min="0" inputmode="numeric"></label>
+          <label class="ct-field"><span>Instagram followers</span><input name="instagramFollowers" type="number" min="0" placeholder="e.g. 5000" inputmode="numeric"></label>
         </div>
         <label class="ct-field"><span>Other platform and username</span><input name="other" type="text" placeholder="e.g. YouTube, @yourname"></label>
         <div class="ct-field ap-group"><span>Your niche</span><div class="ap-chips"><label><input type="checkbox" name="niche" value="Food"><span>Food</span></label><label><input type="checkbox" name="niche" value="Beauty"><span>Beauty</span></label><label><input type="checkbox" name="niche" value="Fashion"><span>Fashion</span></label><label><input type="checkbox" name="niche" value="Lifestyle"><span>Lifestyle</span></label><label><input type="checkbox" name="niche" value="Tech"><span>Tech</span></label><label><input type="checkbox" name="niche" value="Fitness"><span>Fitness</span></label><label><input type="checkbox" name="niche" value="Comedy"><span>Comedy</span></label><label><input type="checkbox" name="niche" value="Family"><span>Family</span></label><label><input type="checkbox" name="niche" value="Other"><span>Other</span></label></div></div>
         <div class="ct-field ap-group"><span>UGC or livestreamer?</span><div class="ap-chips"><label><input type="radio" name="type" value="UGC creator"><span>UGC creator</span></label><label><input type="radio" name="type" value="Livestreamer"><span>Livestreamer</span></label><label><input type="radio" name="type" value="Both"><span>Both</span></label></div></div>
         <div class="ct-row">
           <div class="ct-field ap-group"><span>Do you go live?</span><div class="ap-chips"><label><input type="radio" name="live" value="Yes"><span>Yes</span></label><label><input type="radio" name="live" value="No"><span>No</span></label></div></div>
-          <label class="ct-field"><span>Average views per video</span><input name="avgViews" type="number" min="0" step="100" inputmode="numeric"></label>
+          <label class="ct-field"><span>Average views per video</span><input name="avgViews" type="number" min="0" step="100" placeholder="e.g. 4000" inputmode="numeric"></label>
         </div>
         <label class="ct-field"><span>Link to your analytics screenshot or media kit (optional)</span><input name="shot" type="url" placeholder="Google Drive, Dropbox or Canva link"></label>
         <label class="ct-field"><span>Anything else we should know?</span><textarea name="notes" rows="4"></textarea></label>
