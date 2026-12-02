@@ -368,7 +368,22 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 <meta property="og:locale" content="en_SG">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "@id": "https://getseaport.com/#org", "name": "Seaport", "legalName": "Seaport Pte. Ltd.", "url": "https://getseaport.com/", "logo": "https://getseaport.com/assets/seaport/og-image.png", "image": "https://getseaport.com/assets/seaport/og-image.png", "description": "Seaport is an international creative marketing company in Singapore. It brings customers to businesses with conventional and unconventional marketing: TikTok and Instagram creator videos, livestream marketing, and coupon deals handed out in person, with every view, coupon and visit tracked.", "slogan": "Porting your brands", "foundingDate": "2026", "identifier": {"@type": "PropertyValue", "propertyID": "UEN", "value": "202619369N"}, "email": "team@getseaport.com", "telephone": "+65 8498 8225", "address": {"@type": "PostalAddress", "addressLocality": "Singapore", "addressCountry": "SG"}, "areaServed": [{"@type": "Country", "name": "Singapore"}, {"@type": "Place", "name": "Southeast Asia"}, {"@type": "Place", "name": "Worldwide"}], "knowsAbout": ["creator marketing", "influencer marketing", "UGC videos", "TikTok marketing", "Instagram marketing", "livestream marketing", "coupon marketing", "SME marketing in Singapore"], "sameAs": ["https://www.instagram.com/getseaport/", "https://www.facebook.com/profile.php?id=61592977871526"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Seaport services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Creator videos", "description": "Short TikTok and Instagram videos by vetted local and international creators, each with its own offer code. Any video under 1,000 views in 7 days is remade free."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Livestream marketing", "description": "Creators go live on TikTok with your brand on screen and a live offer code."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Coupon deals", "description": "Coupon deals handed out in person that bring new customers to your shop. Free for shops during launch."}}]}}</script>
 <style>/* no label dots */.ct-eye > i{display:none!important}</style>
-<style>.ct-alt{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.ct-alt a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none}.ct-alt-wa{background:#25D366;color:#0b2e18}.ct-alt-em{background:#141416;color:#fff}</style></head><body>
+<style>.ct-alt{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.ct-alt a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none}.ct-alt-wa{background:#25D366;color:#0b2e18}.ct-alt-em{background:#141416;color:#fff}</style><style>
+.ct-cr{display:flex;flex-direction:column;gap:22px;padding:22px 0 6px;border-top:1px solid rgba(236,237,239,.2)}
+.ct-cr[hidden]{display:none}
+.ct-cr-h{margin:0;font:600 12px var(--mono,Inter,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ap-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ap-chips label{cursor:pointer}
+.ap-chips input{position:absolute;opacity:0;pointer-events:none}
+.ap-chips span{display:inline-block;padding:8px 16px;border:1.5px solid rgba(236,237,239,.35);border-radius:999px;font-family:var(--display);font-weight:500;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;transition:all .2s}
+.ap-chips input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.ap-chips input:focus-visible+span{outline:2px solid currentColor;outline-offset:2px}
+.ct-cr select{font:inherit;font-size:17px;color:inherit;background:rgba(236,237,239,.07);border:1.5px solid rgba(236,237,239,.28);border-radius:6px;padding:13px 14px}
+.ct-cr select option{color:#141416}
+.ct-agree{flex-direction:row!important;align-items:center;gap:12px!important;cursor:pointer}
+.ct-agree input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.ct-agree.bad span{color:#ff6b6b}
+</style></head><body>
 <canvas id="ink" aria-hidden="true"></canvas>
 
 <main id="main" data-page="creators">
@@ -429,6 +444,29 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
         <div class="ct-row">
           <label class="ct-field"><span>Your name</span><input id="ct-name" name="name" type="text" autocomplete="name" required></label>
           <label class="ct-field"><span>Your email</span><input id="ct-email" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="ct-cr" id="ctCreator" hidden>
+          <p class="ct-cr-h">Creator application</p>
+          <label class="ct-field"><span>WhatsApp number (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+65"></label>
+          <div class="ct-field"><span>Which platforms do you post on?</span><div class="ap-chips"><label><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label><label><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label><label><input type="checkbox" name="platforms" value="YouTube"><span>YouTube</span></label><label><input type="checkbox" name="platforms" value="Xiaohongshu"><span>Xiaohongshu</span></label><label><input type="checkbox" name="platforms" value="Facebook"><span>Facebook</span></label><label><input type="checkbox" name="platforms" value="Other"><span>Other</span></label></div></div>
+          <div class="ct-row">
+            <label class="ct-field"><span>TikTok username</span><input name="tiktok" type="text" placeholder="@"></label>
+            <label class="ct-field"><span>TikTok followers</span><input name="tiktokFollowers" type="number" min="0" inputmode="numeric"></label>
+          </div>
+          <div class="ct-row">
+            <label class="ct-field"><span>Instagram username</span><input name="instagram" type="text" placeholder="@"></label>
+            <label class="ct-field"><span>Instagram followers</span><input name="instagramFollowers" type="number" min="0" inputmode="numeric"></label>
+          </div>
+          <label class="ct-field"><span>Other platform and username</span><input name="otherPlatform" type="text" placeholder="e.g. YouTube, @yourname"></label>
+          <div class="ct-field"><span>Your niche</span><div class="ap-chips"><label><input type="checkbox" name="niche" value="Food"><span>Food</span></label><label><input type="checkbox" name="niche" value="Beauty"><span>Beauty</span></label><label><input type="checkbox" name="niche" value="Fashion"><span>Fashion</span></label><label><input type="checkbox" name="niche" value="Lifestyle"><span>Lifestyle</span></label><label><input type="checkbox" name="niche" value="Tech"><span>Tech</span></label><label><input type="checkbox" name="niche" value="Fitness"><span>Fitness</span></label><label><input type="checkbox" name="niche" value="Comedy"><span>Comedy</span></label><label><input type="checkbox" name="niche" value="Family"><span>Family</span></label><label><input type="checkbox" name="niche" value="Other"><span>Other</span></label></div></div>
+          <div class="ct-field"><span>UGC or livestreamer?</span><div class="ap-chips"><label><input type="radio" name="ctype" value="UGC creator"><span>UGC creator</span></label><label><input type="radio" name="ctype" value="Livestreamer"><span>Livestreamer</span></label><label><input type="radio" name="ctype" value="Both"><span>Both</span></label></div></div>
+          <div class="ct-row">
+            <div class="ct-field"><span>Do you go live?</span><div class="ap-chips"><label><input type="radio" name="live" value="Yes"><span>Yes</span></label><label><input type="radio" name="live" value="No"><span>No</span></label></div></div>
+            <label class="ct-field"><span>Average views per video</span><input name="avgViews" type="number" min="0" inputmode="numeric"></label>
+          </div>
+          <label class="ct-field"><span>Link to your analytics screenshot or media kit (optional)</span><input name="shot" type="url" placeholder="Google Drive, Dropbox or Canva link"></label>
+          <label class="ct-field"><span>Based in</span><select name="country"><option value="">Choose a country</option><option>Singapore</option><option>Malaysia</option><option>Other</option></select></label>
+          <label class="ct-agree ct-field"><input id="ct-agree" type="checkbox" name="agree"><span>I agree Seaport can contact me about brand work *</span></label>
         </div>
         <label class="ct-field"><span id="msgLabel">What do you sell, and who do you want to reach?</span><textarea id="ct-msg" name="message" rows="6" required></textarea></label>
         <div class="ct-send"><button class="ct-btn" type="submit">Send message</button><p class="ct-status" id="ctStatus" aria-live="polite">We reply by email, usually within a day.</p></div>
@@ -667,17 +705,23 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
   if(Q.plan||Q.addons.length){const m=document.getElementById("ct-msg");const lines=[];if(Q.plan)lines.push("Plan: "+Q.plan);if(Q.addons.length)lines.push("Add-ons: "+Q.addons.join(", "));m.value=lines.join("\n")+"\n\nAbout my business: ";
     const box=document.createElement("p");box.className="ct-picked";box.textContent="Your quote request: "+lines.join(" · ");f.insertBefore(box,f.firstChild);
     setTimeout(()=>{f.scrollIntoView({block:"start"});},300)}
-  f.addEventListener("change",e=>{if(e.target.name==="role")lbl.textContent=LBL[e.target.value]});
+  const cr=document.getElementById("ctCreator"),msgF=document.getElementById("ct-msg");
+  function setRole(v){lbl.textContent=v==="creator"?"Anything else we should know? (optional)":LBL[v];cr.hidden=v!=="creator";msgF.required=v!=="creator";f.querySelector(".ct-btn").textContent=v==="creator"?"Send application":"Send message"}
+  f.addEventListener("change",e=>{if(e.target.name==="role")setRole(e.target.value)});
+  if(P.get("role")==="creator"){document.getElementById("role-creator").checked=true;setRole("creator")}
   f.addEventListener("submit",e=>{e.preventDefault();
     const role=f.role.value,name=f.name.value.trim(),email=f.email.value.trim(),msg=f.message.value.trim();let ok=true;
-    [["ct-name",name],["ct-email",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?email:""],["ct-msg",msg]].forEach(([id,v])=>{const fl=document.getElementById(id).closest(".ct-field");fl.classList.toggle("bad",!v);if(!v)ok=false});
-    if(!ok){st.textContent="Fill in your name, a valid email and a message.";return}
-    const subj=`${role==="creator"?"Creator":role==="creative"?"Creative":role==="business"?"Business":"Enquiry"}: ${name}`;
+    [["ct-name",name],["ct-email",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?email:""],["ct-msg",role==="creator"?"ok":msg]].forEach(([id,v])=>{const fl=document.getElementById(id).closest(".ct-field");fl.classList.toggle("bad",!v);if(!v)ok=false});
+    const ag=document.getElementById("ct-agree");if(role==="creator"){ag.closest(".ct-agree").classList.toggle("bad",!ag.checked);if(!ag.checked)ok=false}
+    if(!ok){st.textContent=role==="creator"?"Fill in your name, a valid email and tick the agreement.":"Fill in your name, a valid email and a message.";return}
+    const pick=n=>[...f.querySelectorAll('input[name="'+n+'"]:checked')].map(i=>i.value).join(", ")||"-",val=n=>(f.elements[n].value||"").trim()||"-";
+    const CR=role!=="creator"?{}:{"WhatsApp":val("whatsapp"),"Platforms":pick("platforms"),"TikTok username":val("tiktok"),"TikTok followers":val("tiktokFollowers"),"Instagram username":val("instagram"),"Instagram followers":val("instagramFollowers"),"Other platform and username":val("otherPlatform"),"Niche":pick("niche"),"UGC or livestreamer":pick("ctype"),"Goes live":pick("live"),"Average views per video":val("avgViews"),"Analytics link":val("shot"),"Based in":val("country"),"Agreed to be contacted":"Yes"};
+    const subj=`${role==="creator"?"Creator application":role==="creative"?"Creative":role==="business"?"Business":"Enquiry"}: ${name}`;
     const btn=f.querySelector(".ct-btn");btn.disabled=true;btn.textContent="Sending...";st.textContent="";
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
-      body:JSON.stringify({access_key:"a8ef825d-75b6-4b35-9f97-510e2d0a1200",botcheck:f.botcheck&&f.botcheck.checked?true:"",subject:subj+(Q.plan?" ("+Q.plan+")":""),from_name:"Seaport website",name:name,email:email,replyto:email,role:role,plan:Q.plan||"",addons:Q.addons.join(", "),message:msg})})
+      body:JSON.stringify({access_key:"a8ef825d-75b6-4b35-9f97-510e2d0a1200",botcheck:f.botcheck&&f.botcheck.checked?true:"",subject:subj+(Q.plan?" ("+Q.plan+")":""),from_name:"Seaport website",name:name,email:email,replyto:email,role:role,plan:Q.plan||"",addons:Q.addons.join(", "),...CR,message:msg||"-"})})
     .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success===false)throw (j.message||("Error "+r.status));return j}))
-    .then(()=>{f.reset();lbl.textContent=LBL.business;btn.textContent="Sent";st.textContent="Thanks "+name.split(" ")[0]+". We got your message and will reply to "+email+" soon.";setTimeout(()=>{btn.disabled=false;btn.textContent="Send message"},4000)})
+    .then(()=>{f.reset();setRole("business");btn.textContent="Sent";st.textContent="Thanks "+name.split(" ")[0]+". We got your message and will reply to "+email+" soon.";setTimeout(()=>{btn.disabled=false;btn.textContent="Send message"},4000)})
     .catch(err=>{btn.disabled=false;btn.textContent="Send message";
       const body="Name: "+name+"\nEmail: "+email+(Q.plan?"\nPlan: "+Q.plan:"")+(Q.addons.length?"\nAdd-ons: "+Q.addons.join(", "):"")+"\n\n"+msg;
       const wa="https://wa.me/6584988225?text="+encodeURIComponent(subj+"\n"+body);
