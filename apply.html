@@ -455,7 +455,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
           <div class="ct-field ap-group"><span>Do you go live?</span><div class="ap-chips"><label><input type="radio" name="live" value="Yes"><span>Yes</span></label><label><input type="radio" name="live" value="No"><span>No</span></label></div></div>
           <label class="ct-field"><span>Average views per video</span><input name="avgViews" type="number" min="0" inputmode="numeric"></label>
         </div>
-        <label class="ct-field"><span>Analytics screenshot (image, up to 8MB)</span><input name="shot" type="file" accept="image/*"></label>
+        <label class="ct-field"><span>Link to your analytics screenshot or media kit (optional)</span><input name="shot" type="url" placeholder="Google Drive, Dropbox or Canva link"></label>
         <label class="ct-field"><span>Based in</span><select name="country"><option value="">Choose a country</option><option>Singapore</option><option>Malaysia</option><option>Other</option></select></label>
         <label class="ct-field"><span>Anything else we should know?</span><textarea name="notes" rows="4"></textarea></label>
         <label class="ap-agree ct-field"><input id="ap-agree" type="checkbox" name="agree" required><span>I agree Seaport can contact me about brand work *</span></label>
@@ -825,9 +825,8 @@ if(!intro){main.classList.add("in")}else if(reduce){reveal()}else{
 })();
 </script>
 <script>/* face-safe crops */(function(){var P="50% 25%";function fix(r){(r||document).querySelectorAll('[style*="background-image"]').forEach(function(e){var b=e.style.backgroundImage||"";if(/unsplash|assets\/img\/creators/.test(b)&&e.dataset.fp!==b){e.style.backgroundPosition=P;e.dataset.fp=b}})}fix();new MutationObserver(function(){fix()}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["style"],childList:true})})();</script><script>
-/* creator application: sends to the Seaport Google Sheet (Apps Script web app) */
+/* creator application: emailed to the Seaport inbox via Web3Forms */
 (function(){
-var ENDPOINT="PASTE_WEB_APP_URL_HERE";
 var f=document.getElementById("apForm"),st=document.getElementById("apStatus");if(!f)return;
 function vals(n){return [].slice.call(f.querySelectorAll('input[name="'+n+'"]:checked')).map(function(i){return i.value})}
 function readFile(file){return new Promise(function(res,rej){if(!file)return res(null);if(file.size>8*1024*1024)return rej("That screenshot is over 8MB. Please use a smaller image.");var r=new FileReader();r.onload=function(){res({name:file.name,type:file.type,data:String(r.result).split(",")[1]})};r.onerror=function(){rej("Couldn't read that file.")};r.readAsDataURL(file)})}
@@ -837,10 +836,16 @@ f.addEventListener("submit",function(e){e.preventDefault();
   var ag=document.getElementById("ap-agree");ag.closest(".ap-agree").classList.toggle("bad",!ag.checked);if(!ag.checked)ok=false;
   if(!ok){st.textContent="Fill in your name, a valid email and tick the agreement.";return}
   var btn=f.querySelector(".ct-btn");btn.disabled=true;btn.textContent="Sending...";st.textContent="";
-  readFile(f.shot.files[0]).then(function(file){
-    var d={botcheck:f.botcheck.checked?"1":"",name:name,email:email,whatsapp:f.whatsapp.value.trim(),platforms:vals("platforms"),tiktok:f.tiktok.value.trim(),tiktokFollowers:f.tiktokFollowers.value,instagram:f.instagram.value.trim(),instagramFollowers:f.instagramFollowers.value,other:f.other.value.trim(),niche:vals("niche"),type:(vals("type")[0]||""),live:(vals("live")[0]||""),avgViews:f.avgViews.value,country:f.country.value,notes:f.notes.value.trim(),agree:true,file:file};
-    if(ENDPOINT.indexOf("http")!==0)throw "The application form isn't connected yet.";
-    return fetch(ENDPOINT,{method:"POST",body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw (j.error||"Something went wrong.")});
+  Promise.resolve().then(function(){
+    var D={access_key:"a8ef825d-75b6-4b35-9f97-510e2d0a1200",botcheck:f.botcheck.checked?true:"",subject:"Creator application: "+name,from_name:"Seaport website",replyto:email,
+      "Full name":name,"Email":email,"WhatsApp":f.whatsapp.value.trim()||"-","Platforms":vals("platforms").join(", ")||"-",
+      "TikTok username":f.tiktok.value.trim()||"-","TikTok followers":f.tiktokFollowers.value||"-",
+      "Instagram username":f.instagram.value.trim()||"-","Instagram followers":f.instagramFollowers.value||"-",
+      "Other platform and username":f.other.value.trim()||"-","Niche":vals("niche").join(", ")||"-",
+      "UGC or livestreamer":vals("type")[0]||"-","Goes live":vals("live")[0]||"-","Average views per video":f.avgViews.value||"-",
+      "Analytics link":f.shot.value.trim()||"-","Based in":f.country.value||"-","Anything else":f.notes.value.trim()||"-","Agreed to be contacted":"Yes"};
+    return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(D)})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false)throw (j.message||"Something went wrong.")})});
   }).then(function(){
     f.outerHTML='<div class="ap-done"><h3>Application received.</h3><p>Thanks '+name.split(" ")[0].replace(/[<>&"]/g,"")+'. We will review your profile and reply to your email within a few days.</p></div>';
   }).catch(function(err){btn.disabled=false;btn.textContent="Send application";
