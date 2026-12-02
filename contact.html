@@ -373,6 +373,13 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .ct-cr[hidden],.ct-mode[hidden]{display:none}
 .ct-mode{display:flex;flex-direction:column;gap:12px;margin:4px 0 4px}
 .ct-mode-q{font-size:14px;font-weight:600}
+.ct-qm input:checked+span{background:transparent!important;border-color:currentColor!important;color:inherit!important}
+.ct-appc span{border:2px solid var(--accent)!important;color:var(--accent);font-weight:600!important;animation:ctGlow 2.2s ease-in-out infinite}
+.ct-appc span b{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
+.ct-appc input:checked+span{color:#fff;animation:none}
+.ct-appc input:checked+span b{background:#fff;color:var(--accent)}
+@keyframes ctGlow{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 6px rgba(220,38,38,.18)}}
+@media (prefers-reduced-motion:reduce){.ct-appc span{animation:none}}
 .ct-mode-n{margin:0;font-size:14px;opacity:.75}
 .ct-mode-n a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .ct-cr-h{margin:0;font:600 12px var(--mono,Inter,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
@@ -452,8 +459,8 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
         <div class="ct-mode" id="ctMode" hidden>
           <span class="ct-mode-q">How do you want to reach us?</span>
           <div class="ap-chips">
-            <label><input type="radio" name="cmode" value="msg" checked><span>Quick message</span></label>
-            <label><input type="radio" name="cmode" value="app"><span>Fill in the application (2 min)</span></label>
+            <label class="ct-qm"><input type="radio" name="cmode" value="msg" checked><span>Quick message</span></label>
+            <label class="ct-appc"><input type="radio" name="cmode" value="app"><span>Fill in the application <b>2 min</b></span></label>
           </div>
           <p class="ct-mode-n">Or email us at <a href="mailto:team@getseaport.com?subject=Creator%20enquiry">team@getseaport.com</a></p>
         </div>
