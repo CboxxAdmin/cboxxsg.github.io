@@ -371,6 +371,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 <style>.ct-alt{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.ct-alt a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none}.ct-alt-wa{background:#25D366;color:#0b2e18}.ct-alt-em{background:#141416;color:#fff}</style><style>
 .ct-cr{display:flex;flex-direction:column;gap:22px;padding:22px 0 6px;border-top:1px solid rgba(236,237,239,.2)}
 .ct-cr[hidden],.ct-mode[hidden]{display:none}
+.ct-pnl{border-top:0;padding-top:0}
 .ct-mode{display:flex;flex-direction:column;gap:12px;margin:4px 0 4px}
 .ct-mode-q{font-size:14px;font-weight:600}
 .ct-qm input:checked+span{background:transparent!important;border-color:currentColor!important;color:inherit!important}
@@ -460,14 +461,35 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
           <span class="ct-mode-q">How do you want to reach us?</span>
           <div class="ap-chips">
             <label class="ct-qm"><input type="radio" name="cmode" value="msg" checked><span>Quick message</span></label>
-            <label class="ct-appc"><input type="radio" name="cmode" value="app"><span>Fill in the application <b>2 min</b></span></label>
+            <label class="ct-appc"><input type="radio" name="cmode" value="app"><span id="ctAppTxt">Fill in the application <b>2 min</b></span></label>
           </div>
-          <p class="ct-mode-n">Or email us at <a href="mailto:team@getseaport.com?subject=Creator%20enquiry">team@getseaport.com</a></p>
+          <p class="ct-mode-n">Or email us at <a id="ctMailto" href="mailto:team@getseaport.com">team@getseaport.com</a></p>
         </div>
-        <div class="ct-cr" id="ctCreator" hidden>
-          <p class="ct-cr-h">Creator application</p>
+        <div class="ct-cr" id="ctShared" hidden>
+          <p class="ct-cr-h" id="ctAppHead">Creator application</p>
           <label class="ct-field"><span>Based in</span><input name="country" type="text" data-country placeholder="Start typing, e.g. Singapore"></label>
           <label class="ct-field"><span>WhatsApp number (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+65"></label>
+        </div>
+        <div class="ct-cr ct-pnl" id="ctBusiness" hidden>
+          <div class="ct-row">
+            <label class="ct-field"><span>Company name</span><input name="company" type="text" autocomplete="organization" placeholder="e.g. Tan's Bakery"></label>
+            <label class="ct-field"><span>Website or social page (optional)</span><input name="site" type="text" placeholder="e.g. instagram.com/tansbakery"></label>
+          </div>
+          <div class="ct-field"><span>Your industry</span><div class="ap-chips"><label><input type="checkbox" name="industry" value="F&B"><span>F&B</span></label><label><input type="checkbox" name="industry" value="Beauty"><span>Beauty</span></label><label><input type="checkbox" name="industry" value="Fashion"><span>Fashion</span></label><label><input type="checkbox" name="industry" value="Retail"><span>Retail</span></label><label><input type="checkbox" name="industry" value="Health and fitness"><span>Health and fitness</span></label><label><input type="checkbox" name="industry" value="Tech"><span>Tech</span></label><label><input type="checkbox" name="industry" value="Education"><span>Education</span></label><label><input type="checkbox" name="industry" value="Property"><span>Property</span></label><label><input type="checkbox" name="industry" value="Other"><span>Other</span></label></div></div>
+          <div class="ct-field"><span>What do you need?</span><div class="ap-chips"><label><input type="checkbox" name="needs" value="Creator videos (UGC)"><span>Creator videos (UGC)</span></label><label><input type="checkbox" name="needs" value="Livestream selling"><span>Livestream selling</span></label><label><input type="checkbox" name="needs" value="Social media management"><span>Social media management</span></label><label><input type="checkbox" name="needs" value="Content production"><span>Content production</span></label><label><input type="checkbox" name="needs" value="Paid ads"><span>Paid ads</span></label><label><input type="checkbox" name="needs" value="A full campaign"><span>A full campaign</span></label><label><input type="checkbox" name="needs" value="Not sure yet"><span>Not sure yet</span></label></div></div>
+          <div class="ct-field"><span>Monthly budget</span><div class="ap-chips"><label><input type="radio" name="budget" value="Under S$1k"><span>Under S$1k</span></label><label><input type="radio" name="budget" value="S$1k to 3k"><span>S$1k to 3k</span></label><label><input type="radio" name="budget" value="S$3k to 10k"><span>S$3k to 10k</span></label><label><input type="radio" name="budget" value="S$10k+"><span>S$10k+</span></label><label><input type="radio" name="budget" value="Not sure"><span>Not sure</span></label></div></div>
+          <div class="ct-field"><span>When do you want to start?</span><div class="ap-chips"><label><input type="radio" name="start" value="As soon as possible"><span>As soon as possible</span></label><label><input type="radio" name="start" value="Within a month"><span>Within a month</span></label><label><input type="radio" name="start" value="In 1 to 3 months"><span>In 1 to 3 months</span></label><label><input type="radio" name="start" value="Just exploring"><span>Just exploring</span></label></div></div>
+          <label class="ct-field"><span>Who do you want to reach?</span><input name="audience" type="text" placeholder="e.g. young professionals in Singapore"></label>
+        </div>
+        <div class="ct-cr ct-pnl" id="ctCreative" hidden>
+          <div class="ct-field"><span>Your field</span><div class="ap-chips"><label><input type="checkbox" name="field" value="Graphic design"><span>Graphic design</span></label><label><input type="checkbox" name="field" value="Illustration"><span>Illustration</span></label><label><input type="checkbox" name="field" value="Photography"><span>Photography</span></label><label><input type="checkbox" name="field" value="Videography"><span>Videography</span></label><label><input type="checkbox" name="field" value="Video editing"><span>Video editing</span></label><label><input type="checkbox" name="field" value="Animation and motion"><span>Animation and motion</span></label><label><input type="checkbox" name="field" value="Music and audio"><span>Music and audio</span></label><label><input type="checkbox" name="field" value="Fine art"><span>Fine art</span></label><label><input type="checkbox" name="field" value="Writing"><span>Writing</span></label><label><input type="checkbox" name="field" value="UI and UX"><span>UI and UX</span></label><label><input type="checkbox" name="field" value="Other"><span>Other</span></label></div></div>
+          <label class="ct-field"><span>Portfolio link</span><input name="portfolio" type="text" placeholder="e.g. behance.net/yourname or a Google Drive link"></label>
+          <label class="ct-field"><span>Instagram or other handle (optional)</span><input name="cvHandle" type="text" placeholder="@"></label>
+          <div class="ct-field"><span>Experience</span><div class="ap-chips"><label><input type="radio" name="exp" value="Student"><span>Student</span></label><label><input type="radio" name="exp" value="Under 2 years"><span>Under 2 years</span></label><label><input type="radio" name="exp" value="2 to 5 years"><span>2 to 5 years</span></label><label><input type="radio" name="exp" value="5+ years"><span>5+ years</span></label></div></div>
+          <div class="ct-field"><span>What are you looking for?</span><div class="ap-chips"><label><input type="checkbox" name="seek" value="Paid projects from brands"><span>Paid projects from brands</span></label><label><input type="checkbox" name="seek" value="Part-time work"><span>Part-time work</span></label><label><input type="checkbox" name="seek" value="Full-time work"><span>Full-time work</span></label><label><input type="checkbox" name="seek" value="Investors to back my work"><span>Investors to back my work</span></label><label><input type="checkbox" name="seek" value="Collaborations"><span>Collaborations</span></label></div></div>
+          <label class="ct-agree ct-field"><input id="ct-agree-cv" type="checkbox"><span>I agree Seaport can contact me about creative work *</span></label>
+        </div>
+<div class="ct-cr ct-pnl" id="ctCreator" hidden>
           <div class="ct-field"><span>Which platforms do you post on?</span><div class="ap-chips"><label><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label><label><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label><label><input type="checkbox" name="platforms" value="YouTube"><span>YouTube</span></label><label><input type="checkbox" name="platforms" value="Xiaohongshu"><span>Xiaohongshu</span></label><label><input type="checkbox" name="platforms" value="Facebook"><span>Facebook</span></label><label><input type="checkbox" name="platforms" value="Other"><span>Other</span></label></div></div>
           <div class="ct-row">
             <label class="ct-field"><span>TikTok username</span><input name="tiktok" type="text" placeholder="@"></label>
@@ -724,19 +746,28 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
   if(Q.plan||Q.addons.length){const m=document.getElementById("ct-msg");const lines=[];if(Q.plan)lines.push("Plan: "+Q.plan);if(Q.addons.length)lines.push("Add-ons: "+Q.addons.join(", "));m.value=lines.join("\n")+"\n\nAbout my business: ";
     const box=document.createElement("p");box.className="ct-picked";box.textContent="Your quote request: "+lines.join(" · ");f.insertBefore(box,f.firstChild);
     setTimeout(()=>{f.scrollIntoView({block:"start"});},300)}
-  const cr=document.getElementById("ctCreator"),msgF=document.getElementById("ct-msg");
-  const md=document.getElementById("ctMode"),isApp=()=>f.role.value==="creator"&&f.cmode.value==="app";
-  function setRole(v){md.hidden=v!=="creator";const a=isApp();lbl.textContent=a?"Anything else we should know? (optional)":LBL[v];cr.hidden=!a;msgF.required=!a;f.querySelector(".ct-btn").textContent=a?"Send application":"Send message"}
+  const msgF=document.getElementById("ct-msg"),md=document.getElementById("ctMode"),sh=document.getElementById("ctShared");
+  const PANEL={creator:document.getElementById("ctCreator"),business:document.getElementById("ctBusiness"),creative:document.getElementById("ctCreative")};
+  const AGREE={creator:"ct-agree",creative:"ct-agree-cv"};
+  const KIND={business:["Fill in the brief","Business brief","Send brief","Business brief"],creator:["Fill in the application","Creator application","Send application","Creator application"],creative:["Fill in the application","Creative application","Send application","Creative application"]};
+  const isApp=()=>!!PANEL[f.role.value]&&f.cmode.value==="app";
+  function setRole(v){md.hidden=!PANEL[v];const a=isApp(),k=KIND[v];
+    if(k){document.getElementById("ctAppTxt").innerHTML=k[0]+" <b>2 min</b>";document.getElementById("ctAppHead").textContent=k[1];document.getElementById("ctMailto").href="mailto:team@getseaport.com?subject="+encodeURIComponent((v==="business"?"Business":v==="creator"?"Creator":"Creative")+" enquiry")}
+    sh.hidden=!a;Object.keys(PANEL).forEach(r=>PANEL[r].hidden=!(a&&r===v));
+    lbl.textContent=a?"Anything else we should know? (optional)":LBL[v];msgF.required=!a;f.querySelector(".ct-btn").textContent=a?k[2]:"Send message"}
   f.addEventListener("change",e=>{if(e.target.name==="role"||e.target.name==="cmode")setRole(f.role.value)});
-  if(P.get("role")==="creator"){document.getElementById("role-creator").checked=true;if(P.get("apply"))f.querySelector('input[name=cmode][value=app]').checked=true;setRole("creator")}
+  {const r=P.get("role"),rid={business:"role-biz",creator:"role-creator",creative:"role-creative",other:"role-other"}[r];if(rid){document.getElementById(rid).checked=true;if(P.get("apply"))f.querySelector('input[name=cmode][value=app]').checked=true}setRole(f.role.value)}
   f.addEventListener("submit",e=>{e.preventDefault();
     const role=f.role.value,APP=isApp(),name=f.name.value.trim(),email=f.email.value.trim(),msg=f.message.value.trim();let ok=true;
     [["ct-name",name],["ct-email",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?email:""],["ct-msg",APP?"ok":msg]].forEach(([id,v])=>{const fl=document.getElementById(id).closest(".ct-field");fl.classList.toggle("bad",!v);if(!v)ok=false});
-    const ag=document.getElementById("ct-agree");if(APP){ag.closest(".ct-agree").classList.toggle("bad",!ag.checked);if(!ag.checked)ok=false}
-    if(!ok){st.textContent=APP?"Fill in your name, a valid email and tick the agreement.":"Fill in your name, a valid email and a message.";return}
+    const ag=APP&&AGREE[role]&&document.getElementById(AGREE[role]);if(ag){ag.closest(".ct-agree").classList.toggle("bad",!ag.checked);if(!ag.checked)ok=false}
+    if(!ok){st.textContent=ag?"Fill in your name, a valid email and tick the agreement.":"Fill in your name, a valid email"+(APP?".":" and a message.");return}
     const pick=n=>[...f.querySelectorAll('input[name="'+n+'"]:checked')].map(i=>i.value).join(", ")||"-",val=n=>(f.elements[n].value||"").trim()||"-";
-    const CR=!APP?{}:{"WhatsApp":val("whatsapp"),"Platforms":pick("platforms"),"TikTok username":val("tiktok"),"TikTok followers":val("tiktokFollowers"),"Instagram username":val("instagram"),"Instagram followers":val("instagramFollowers"),"Other platform and username":val("otherPlatform"),"Niche":pick("niche"),"UGC or livestreamer":pick("ctype"),"Goes live":pick("live"),"Average views per video":val("avgViews"),"Analytics link":val("shot"),"Based in":val("country"),"Agreed to be contacted":"Yes"};
-    const subj=`${APP?"Creator application":role==="creator"?"Creator":role==="creative"?"Creative":role==="business"?"Business":"Enquiry"}: ${name}`;
+    const BASE={"Based in":val("country"),"WhatsApp":val("whatsapp")};
+    const CR=!APP?{}:role==="creator"?{...BASE,"Platforms":pick("platforms"),"TikTok username":val("tiktok"),"TikTok followers":val("tiktokFollowers"),"Instagram username":val("instagram"),"Instagram followers":val("instagramFollowers"),"Other platform and username":val("otherPlatform"),"Niche":pick("niche"),"UGC or livestreamer":pick("ctype"),"Goes live":pick("live"),"Average views per video":val("avgViews"),"Analytics link":val("shot"),"Agreed to be contacted":"Yes"}
+      :role==="business"?{...BASE,"Company":val("company"),"Website or social":val("site"),"Industry":pick("industry"),"Needs":pick("needs"),"Monthly budget":pick("budget"),"Start":pick("start"),"Target audience":val("audience")}
+      :{...BASE,"Field":pick("field"),"Portfolio":val("portfolio"),"Handle":val("cvHandle"),"Experience":pick("exp"),"Looking for":pick("seek"),"Agreed to be contacted":"Yes"};
+    const subj=`${APP?KIND[role][3]:role==="creator"?"Creator":role==="creative"?"Creative":role==="business"?"Business":"Enquiry"}: ${name}`;
     const btn=f.querySelector(".ct-btn");btn.disabled=true;btn.textContent="Sending...";st.textContent="";
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
       body:JSON.stringify({access_key:"a8ef825d-75b6-4b35-9f97-510e2d0a1200",botcheck:f.botcheck&&f.botcheck.checked?true:"",subject:subj+(Q.plan?" ("+Q.plan+")":""),from_name:"Seaport website",name:name,email:email,replyto:email,role:role,plan:Q.plan||"",addons:Q.addons.join(", "),...CR,message:msg||"-"})})
