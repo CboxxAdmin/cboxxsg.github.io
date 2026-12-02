@@ -107,6 +107,14 @@ main.in{opacity:1;transform:none}
 .card .tag{grid-column:2;color:var(--muted)}
 .rail-hint{font-family:var(--mono);font-size:12px;color:var(--muted);padding-block:4px 0}
 
+/* touch tablets: the work rail becomes a swipeable carousel, like on phones */
+@media (hover:none) and (pointer:coarse) and (min-width:721px){
+  #work{height:auto!important}
+  #work .pin{position:static;height:auto;overflow:visible;padding-block:24px 8px}
+  #work .rail{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:12px;scroll-padding-inline:max(16px,env(safe-area-inset-left,0px))}
+  #work .card{width:min(46vw,440px);scroll-snap-align:start}
+  #work .card .img{background-position:50% 30%!important;transition:none}
+}
 /* process story */
 #process{position:relative}
 .pin2{position:sticky;top:calc(var(--hmin,64px) + env(safe-area-inset-top,0px));min-height:calc(100vh - var(--hmin,64px) - env(safe-area-inset-top,0px));display:flex;flex-direction:column;justify-content:center;width:100%}
@@ -711,7 +719,7 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
 <script>
 /* ===== Free Unsplash photos (Unsplash License: free for commercial use, no credit required).
    Swap any of these for your own, e.g. "img/kim1.jpg". If a photo can't load, a placeholder shows instead. ===== */
-const MOB=matchMedia("(max-width:720px)");
+const MOB=matchMedia("(max-width:720px)"),RAILM=matchMedia("(max-width:720px), (hover:none) and (pointer:coarse)");
 const U=id=>`https://images.unsplash.com/photo-${id}?w=${MOB.matches?600:900}&q=70&auto=format&fit=crop`;
 const WORK_IMG=["1774370793471-bcce76220042","1653038417395-3015b6e5486b","1764162051296-63c5cddf6ba6","1638969725799-40c112559cbc","1564697364552-7f25dd160f2f","1763038311036-6d18805537e5"].map(U);WORK_IMG[0]=U("1728044849236-5e8a061e1895");WORK_IMG[1]="assets/img/seaport-creator-filming.jpg";
 const SCENE_IMG=["1600405733205-ad7312113e2c","1656360542295-e6b25b4e40e6","1581601442673-c3370bb99d8d"].map(U);
@@ -867,7 +875,7 @@ function measure(){
   S=Math.min(1,40/word.offsetHeight);
   H0=HMIN;/* big wordmark now lives in its own section after the hero */
   root.style.setProperty("--h0",H0+"px");root.style.setProperty("--hmin",HMIN+"px");
-  work.style.height=(reduce||MOB.matches)?"auto":(innerHeight*1.7)+"px";
+  work.style.height=(reduce||RAILM.matches)?"auto":(innerHeight*1.7)+"px";
   if(proc)proc.style.height=reduce?"auto":(innerHeight*3)+"px";
   onScroll();
 }
@@ -881,10 +889,10 @@ function onScroll(){
   const top=work.offsetTop-HMIN,span=work.offsetHeight-innerHeight;
   const q=span>0?Math.min(1,Math.max(0,(y-top)/span)):0;
   const e=q*q*(3-2*q);
-  rail.style.transform=MOB.matches?"none":`translate3d(${-e*innerWidth*.12}px,0,0) scale(${1-e*.3})`;
+  rail.style.transform=RAILM.matches?"none":`translate3d(${-e*innerWidth*.12}px,0,0) scale(${1-e*.3})`;
   head.classList.toggle("hide",y<pd.offsetTop+pd.offsetHeight-HMIN-4);
   procScroll(y);bandScroll();
-  if(!MOB.matches)rail.querySelectorAll(".img").forEach((el,i)=>{const r=el.getBoundingClientRect();const c=(r.left+r.width/2)/innerWidth-.5;el.style.backgroundPosition=`${50+c*30}% 25%`});
+  if(!RAILM.matches)rail.querySelectorAll(".img").forEach((el,i)=>{const r=el.getBoundingClientRect();const c=(r.left+r.width/2)/innerWidth-.5;el.style.backgroundPosition=`${50+c*30}% 25%`});
 }
 if(reduce)document.body.classList.add("static");
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",measure);
