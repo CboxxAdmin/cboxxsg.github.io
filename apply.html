@@ -456,7 +456,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
           <label class="ct-field"><span>Average views per video</span><input name="avgViews" type="number" min="0" inputmode="numeric"></label>
         </div>
         <label class="ct-field"><span>Link to your analytics screenshot or media kit (optional)</span><input name="shot" type="url" placeholder="Google Drive, Dropbox or Canva link"></label>
-        <label class="ct-field"><span>Based in</span><select name="country"><option value="">Choose a country</option><option>Singapore</option><option>Malaysia</option><option>Other</option></select></label>
+        <label class="ct-field"><span>Based in</span><input name="country" type="text" data-country placeholder="Start typing, e.g. Singapore"></label>
         <label class="ct-field"><span>Anything else we should know?</span><textarea name="notes" rows="4"></textarea></label>
         <label class="ap-agree ct-field"><input id="ap-agree" type="checkbox" name="agree" required><span>I agree Seaport can contact me about brand work *</span></label>
         <div class="ct-send"><button class="ct-btn" type="submit">Send application</button><p class="ct-status" id="apStatus" aria-live="polite">We reply by email, usually within a few days.</p></div>
@@ -853,4 +853,5 @@ f.addEventListener("submit",function(e){e.preventDefault();
 });
 })();
 </script>
+<script src="assets/js/country-picker.js" defer></script>
 </body></html>

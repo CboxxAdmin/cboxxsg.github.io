@@ -484,7 +484,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
             <label class="ct-field"><span>Average views per video</span><input name="avgViews" type="number" min="0" inputmode="numeric"></label>
           </div>
           <label class="ct-field"><span>Link to your analytics screenshot or media kit (optional)</span><input name="shot" type="url" placeholder="Google Drive, Dropbox or Canva link"></label>
-          <label class="ct-field"><span>Based in</span><select name="country"><option value="">Choose a country</option><option>Singapore</option><option>Malaysia</option><option>Other</option></select></label>
+          <label class="ct-field"><span>Based in</span><input name="country" type="text" data-country placeholder="Start typing, e.g. Singapore"></label>
           <label class="ct-agree ct-field"><input id="ct-agree" type="checkbox" name="agree"><span>I agree Seaport can contact me about brand work *</span></label>
         </div>
         <label class="ct-field"><span id="msgLabel">What do you sell, and who do you want to reach?</span><textarea id="ct-msg" name="message" rows="6" required></textarea></label>
@@ -860,4 +860,5 @@ if(!intro){main.classList.add("in")}else if(reduce){reveal()}else{
   document.getElementById("mTheme").addEventListener("click",function(){var t=document.getElementById("themeBtn");t&&t.click()});
 })();
 </script>
-<script>/* face-safe crops */(function(){var P="50% 25%";function fix(r){(r||document).querySelectorAll('[style*="background-image"]').forEach(function(e){var b=e.style.backgroundImage||"";if(/unsplash|assets\/img\/creators/.test(b)&&e.dataset.fp!==b){e.style.backgroundPosition=P;e.dataset.fp=b}})}fix();new MutationObserver(function(){fix()}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["style"],childList:true})})();</script></body></html>
+<script>/* face-safe crops */(function(){var P="50% 25%";function fix(r){(r||document).querySelectorAll('[style*="background-image"]').forEach(function(e){var b=e.style.backgroundImage||"";if(/unsplash|assets\/img\/creators/.test(b)&&e.dataset.fp!==b){e.style.backgroundPosition=P;e.dataset.fp=b}})}fix();new MutationObserver(function(){fix()}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["style"],childList:true})})();</script><script src="assets/js/country-picker.js" defer></script>
+</body></html>
