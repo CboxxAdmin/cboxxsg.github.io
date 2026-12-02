@@ -370,7 +370,11 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 <style>/* no label dots */.ct-eye > i{display:none!important}</style>
 <style>.ct-alt{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.ct-alt a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none}.ct-alt-wa{background:#25D366;color:#0b2e18}.ct-alt-em{background:#141416;color:#fff}</style><style>
 .ct-cr{display:flex;flex-direction:column;gap:22px;padding:22px 0 6px;border-top:1px solid rgba(236,237,239,.2)}
-.ct-cr[hidden]{display:none}
+.ct-cr[hidden],.ct-mode[hidden]{display:none}
+.ct-mode{display:flex;flex-direction:column;gap:12px;margin:4px 0 4px}
+.ct-mode-q{font-size:14px;font-weight:600}
+.ct-mode-n{margin:0;font-size:14px;opacity:.75}
+.ct-mode-n a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .ct-cr-h{margin:0;font:600 12px var(--mono,Inter,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .ap-chips{display:flex;flex-wrap:wrap;gap:8px}
 .ap-chips label{cursor:pointer}
@@ -444,6 +448,14 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
         <div class="ct-row">
           <label class="ct-field"><span>Your name</span><input id="ct-name" name="name" type="text" autocomplete="name" required></label>
           <label class="ct-field"><span>Your email</span><input id="ct-email" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="ct-mode" id="ctMode" hidden>
+          <span class="ct-mode-q">How do you want to reach us?</span>
+          <div class="ap-chips">
+            <label><input type="radio" name="cmode" value="msg" checked><span>Quick message</span></label>
+            <label><input type="radio" name="cmode" value="app"><span>Fill in the application (2 min)</span></label>
+          </div>
+          <p class="ct-mode-n">Or email us at <a href="mailto:team@getseaport.com?subject=Creator%20enquiry">team@getseaport.com</a></p>
         </div>
         <div class="ct-cr" id="ctCreator" hidden>
           <p class="ct-cr-h">Creator application</p>
@@ -706,17 +718,18 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     const box=document.createElement("p");box.className="ct-picked";box.textContent="Your quote request: "+lines.join(" · ");f.insertBefore(box,f.firstChild);
     setTimeout(()=>{f.scrollIntoView({block:"start"});},300)}
   const cr=document.getElementById("ctCreator"),msgF=document.getElementById("ct-msg");
-  function setRole(v){lbl.textContent=v==="creator"?"Anything else we should know? (optional)":LBL[v];cr.hidden=v!=="creator";msgF.required=v!=="creator";f.querySelector(".ct-btn").textContent=v==="creator"?"Send application":"Send message"}
-  f.addEventListener("change",e=>{if(e.target.name==="role")setRole(e.target.value)});
-  if(P.get("role")==="creator"){document.getElementById("role-creator").checked=true;setRole("creator")}
+  const md=document.getElementById("ctMode"),isApp=()=>f.role.value==="creator"&&f.cmode.value==="app";
+  function setRole(v){md.hidden=v!=="creator";const a=isApp();lbl.textContent=a?"Anything else we should know? (optional)":LBL[v];cr.hidden=!a;msgF.required=!a;f.querySelector(".ct-btn").textContent=a?"Send application":"Send message"}
+  f.addEventListener("change",e=>{if(e.target.name==="role"||e.target.name==="cmode")setRole(f.role.value)});
+  if(P.get("role")==="creator"){document.getElementById("role-creator").checked=true;if(P.get("apply"))f.querySelector('input[name=cmode][value=app]').checked=true;setRole("creator")}
   f.addEventListener("submit",e=>{e.preventDefault();
-    const role=f.role.value,name=f.name.value.trim(),email=f.email.value.trim(),msg=f.message.value.trim();let ok=true;
-    [["ct-name",name],["ct-email",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?email:""],["ct-msg",role==="creator"?"ok":msg]].forEach(([id,v])=>{const fl=document.getElementById(id).closest(".ct-field");fl.classList.toggle("bad",!v);if(!v)ok=false});
-    const ag=document.getElementById("ct-agree");if(role==="creator"){ag.closest(".ct-agree").classList.toggle("bad",!ag.checked);if(!ag.checked)ok=false}
-    if(!ok){st.textContent=role==="creator"?"Fill in your name, a valid email and tick the agreement.":"Fill in your name, a valid email and a message.";return}
+    const role=f.role.value,APP=isApp(),name=f.name.value.trim(),email=f.email.value.trim(),msg=f.message.value.trim();let ok=true;
+    [["ct-name",name],["ct-email",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?email:""],["ct-msg",APP?"ok":msg]].forEach(([id,v])=>{const fl=document.getElementById(id).closest(".ct-field");fl.classList.toggle("bad",!v);if(!v)ok=false});
+    const ag=document.getElementById("ct-agree");if(APP){ag.closest(".ct-agree").classList.toggle("bad",!ag.checked);if(!ag.checked)ok=false}
+    if(!ok){st.textContent=APP?"Fill in your name, a valid email and tick the agreement.":"Fill in your name, a valid email and a message.";return}
     const pick=n=>[...f.querySelectorAll('input[name="'+n+'"]:checked')].map(i=>i.value).join(", ")||"-",val=n=>(f.elements[n].value||"").trim()||"-";
-    const CR=role!=="creator"?{}:{"WhatsApp":val("whatsapp"),"Platforms":pick("platforms"),"TikTok username":val("tiktok"),"TikTok followers":val("tiktokFollowers"),"Instagram username":val("instagram"),"Instagram followers":val("instagramFollowers"),"Other platform and username":val("otherPlatform"),"Niche":pick("niche"),"UGC or livestreamer":pick("ctype"),"Goes live":pick("live"),"Average views per video":val("avgViews"),"Analytics link":val("shot"),"Based in":val("country"),"Agreed to be contacted":"Yes"};
-    const subj=`${role==="creator"?"Creator application":role==="creative"?"Creative":role==="business"?"Business":"Enquiry"}: ${name}`;
+    const CR=!APP?{}:{"WhatsApp":val("whatsapp"),"Platforms":pick("platforms"),"TikTok username":val("tiktok"),"TikTok followers":val("tiktokFollowers"),"Instagram username":val("instagram"),"Instagram followers":val("instagramFollowers"),"Other platform and username":val("otherPlatform"),"Niche":pick("niche"),"UGC or livestreamer":pick("ctype"),"Goes live":pick("live"),"Average views per video":val("avgViews"),"Analytics link":val("shot"),"Based in":val("country"),"Agreed to be contacted":"Yes"};
+    const subj=`${APP?"Creator application":role==="creator"?"Creator":role==="creative"?"Creative":role==="business"?"Business":"Enquiry"}: ${name}`;
     const btn=f.querySelector(".ct-btn");btn.disabled=true;btn.textContent="Sending...";st.textContent="";
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
       body:JSON.stringify({access_key:"a8ef825d-75b6-4b35-9f97-510e2d0a1200",botcheck:f.botcheck&&f.botcheck.checked?true:"",subject:subj+(Q.plan?" ("+Q.plan+")":""),from_name:"Seaport website",name:name,email:email,replyto:email,role:role,plan:Q.plan||"",addons:Q.addons.join(", "),...CR,message:msg||"-"})})
