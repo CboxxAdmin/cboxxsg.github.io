@@ -466,6 +466,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
         </div>
         <div class="ct-cr" id="ctCreator" hidden>
           <p class="ct-cr-h">Creator application</p>
+          <label class="ct-field"><span>Based in</span><input name="country" type="text" data-country placeholder="Start typing, e.g. Singapore"></label>
           <label class="ct-field"><span>WhatsApp number (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+65"></label>
           <div class="ct-field"><span>Which platforms do you post on?</span><div class="ap-chips"><label><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label><label><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label><label><input type="checkbox" name="platforms" value="YouTube"><span>YouTube</span></label><label><input type="checkbox" name="platforms" value="Xiaohongshu"><span>Xiaohongshu</span></label><label><input type="checkbox" name="platforms" value="Facebook"><span>Facebook</span></label><label><input type="checkbox" name="platforms" value="Other"><span>Other</span></label></div></div>
           <div class="ct-row">
@@ -484,7 +485,6 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
             <label class="ct-field"><span>Average views per video</span><input name="avgViews" type="number" min="0" inputmode="numeric"></label>
           </div>
           <label class="ct-field"><span>Link to your analytics screenshot or media kit (optional)</span><input name="shot" type="url" placeholder="Google Drive, Dropbox or Canva link"></label>
-          <label class="ct-field"><span>Based in</span><input name="country" type="text" data-country placeholder="Start typing, e.g. Singapore"></label>
           <label class="ct-agree ct-field"><input id="ct-agree" type="checkbox" name="agree"><span>I agree Seaport can contact me about brand work *</span></label>
         </div>
         <label class="ct-field"><span id="msgLabel">What do you sell, and who do you want to reach?</span><textarea id="ct-msg" name="message" rows="6" required></textarea></label>
@@ -860,5 +860,5 @@ if(!intro){main.classList.add("in")}else if(reduce){reveal()}else{
   document.getElementById("mTheme").addEventListener("click",function(){var t=document.getElementById("themeBtn");t&&t.click()});
 })();
 </script>
-<script>/* face-safe crops */(function(){var P="50% 25%";function fix(r){(r||document).querySelectorAll('[style*="background-image"]').forEach(function(e){var b=e.style.backgroundImage||"";if(/unsplash|assets\/img\/creators/.test(b)&&e.dataset.fp!==b){e.style.backgroundPosition=P;e.dataset.fp=b}})}fix();new MutationObserver(function(){fix()}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["style"],childList:true})})();</script><script src="assets/js/country-picker.js?v=3" defer></script>
+<script>/* face-safe crops */(function(){var P="50% 25%";function fix(r){(r||document).querySelectorAll('[style*="background-image"]').forEach(function(e){var b=e.style.backgroundImage||"";if(/unsplash|assets\/img\/creators/.test(b)&&e.dataset.fp!==b){e.style.backgroundPosition=P;e.dataset.fp=b}})}fix();new MutationObserver(function(){fix()}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["style"],childList:true})})();</script><script src="assets/js/country-picker.js?v=4" defer></script>
 </body></html>
