@@ -457,6 +457,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
           <label class="ct-field"><span>Average views per video</span><input name="avgViews" type="number" min="0" step="100" placeholder="e.g. 4000" inputmode="numeric"></label>
         </div>
         <label class="ct-field"><span>Link to your analytics screenshot or media kit (optional)</span><input name="shot" type="url" placeholder="Google Drive, Dropbox or Canva link"></label>
+        <div class="ct-field"><span>Where did you hear about us?</span><div class="ap-chips"><label><input type="radio" name="heard" value="TikTok"><span>TikTok</span></label><label><input type="radio" name="heard" value="Instagram"><span>Instagram</span></label><label><input type="radio" name="heard" value="Facebook"><span>Facebook</span></label><label><input type="radio" name="heard" value="Google search"><span>Google search</span></label><label><input type="radio" name="heard" value="Friend or referral"><span>Friend or referral</span></label><label><input type="radio" name="heard" value="Event or showcase"><span>Event or showcase</span></label><label><input type="radio" name="heard" value="Other"><span>Other</span></label></div></div>
         <label class="ct-field"><span>Anything else we should know?</span><textarea name="notes" rows="4"></textarea></label>
         <label class="ap-agree ct-field"><input id="ap-agree" type="checkbox" name="agree" required><span>I agree Seaport can contact me about brand work *</span></label>
         <div class="ct-send"><button class="ct-btn" type="submit">Send application</button><p class="ct-status" id="apStatus" aria-live="polite">We reply by email, usually within a few days.</p></div>
@@ -843,7 +844,7 @@ f.addEventListener("submit",function(e){e.preventDefault();
       "Instagram username":f.instagram.value.trim()||"-","Instagram followers":f.instagramFollowers.value||"-",
       "Other platform and username":f.other.value.trim()||"-","Niche":vals("niche").join(", ")||"-",
       "UGC or livestreamer":vals("type")[0]||"-","Goes live":vals("live")[0]||"-","Average views per video":f.avgViews.value||"-",
-      "Analytics link":f.shot.value.trim()||"-","Based in":f.country.value||"-","Anything else":f.notes.value.trim()||"-","Agreed to be contacted":"Yes"};
+      "Analytics link":f.shot.value.trim()||"-","Based in":f.country.value||"-","Heard about us":(f.querySelector('input[name="heard"]:checked')||{}).value||"-","Anything else":f.notes.value.trim()||"-","Agreed to be contacted":"Yes"};
     return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(D)})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false)throw (j.message||"Something went wrong.")})});
   }).then(function(){

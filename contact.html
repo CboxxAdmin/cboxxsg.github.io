@@ -509,6 +509,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
           <label class="ct-field"><span>Link to your analytics screenshot or media kit (optional)</span><input name="shot" type="url" placeholder="Google Drive, Dropbox or Canva link"></label>
           <label class="ct-agree ct-field"><input id="ct-agree" type="checkbox" name="agree"><span>I agree Seaport can contact me about brand work *</span></label>
         </div>
+        <div class="ct-field"><span>Where did you hear about us?</span><div class="ap-chips"><label><input type="radio" name="heard" value="TikTok"><span>TikTok</span></label><label><input type="radio" name="heard" value="Instagram"><span>Instagram</span></label><label><input type="radio" name="heard" value="Facebook"><span>Facebook</span></label><label><input type="radio" name="heard" value="Google search"><span>Google search</span></label><label><input type="radio" name="heard" value="Friend or referral"><span>Friend or referral</span></label><label><input type="radio" name="heard" value="Event or showcase"><span>Event or showcase</span></label><label><input type="radio" name="heard" value="Other"><span>Other</span></label></div></div>
         <label class="ct-field"><span id="msgLabel">What do you sell, and who do you want to reach?</span><textarea id="ct-msg" name="message" rows="6" required></textarea></label>
         <div class="ct-send"><button class="ct-btn" type="submit">Send message</button><p class="ct-status" id="ctStatus" aria-live="polite">We reply by email, usually within a day.</p></div>
       </form>
@@ -770,7 +771,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     const subj=`${APP?KIND[role][3]:role==="creator"?"Creator":role==="creative"?"Creative":role==="business"?"Business":"Enquiry"}: ${name}`;
     const btn=f.querySelector(".ct-btn");btn.disabled=true;btn.textContent="Sending...";st.textContent="";
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
-      body:JSON.stringify({access_key:"a8ef825d-75b6-4b35-9f97-510e2d0a1200",botcheck:f.botcheck&&f.botcheck.checked?true:"",subject:subj+(Q.plan?" ("+Q.plan+")":""),from_name:"Seaport website",name:name,email:email,replyto:email,role:role,plan:Q.plan||"",addons:Q.addons.join(", "),...CR,message:msg||"-"})})
+      body:JSON.stringify({access_key:"a8ef825d-75b6-4b35-9f97-510e2d0a1200",botcheck:f.botcheck&&f.botcheck.checked?true:"",subject:subj+(Q.plan?" ("+Q.plan+")":""),from_name:"Seaport website",name:name,email:email,replyto:email,role:role,plan:Q.plan||"",addons:Q.addons.join(", "),...CR,"Heard about us":([...f.querySelectorAll('input[name="heard"]:checked')].map(i=>i.value)[0]||"-"),message:msg||"-"})})
     .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success===false)throw (j.message||("Error "+r.status));return j}))
     .then(()=>{f.reset();setRole("business");btn.textContent="Sent";st.textContent="Thanks "+name.split(" ")[0]+". We got your message and will reply to "+email+" soon.";setTimeout(()=>{btn.disabled=false;btn.textContent="Send message"},4000)})
     .catch(err=>{btn.disabled=false;btn.textContent="Send message";
