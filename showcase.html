@@ -34,6 +34,16 @@
 .dl-sec .wrap{padding-block:88px 24px}
 .dl-h{margin:0 0 36px;font-family:var(--display);font-weight:500;font-size:clamp(28px,3.6vw,48px);line-height:1.12;letter-spacing:-.02em;max-width:24ch}
 .dl-h span{color:var(--muted)}
+.dl-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:44px}
+.dl-flow li{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 20px 24px;background:var(--paper,#fff);border:1.5px solid var(--ink);border-radius:14px}
+.dl-flow li+li::before{content:"";position:absolute;left:-36px;top:50%;width:26px;height:2px;background:var(--accent)}
+.dl-flow li+li::after{content:"";position:absolute;left:-16px;top:50%;width:10px;height:10px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:translate(-50%,-50%) translateY(1px) rotate(45deg)}
+.dl-flow .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--mono);font-size:13px;font-weight:600}
+.dl-flow b{font-family:var(--display);font-weight:700;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.02em;line-height:1.15}
+.dl-flow p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+@media (max-width:1100px){.dl-flow{grid-template-columns:1fr;gap:40px;max-width:560px}
+ .dl-flow li+li::before{left:50%;top:-32px;width:2px;height:24px}
+ .dl-flow li+li::after{left:50%;top:-12px;transform:translate(-50%,-50%) rotate(135deg)}}
 .dl-steps{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .dl-steps li{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
 .dl-steps .n{font-family:var(--mono);font-size:13px;color:var(--accent)}
@@ -554,7 +564,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 
   <section class="dl-sec"><div class="wrap">
     <h2 class="dl-h">How a showcase works. <span>From idea to opening night.</span></h2>
-    <ol class="dl-steps">
+    <ol class="dl-flow">
       <li><span class="n">01</span><b>Pick the space</b><p>A shop, a cafe wall or a mall atrium that wants more foot traffic.</p></li>
       <li><span class="n">02</span><b>Match the artists</b><p>We choose local artists whose work fits the space and the brand.</p></li>
       <li><span class="n">03</span><b>Set up and promote</b><p>We install the work and creators share the event before it opens.</p></li>
