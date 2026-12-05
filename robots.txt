@@ -11,17 +11,9 @@ Disallow: /dashboard.html
 Disallow: /government.html
 Disallow: /marketplace.html
 Disallow: /merchants.html
-Disallow: /seaport-contact.html
-Disallow: /seaport-creatives.html
 Disallow: /seaport-dashboard-company.html
 Disallow: /seaport-dashboard-creative.html
-Disallow: /seaport-join-company.html
-Disallow: /seaport-join-creative.html
-Disallow: /seaport-library.html
-Disallow: /seaport-licensing.html
 Disallow: /seaport-login.html
-Disallow: /seaport-solutions.html
-Disallow: /seaport-why.html
 Disallow: /workforce-about.html
 Disallow: /workforce-apply.html
 Disallow: /workforce-employers.html
