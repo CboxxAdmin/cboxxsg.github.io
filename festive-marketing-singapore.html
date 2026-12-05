@@ -70,7 +70,13 @@
 .dl-send .sv-pill{background:var(--ink);color:#fff;border:0;cursor:pointer}
 .dl-send .fine{font-size:12.5px;color:#686a71;max-width:36ch}
 @media (max-width:860px){.dl-sec .wrap{padding-block:64px 16px}.dl-steps li{grid-template-columns:40px 1fr;gap:6px 14px}.dl-steps p{grid-column:2}.dl-grid,.dl-join{grid-template-columns:1fr}.dl-form{grid-template-columns:1fr;padding:24px 20px}.dl-card{padding:32px 24px}}
-.fx-card-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%!important;border-radius:4px;margin-bottom:22px}
+.dl-card.fx-ov{position:relative;overflow:hidden;isolation:isolate;background:transparent;color:#fff;padding:56px 40px 40px;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:4px}
+.fx-ov .fx-card-img{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;object-position:50% 50%!important;filter:blur(3px);z-index:-2}
+.fx-ov::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,12,.25) 0%,rgba(10,10,12,.55) 45%,rgba(10,10,12,.82) 100%)}
+.fx-ov .dl-lbl{color:#ff8a80}
+.fx-ov li{border-top-color:rgba(255,255,255,.25)}
+.fx-ov li::before{background:#ff5a4f}
+@media (max-width:860px){.dl-card.fx-ov{padding:40px 22px 28px;min-height:400px}}
 .fx-h{margin:0 0 14px;font-family:var(--display);font-weight:500;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.015em}
 .fx-who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
 .fx-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;filter:grayscale(1) contrast(1.1)}
@@ -541,13 +547,13 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
   </section>
 
   <section class="dl-sec dl-two" id="campaigns"><div class="wrap dl-grid">
-    <div class="dl-card dark">
+    <div class="dl-card fx-ov">
       <img class="fx-card-img" src="https://images.unsplash.com/photo-1707887497861-1dc51e4482d7?w=1200&q=72&auto=format&fit=crop" alt="Red Chinese New Year lanterns on a string" loading="lazy">
       <p class="dl-lbl">Chinese New Year · 6 Feb 2027</p>
       <h2 class="fx-h">CNY campaigns</h2>
       <ul><li>Creator videos for reunion dinner menus, hampers, goodies and gifts</li><li>Salon, beauty and fashion looks for the new year</li><li>TikTok livestreams to sell gift sets and bundles</li><li>Coupon deals handed out near your shop</li></ul>
     </div>
-    <div class="dl-card">
+    <div class="dl-card fx-ov">
       <img class="fx-card-img" src="https://images.unsplash.com/photo-1779889236837-2865425674b2?w=1200&q=72&auto=format&fit=crop" alt="Woven ketupat casings hanging on a tree for Hari Raya" loading="lazy">
       <p class="dl-lbl">Hari Raya Puasa · 10 Mar 2027</p>
       <h2 class="fx-h">Ramadan and Hari Raya campaigns</h2>
