@@ -25,6 +25,16 @@
 .pr-chips .pr-chip[aria-pressed="true"]::after{content:" \2713"}
 .pr-chips .pr-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pr-pick{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.sv-faq{padding:72px 0}
+.sv-faq h2{margin:0 0 28px;font-family:var(--display);font-weight:500;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.02em}
+.fq{border-top:1px solid var(--rule)}
+.fq-i{border-bottom:1px solid var(--rule)}
+.fq-i summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-family:var(--display);font-weight:500;font-size:clamp(17px,1.6vw,21px)}
+.fq-i summary::-webkit-details-marker{display:none}
+.fq-i summary::after{content:"+";font-size:26px;line-height:1;color:var(--accent);flex:none;transition:transform .2s}
+.fq-i[open] summary::after{transform:rotate(45deg)}
+.fq-i summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.fq-i p{margin:0 0 22px;max-width:68ch;color:var(--muted);line-height:1.55;font-size:16px}
 </style>
 <meta property="og:image" content="https://getseaport.com/assets/seaport/og-image.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
@@ -468,6 +478,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 }
 @media (min-width:861px){.pr-only-m,.pr-mq{display:none!important}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Seaport do?", "acceptedAnswer": {"@type": "Answer", "text": "Seaport is a creative marketing company in Singapore. We bring real customers to businesses with TikTok and Instagram creator videos, livestream marketing and coupon deals, and we track every view, coupon and visit."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Plans start with a Trial, then Starter, Micro Starter and Monthly, plus custom campaigns. Prices are quoted to your brief and budget. Send a 2 minute brief on our Contact page and we reply with a quote."}}, {"@type": "Question", "name": "How do I know the videos work?", "acceptedAnswer": {"@type": "Answer", "text": "Every creator video has its own offer code, so you see exactly how many customers it brought in. You get a results report 7 days after posting."}}, {"@type": "Question", "name": "What if a video gets few views?", "acceptedAnswer": {"@type": "Answer", "text": "Any creator video that gets under 1,000 views in 7 days is remade for free."}}, {"@type": "Question", "name": "How are creators chosen?", "acceptedAnswer": {"@type": "Answer", "text": "We shortlist 3 vetted creators for your brief and you pick the one you like. You get one round of changes before the video goes live."}}, {"@type": "Question", "name": "Which businesses do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "SMEs and corporates, including cafes, restaurants, salons, gyms, retail, fashion, tourism and attractions, in Singapore, Southeast Asia and worldwide."}}, {"@type": "Question", "name": "Do you run festive campaigns?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We are launching new campaigns for Chinese New Year and Hari Raya 2027, and bookings are open now."}}, {"@type": "Question", "name": "How do creators join Seaport?", "acceptedAnswer": {"@type": "Answer", "text": "Creators apply through our creator application. Tell us your platforms, followers and niche, and we match you with paid brand work."}}]}</script>
 </head><body>
 <canvas id="ink" aria-hidden="true"></canvas>
 
@@ -500,7 +511,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
       <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch between light and dark mode">Dark</button>
     </nav>
     <button type="button" class="m-menu-btn" id="mMenuBtn" aria-controls="mNav" aria-expanded="false">Menu</button>
-    <h1 class="word" id="word"><a href="index.html" class="home-link" aria-label="Seaport home">Seaport</a></h1>
+    <div class="word" id="word"><a href="index.html" class="home-link" aria-label="Seaport home">Seaport</a></div>
   </header>
   <div class="spacer" id="top"></div>
 
@@ -602,6 +613,10 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
     <p class="pl-note">Pricing depends on the creators, scope and markets involved. Tell us what you need and we will send a quote, in your local currency if you prefer. <a href="contact.html" data-quote="">Request a quote</a></p>
   </div></section>
 
+  <section class="sv-faq" id="faq" aria-labelledby="faqTitle"><div class="wrap">
+    <h2 id="faqTitle">Questions businesses ask.</h2>
+    <div class="fq"><details class="fq-i"><summary>What does Seaport do?</summary><p>Seaport is a creative marketing company in Singapore. We bring real customers to businesses with TikTok and Instagram creator videos, livestream marketing and coupon deals, and we track every view, coupon and visit.</p></details><details class="fq-i"><summary>How much does it cost?</summary><p>Plans start with a Trial, then Starter, Micro Starter and Monthly, plus custom campaigns. Prices are quoted to your brief and budget. Send a 2 minute brief on our Contact page and we reply with a quote.</p></details><details class="fq-i"><summary>How do I know the videos work?</summary><p>Every creator video has its own offer code, so you see exactly how many customers it brought in. You get a results report 7 days after posting.</p></details><details class="fq-i"><summary>What if a video gets few views?</summary><p>Any creator video that gets under 1,000 views in 7 days is remade for free.</p></details><details class="fq-i"><summary>How are creators chosen?</summary><p>We shortlist 3 vetted creators for your brief and you pick the one you like. You get one round of changes before the video goes live.</p></details><details class="fq-i"><summary>Which businesses do you work with?</summary><p>SMEs and corporates, including cafes, restaurants, salons, gyms, retail, fashion, tourism and attractions, in Singapore, Southeast Asia and worldwide.</p></details><details class="fq-i"><summary>Do you run festive campaigns?</summary><p>Yes. We are launching new campaigns for Chinese New Year and Hari Raya 2027, and bookings are open now.</p></details><details class="fq-i"><summary>How do creators join Seaport?</summary><p>Creators apply through our creator application. Tell us your platforms, followers and niche, and we match you with paid brand work.</p></details></div>
+  </div></section>
   <section class="sv-cta">
     <img class="sv-bg" src="https://images.unsplash.com/photo-1508964942454-1a56651d54ac?w=2000&q=72&auto=format&fit=crop" alt="" loading="lazy">
     <div class="wrap sv-cta-in">
