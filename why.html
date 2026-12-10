@@ -43,7 +43,8 @@
 .gv-box h3{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,30px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 .gv-p{margin:0;color:var(--muted);font-size:16px;line-height:1.55;max-width:48ch}
 .gv-dark{background:#141416;border-color:#141416;color:#fff;justify-content:flex-end}
-.gv-dark{position:relative;overflow:hidden;isolation:isolate}
+.gv-dark,.gv-light{position:relative;overflow:hidden;isolation:isolate}
+.gv-light::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(236,236,238,.74)}
 .gv-bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(16px) saturate(1.1);z-index:-2}
 .gv-dark::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(14,14,16,.62)}
 .gv-dark .eyebrow{color:#ff8a80}
@@ -515,7 +516,8 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
 
   <section class="gv" id="giving" aria-labelledby="gvTitle">
     <div class="wrap gv-boxes">
-      <div class="gv-box">
+      <div class="gv-box gv-light">
+        <img class="gv-bg" src="https://images.unsplash.com/photo-1560220604-1985ebfe28b1?w=1000&q=60&auto=format&fit=crop" alt="" loading="lazy">
         <a class="gv-logo" href="https://www.pledge1percent.org/" target="_blank" rel="noopener"><img src="assets/img/pledge1-black.png" alt="Pledge 1% member" width="231" height="240"></a>
         <p class="eyebrow">Philanthropic work</p>
         <h2 id="gvTitle">We&rsquo;ve taken the Pledge 1%.</h2>
