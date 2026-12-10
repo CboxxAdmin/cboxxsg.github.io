@@ -77,23 +77,35 @@
 .fx-ov li{border-top-color:rgba(255,255,255,.25)}
 .fx-ov li::before{background:#ff5a4f}
 @media (max-width:860px){.dl-card.fx-ov{padding:40px 22px 28px;min-height:400px}}
-.st{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;counter-reset:st}
-.st li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-.st li+li::before{content:"";position:absolute;top:40px;right:calc(50% + 48px);width:calc(100% - 96px + 24px);height:2px;background:var(--accent);opacity:.35}
-.st li+li::after{content:"";position:absolute;top:35px;right:calc(50% + 50px);width:10px;height:10px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg)}
-.st-c{display:grid;place-items:center;width:80px;height:80px;border-radius:50%;background:#141416;color:#fff;margin-bottom:10px;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--rule)}
-.st li:nth-child(3) .st-c,.st li:nth-child(4) .st-c{background:var(--accent)}
-.st-c svg{width:32px;height:32px}
-.st-w{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.st b{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em}
-.st p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5;max-width:24ch}
-@media (max-width:860px){.st{grid-template-columns:1fr;gap:28px}
- .st li{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:18px;row-gap:4px;text-align:left;align-items:start}
- .st-c{grid-row:1/4;width:64px;height:64px;margin:0}
- .st-c svg{width:26px;height:26px}
- .st p{max-width:none}
- .st li+li::before{top:-28px;left:31px;right:auto;width:2px;height:28px}
- .st li+li::after{display:none}}
+.tl{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--ink);transform:translateY(-1px)}
+.tl li{display:grid;grid-template-rows:1fr 14px 1fr;justify-items:center;text-align:center;position:relative;padding:0 10px}
+.tl-top,.tl-bot{display:flex;flex-direction:column;align-items:center;min-height:260px}
+.tl-top{justify-content:flex-end}
+.tl-bot{justify-content:flex-start}
+.tl-dot{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--bg);align-self:center;position:relative;z-index:1}
+.tl-stem{width:2px;height:28px;background:var(--ink)}
+.tl-c{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fff;color:var(--accent);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.tl-c svg{width:34px;height:34px}
+.tl li.dn .tl-bot .tl-stem{order:-1}
+.tl-card{display:flex;flex-direction:column;gap:6px;max-width:24ch}
+.tl li.up .tl-card{margin-bottom:16px}
+.tl li.dn .tl-card{margin-top:16px}
+.tl-card b{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.01em}
+.tl-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.tl-w{font-family:var(--display);font-weight:800;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em;color:var(--accent)}
+.tl li.up .tl-bot{justify-content:flex-start;padding-top:14px}
+.tl li.dn .tl-top{padding-bottom:14px}
+@media (max-width:860px){.tl{grid-template-columns:1fr;gap:28px}
+ .tl::before{display:none}
+ .tl li{position:relative}
+ .tl li:not(:last-child)::before{content:"";position:absolute;left:41px;top:42px;bottom:-28px;width:2px;background:var(--ink)}
+ .tl li{grid-template-rows:none;grid-template-columns:84px minmax(0,1fr);column-gap:18px;text-align:left;justify-items:start;padding:0}
+ .tl-top,.tl-bot{display:contents}
+ .tl-dot,.tl-stem{display:none}
+ .tl-c{grid-column:1;grid-row:1/4;position:relative;z-index:1}
+ .tl-w{grid-column:2;grid-row:1;font-size:18px}
+ .tl-card{grid-column:2;grid-row:2;margin:0!important;max-width:none}}
 .fx-h{margin:0 0 14px;font-family:var(--display);font-weight:500;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.015em}
 .fx-who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
 .fx-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;filter:grayscale(1) contrast(1.1)}
@@ -580,7 +592,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 
   <section class="dl-sec"><div class="wrap">
     <h2 class="dl-h">Your festive timeline. <span>Book in December, go live in January.</span></h2>
-    <ol class="st"><li><span class="st-c"><svg
+    <ol class="tl"><li class="up"><div class="tl-top"><div class="tl-card"><b>Send your brief</b><p>Tell us your offer and budget. We shortlist 3 vetted creators and you pick one.</p></div><span class="tl-c"><svg
   aria-hidden="true" class="lucide lucide-send"
   xmlns="http://www.w3.org/2000/svg"
  
@@ -594,7 +606,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 >
   <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
   <path d="m21.854 2.147-10.94 10.939" />
-</svg></span><span class="st-w">December</span><b>Send your brief</b><p>Tell us your offer and budget. We shortlist 3 vetted creators and you pick one.</p></li><li><span class="st-c"><svg
+</svg></span><span class="tl-stem"></span></div><span class="tl-dot"></span><div class="tl-bot"><span class="tl-w">December</span></div></li><li class="dn"><div class="tl-top"><span class="tl-w">Early January</span></div><span class="tl-dot"></span><div class="tl-bot"><span class="tl-c"><svg
   aria-hidden="true" class="lucide lucide-clapperboard"
   xmlns="http://www.w3.org/2000/svg"
  
@@ -610,7 +622,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
   <path d="m6.2 5.3 3.1 3.9" />
   <path d="m12.4 3.4 3.1 4" />
   <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
-</svg></span><span class="st-w">Early January</span><b>Film</b><p>Creators film your videos. You get one round of changes.</p></li><li><span class="st-c"><svg
+</svg></span><span class="tl-stem"></span><div class="tl-card"><b>Film</b><p>Creators film your videos. You get one round of changes.</p></div></div></li><li class="up"><div class="tl-top"><div class="tl-card"><b>CNY goes live</b><p>Videos, livestreams and coupons run in the weeks before 6 February.</p></div><span class="tl-c"><svg
   aria-hidden="true" class="lucide lucide-sparkles"
   xmlns="http://www.w3.org/2000/svg"
  
@@ -627,7 +639,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
   <path d="M22 5h-4" />
   <path d="M4 17v2" />
   <path d="M5 18H3" />
-</svg></span><span class="st-w">Mid January</span><b>CNY goes live</b><p>Videos, livestreams and coupons run in the weeks before 6 February.</p></li><li><span class="st-c"><svg
+</svg></span><span class="tl-stem"></span></div><span class="tl-dot"></span><div class="tl-bot"><span class="tl-w">Mid January</span></div></li><li class="dn"><div class="tl-top"><span class="tl-w">Mid February</span></div><span class="tl-dot"></span><div class="tl-bot"><span class="tl-c"><svg
   aria-hidden="true" class="lucide lucide-moon-star"
   xmlns="http://www.w3.org/2000/svg"
  
@@ -642,7 +654,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
   <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9" />
   <path d="M20 3v4" />
   <path d="M22 5h-4" />
-</svg></span><span class="st-w">Mid February</span><b>Raya goes live</b><p>Ramadan and Hari Raya content runs up to 10 March.</p></li><li><span class="st-c"><svg
+</svg></span><span class="tl-stem"></span><div class="tl-card"><b>Raya goes live</b><p>Ramadan and Hari Raya content runs up to 10 March.</p></div></div></li><li class="up"><div class="tl-top"><div class="tl-card"><b>See results</b><p>A report for every post, with the customers each offer code brought in.</p></div><span class="tl-c"><svg
   aria-hidden="true" class="lucide lucide-chart-column"
   xmlns="http://www.w3.org/2000/svg"
  
@@ -658,7 +670,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
   <path d="M18 17V9" />
   <path d="M13 17V5" />
   <path d="M8 17v-3" />
-</svg></span><span class="st-w">7 days later</span><b>See results</b><p>A report for every post, with the customers each offer code brought in.</p></li></ol>
+</svg></span><span class="tl-stem"></span></div><span class="tl-dot"></span><div class="tl-bot"><span class="tl-w">7 days later</span></div></li></ol>
   </div></section>
 
   <section class="dl-sec"><div class="wrap fx-who">
