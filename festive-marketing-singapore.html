@@ -77,6 +77,23 @@
 .fx-ov li{border-top-color:rgba(255,255,255,.25)}
 .fx-ov li::before{background:#ff5a4f}
 @media (max-width:860px){.dl-card.fx-ov{padding:40px 22px 28px;min-height:400px}}
+.st{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;counter-reset:st}
+.st li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.st li+li::before{content:"";position:absolute;top:40px;right:calc(50% + 48px);width:calc(100% - 96px + 24px);height:2px;background:var(--accent);opacity:.35}
+.st li+li::after{content:"";position:absolute;top:35px;right:calc(50% + 50px);width:10px;height:10px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg)}
+.st-c{display:grid;place-items:center;width:80px;height:80px;border-radius:50%;background:#141416;color:#fff;margin-bottom:10px;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--rule)}
+.st li:nth-child(3) .st-c,.st li:nth-child(4) .st-c{background:var(--accent)}
+.st-c svg{width:32px;height:32px}
+.st-w{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.st b{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.st p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5;max-width:24ch}
+@media (max-width:860px){.st{grid-template-columns:1fr;gap:28px}
+ .st li{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:18px;row-gap:4px;text-align:left;align-items:start}
+ .st-c{grid-row:1/4;width:64px;height:64px;margin:0}
+ .st-c svg{width:26px;height:26px}
+ .st p{max-width:none}
+ .st li+li::before{top:-28px;left:31px;right:auto;width:2px;height:28px}
+ .st li+li::after{display:none}}
 .fx-h{margin:0 0 14px;font-family:var(--display);font-weight:500;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.015em}
 .fx-who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
 .fx-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;filter:grayscale(1) contrast(1.1)}
@@ -563,13 +580,85 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 
   <section class="dl-sec"><div class="wrap">
     <h2 class="dl-h">Your festive timeline. <span>Book in December, go live in January.</span></h2>
-    <ol class="dl-steps">
-      <li><span class="n">01</span><b>December: send your brief</b><p>Tell us your offer and budget. We shortlist 3 vetted creators and you pick one.</p></li>
-      <li><span class="n">02</span><b>Early January: film</b><p>Creators film your videos. You get one round of changes.</p></li>
-      <li><span class="n">03</span><b>Mid January: CNY goes live</b><p>Videos, livestreams and coupons run in the weeks before 6 February.</p></li>
-      <li><span class="n">04</span><b>Mid February: Raya goes live</b><p>Ramadan and Hari Raya content runs up to 10 March.</p></li>
-      <li><span class="n">05</span><b>7 days later: see results</b><p>A report for every post, with the customers each offer code brought in.</p></li>
-    </ol>
+    <ol class="st"><li><span class="st-c"><svg
+  aria-hidden="true" class="lucide lucide-send"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+  <path d="m21.854 2.147-10.94 10.939" />
+</svg></span><span class="st-w">December</span><b>Send your brief</b><p>Tell us your offer and budget. We shortlist 3 vetted creators and you pick one.</p></li><li><span class="st-c"><svg
+  aria-hidden="true" class="lucide lucide-clapperboard"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
+  <path d="m6.2 5.3 3.1 3.9" />
+  <path d="m12.4 3.4 3.1 4" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+</svg></span><span class="st-w">Early January</span><b>Film</b><p>Creators film your videos. You get one round of changes.</p></li><li><span class="st-c"><svg
+  aria-hidden="true" class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" />
+</svg></span><span class="st-w">Mid January</span><b>CNY goes live</b><p>Videos, livestreams and coupons run in the weeks before 6 February.</p></li><li><span class="st-c"><svg
+  aria-hidden="true" class="lucide lucide-moon-star"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+</svg></span><span class="st-w">Mid February</span><b>Raya goes live</b><p>Ramadan and Hari Raya content runs up to 10 March.</p></li><li><span class="st-c"><svg
+  aria-hidden="true" class="lucide lucide-chart-column"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M18 17V9" />
+  <path d="M13 17V5" />
+  <path d="M8 17v-3" />
+</svg></span><span class="st-w">7 days later</span><b>See results</b><p>A report for every post, with the customers each offer code brought in.</p></li></ol>
   </div></section>
 
   <section class="dl-sec"><div class="wrap fx-who">
