@@ -43,6 +43,9 @@
 .gv-box h3{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,30px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 .gv-p{margin:0;color:var(--muted);font-size:16px;line-height:1.55;max-width:48ch}
 .gv-dark{background:#141416;border-color:#141416;color:#fff;justify-content:flex-end}
+.gv-dark{position:relative;overflow:hidden;isolation:isolate}
+.gv-bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(16px) saturate(1.1);z-index:-2}
+.gv-dark::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(14,14,16,.62)}
 .gv-dark .eyebrow{color:#ff8a80}
 .gv-dark .gv-p{color:rgba(255,255,255,.72);margin-bottom:28px}
 @media (max-width:860px){.gv-boxes{grid-template-columns:1fr;padding-block:64px}.gv-box{padding:28px 22px}}
@@ -519,6 +522,7 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
         <p class="gv-p">We give our marketing and coupon campaigns to selected Singapore nonprofits and social enterprises.</p>
       </div>
       <div class="gv-box gv-dark">
+        <img class="gv-bg" src="https://images.unsplash.com/photo-1778864875166-92a5c1adf24a?w=1000&q=60&auto=format&fit=crop" alt="" loading="lazy">
         <p class="eyebrow">Social enterprises and nonprofits</p>
         <h3>Have a cause we should know about?</h3>
         <p class="gv-p">Tell us about your organisation and what you need. We review every request.</p>
