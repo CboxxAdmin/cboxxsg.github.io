@@ -37,7 +37,10 @@
 @media (min-width:721px) and (max-width:1100px){#why .why-imgs{grid-template-columns:repeat(2,minmax(0,1fr))}#why .why-imgs figure,#why .why-imgs figure:nth-child(n+5){grid-column:auto;aspect-ratio:4/5}#why .why-imgs figure:last-child{grid-column:1/-1;aspect-ratio:2/1}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .sf-pledge{display:flex;align-items:center;gap:14px;margin-top:14px;color:var(--muted);font-size:13px;line-height:1.45;text-decoration:none}.sf-pledge img{height:56px;width:auto;flex:none}.sf-pledge .p1w{display:none}.sf-pledge b{color:var(--ink)}.sf-pledge:hover b{color:#F0142A}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sf-pledge .p1b{display:none}:root:not([data-theme="light"]) .sf-pledge .p1w{display:block}}:root[data-theme="dark"] .sf-pledge .p1b{display:none}:root[data-theme="dark"] .sf-pledge .p1w{display:block}.gv{border-top:1px solid var(--rule)}
-.gv-head{padding-block:96px}
+.gv-head{padding-block:96px 32px}
+.gv-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:0 96px}
+.gv-pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+@media (max-width:760px){.gv-pics{grid-template-columns:1fr 1fr;gap:12px;padding-block:0 64px}.gv-pics img:first-child{grid-column:span 2;aspect-ratio:16/9}}
 .gv .why-head a,.gv-i a{color:var(--ink);text-underline-offset:3px}
 .gv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-block:8px 96px}
 .gv-i{padding:24px 28px 0 0;border-top:1px solid var(--rule);margin-right:28px}
@@ -503,6 +506,7 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
       <div><p class="eyebrow">Giving back</p><h2 id="gvTitle">We&rsquo;ve taken the Pledge 1%.</h2></div>
       <p>We give our marketing and coupon campaigns to selected Singapore nonprofits and social enterprises. Have a cause we should know about? <a href="contact.html?role=other">Get in touch</a>.</p>
     </div>
+    <div class="wrap gv-pics"><img src="https://images.unsplash.com/photo-1560220604-1985ebfe28b1?w=900&q=72&auto=format&fit=crop" alt="Volunteers in yellow shirts at a community event" loading="lazy"><img src="https://images.unsplash.com/photo-1758599668429-121d54188b9c?w=900&q=72&auto=format&fit=crop" alt="Volunteers cleaning up a park" loading="lazy"><img src="https://images.unsplash.com/photo-1778864875166-92a5c1adf24a?w=900&q=72&auto=format&fit=crop" alt="A community group gathered together" loading="lazy"></div>
   </section>
 
   <section class="sv-cta" id="contact">
