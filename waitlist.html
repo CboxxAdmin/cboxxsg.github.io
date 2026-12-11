@@ -704,10 +704,10 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
 
 /* contact form: copy addresses, pick role, open email app */
 (function(){const f=document.getElementById("wlForm");if(!f)return;
-  const API="https://abacus.jasoncameron.dev",NS="getseaport.com",KEY="coupon-waitlist";
+  const BASE=9,API="https://abacus.jasoncameron.dev",NS="getseaport.com",KEY="coupon-waitlist";
   const cEl=document.getElementById("wlCount"),lEl=document.getElementById("wlLbl"),big=document.getElementById("wlBig");
-  function show(n){if(n==null){big.hidden=true;return}big.hidden=false;if(n<1){cEl.textContent="";lEl.textContent="Be the first on the waitlist"}else{cEl.textContent=n.toLocaleString("en-SG");lEl.textContent=n===1?"person on the waitlist":"people on the waitlist"}}
-  fetch(API+"/get/"+NS+"/"+KEY).then(r=>r.ok?r.json():{value:0}).then(j=>show(+j.value||0)).catch(()=>show(null));
+  function show(n){if(n==null){big.hidden=true;return}big.hidden=false;cEl.textContent=n.toLocaleString("en-SG");lEl.textContent="people on the waitlist"}
+  fetch(API+"/get/"+NS+"/"+KEY).then(r=>r.ok?r.json():{value:0}).then(j=>show(BASE+(+j.value||0))).catch(()=>show(null));
   document.querySelectorAll(".ct-mail").forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.copy;
     const done=()=>{b.classList.add("copied");setTimeout(()=>b.classList.remove("copied"),1600)};
     try{navigator.clipboard.writeText(t).then(done,()=>{const r=document.createRange();r.selectNodeContents(b);const s=getSelection();s.removeAllRanges();s.addRange(r)})}catch(e){}}));
@@ -736,7 +736,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
         "Type":isBiz?"Business":"Shopper",name:name,email:email,replyto:email,"Address or area":addr,"WhatsApp":val("whatsapp"),
         "Shop or company":isBiz?shop:"-","Shop address":isBiz?val("shopAddress"):"-","Interested in":ints.join(", "),"Agreed to be contacted":"Yes","Page":"getseaport.com/waitlist.html"})})
     .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success===false)throw (j.message||("Error "+r.status));return j}))
-    .then(()=>fetch(API+"/hit/"+NS+"/"+KEY).then(r=>r.json()).then(j=>+j.value||null).catch(()=>null))
+    .then(()=>fetch(API+"/hit/"+NS+"/"+KEY).then(r=>r.json()).then(j=>j&&j.value!=null?BASE+(+j.value):null).catch(()=>null))
     .then(n=>{if(n)show(n);f.reset();setRole();btn.textContent="You're on the list";
       st.textContent="Thanks "+name.split(" ")[0]+(n?". You're number "+n.toLocaleString("en-SG")+" on the waitlist.":". You're on the waitlist.")+" We'll email "+email+" before the deals go live.";
       setTimeout(()=>{btn.disabled=false;btn.textContent="Join the waitlist"},5000)})
