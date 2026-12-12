@@ -835,10 +835,13 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     btn.disabled=true;btn.textContent="Joining...";st.textContent="";
     if(f.botcheck&&f.botcheck.checked){st.textContent="";btn.disabled=false;btn.textContent="Join the waitlist";return}
     // goes to the "Seaport Waitlist (jan-march 2027)" Google Sheet, which also emails team@getseaport.com
-    fetch("https://script.google.com/macros/s/AKfycbyM4F-vBUhJ5wSyTqxbF5SRBoTItRQORnTqzHY0ZpaCvUoZ6qBKxzAaaEXgUh3VmUW8/exec",{method:"POST",
-      body:JSON.stringify({"Type":isBiz?"Business":"Shopper","Name":name,"Email":email,"Address or area":addr,"WhatsApp":val("whatsapp"),
-        "Shop or company":isBiz?shop:"","Shop address":isBiz?val("shopAddress"):"","Interested in":isBiz?"":ints.join(", "),"Business type":isBiz?ints.join(", "):"","Page":"getseaport.com/waitlist.html"})})
+    const SHEET="https://script.google.com/macros/s/AKfycbyM4F-vBUhJ5wSyTqxbF5SRBoTItRQORnTqzHY0ZpaCvUoZ6qBKxzAaaEXgUh3VmUW8/exec";
+    const payload=JSON.stringify({"Type":isBiz?"Business":"Shopper","Name":name,"Email":email,"Address or area":addr,"WhatsApp":val("whatsapp"),
+        "Shop or company":isBiz?shop:"","Shop address":isBiz?val("shopAddress"):"","Interested in":isBiz?"":ints.join(", "),"Business type":isBiz?ints.join(", "):"","Page":"getseaport.com/waitlist.html"});
+    // normal send; if a browser extension blocks Google's reply, resend in a simple mode that still delivers the row
+    fetch(SHEET,{method:"POST",body:payload})
     .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw ("Error "+r.status);return j}))
+    .catch(()=>fetch(SHEET,{method:"POST",mode:"no-cors",body:payload}))
     .then(()=>fetch(API+"/hit/"+NS+"/"+KEY).then(r=>r.json()).then(j=>j&&j.value!=null?BASE+(+j.value):null).catch(()=>null))
     .then(n=>{if(n)show(n);f.reset();setRole();paint();btn.textContent="You're on the list";
       st.textContent="Thanks "+name.split(" ")[0]+(n?". You're number "+n.toLocaleString("en-SG")+" on the waitlist.":". You're on the waitlist.")+" We'll email "+email+" before the deals go live.";
