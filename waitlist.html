@@ -826,10 +826,10 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
   function paint(){const b=f.role.value==="business";spread.dataset.role=b?"business":"shopper";
     bkPage.textContent=b?"Page 5 · For shops":"Page 3 · For shoppers";bkLeft.textContent=b?"Page 4":"Page 2"}
   function lockHeight(){ // both spreads get the same height, so nothing on the page moves when switching
-    spread.style.minHeight="";const keep=f.role.value,bizEl=document.getElementById("wlBiz"),hid=bizEl.hidden;let h=0;
-    ["shopper","business"].forEach(r=>{spread.dataset.role=r;bizEl.hidden=r!=="business";h=Math.max(h,spread.offsetHeight)});
-    bizEl.hidden=hid;spread.dataset.role=keep==="business"?"business":"shopper";
-    if(wide.matches){spread.style.minHeight=h+"px";f.style.minHeight="";left.style.minHeight=""}else{f.style.minHeight="";left.style.minHeight="";const fh=[],lh=[];["shopper","business"].forEach(r=>{spread.dataset.role=r;bizEl.hidden=r!=="business";fh.push(f.offsetHeight);lh.push(left.offsetHeight)});bizEl.hidden=hid;spread.dataset.role=keep==="business"?"business":"shopper";f.style.minHeight=Math.max(...fh)+"px";left.style.minHeight=Math.max(...lh)+"px"}
+    spread.style.minHeight="";const keep=f.role.value,bizEl=document.getElementById("wlBiz"),homeEl=document.getElementById("wlHome"),hid=bizEl.hidden;let h=0;
+    ["shopper","business"].forEach(r=>{spread.dataset.role=r;bizEl.hidden=r!=="business";homeEl.hidden=r==="business";h=Math.max(h,spread.offsetHeight)});
+    bizEl.hidden=hid;homeEl.hidden=!hid;spread.dataset.role=keep==="business"?"business":"shopper";
+    if(wide.matches){spread.style.minHeight=h+"px";f.style.minHeight="";left.style.minHeight=""}else{f.style.minHeight="";left.style.minHeight="";const fh=[],lh=[];["shopper","business"].forEach(r=>{spread.dataset.role=r;bizEl.hidden=r!=="business";homeEl.hidden=r==="business";fh.push(f.offsetHeight);lh.push(left.offsetHeight)});bizEl.hidden=hid;homeEl.hidden=!hid;spread.dataset.role=keep==="business"?"business":"shopper";f.style.minHeight=Math.max(...fh)+"px";left.style.minHeight=Math.max(...lh)+"px"}
   }
   let turning=false;
   async function turn(){
