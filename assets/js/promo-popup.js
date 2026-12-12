@@ -88,7 +88,12 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     }
-    back.addEventListener("click", function (e) { if (e.target === back) close(); });
+    back.addEventListener("click", function (e) {
+      if (e.target !== back) return;
+      // tapping or clicking outside does nothing: they must close it (X, Maybe later, Esc) or pick an option
+      if (box.animate && !reduce) box.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(-4px)" }, { transform: "translateX(0)" }], { duration: 320 });
+    });
+    back.addEventListener("touchmove", function (e) { if (!box.contains(e.target)) e.preventDefault(); }, { passive: false });
     back.querySelector(".jbp-x").addEventListener("click", close);
     back.querySelector(".jbp-later").addEventListener("click", close);
     document.addEventListener("keydown", onKey, true);
