@@ -412,6 +412,23 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .ct .ct-form{background:rgba(248,244,238,.97)!important;color:#111!important;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 @media (min-width:761px) and (hover:hover){.ct{background-attachment:fixed!important;background-position:center center!important}}
 @media (max-width:760px){.ct{background-size:auto 520px!important;background-position:62% 0!important;background-color:#1d0e0b!important}.ct::before{background:linear-gradient(180deg,rgba(18,8,6,.55) 0,rgba(18,8,6,.78) 340px,#1d0e0b 520px)}}
+</style><style id="wl-booklet">
+/* waitlist form as a page of the coupon booklet */
+.ct .ct-form.bk{--stub:#a81016;position:relative;border-radius:4px 16px 16px 4px!important;
+ padding:clamp(20px,2.6vw,34px) clamp(20px,2.6vw,34px) clamp(22px,2.6vw,34px) calc(clamp(20px,2.6vw,34px) + 34px)!important;
+ background:linear-gradient(90deg,rgba(70,45,20,.10) 0,rgba(70,45,20,0) 70px),#fbf7f0!important;
+ box-shadow:5px 5px 0 -1px #efe8dc,5px 5px 0 0 #d9d0c1,10px 10px 0 -1px #e9e1d3,10px 10px 0 0 #cfc5b4,15px 15px 0 -1px #e2d9ca,15px 15px 0 0 #c6bba9,0 34px 70px rgba(0,0,0,.45)!important;
+ transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.ct .ct-form.bk[data-role=business]{--stub:#0a5c34}
+.ct .ct-form.bk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;border-radius:4px 0 0 4px;background:var(--stub);transition:background .4s}
+.ct .ct-form.bk::after{content:"";position:absolute;left:31px;top:12px;bottom:12px;width:3px;background:radial-gradient(circle,rgba(60,40,20,.45) 1.2px,transparent 1.7px) 0 0/3px 10px repeat-y;pointer-events:none}
+.bk-staple{position:absolute;left:8px;width:10px;height:44px;border-radius:2px;background:linear-gradient(90deg,#86898f,#e4e6ea 45%,#86898f);box-shadow:0 1px 2px rgba(0,0,0,.45);z-index:2}
+.bk-staple.s1{top:14%}.bk-staple.s2{bottom:14%}
+.bk-head{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:0;padding-bottom:12px;border-bottom:1px dashed #d3c8b8;font:600 12px Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a7d6c}
+#bkPage{color:var(--stub);transition:color .4s}
+.ct .bk .ct-role input:checked+span{background:var(--stub)!important;border-color:var(--stub)!important;color:#fff!important}
+.ct .bk .ct-btn{background:var(--stub)!important;transition:background .4s}
+@media (max-width:760px){.ct .ct-form.bk{padding-left:52px!important;box-shadow:4px 4px 0 -1px #efe8dc,4px 4px 0 0 #d9d0c1,8px 8px 0 -1px #e9e1d3,8px 8px 0 0 #cfc5b4,0 24px 50px rgba(0,0,0,.45)!important}}
 </style></head><body>
 <canvas id="ink" aria-hidden="true"></canvas>
 
@@ -464,7 +481,9 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
         <div class="ct-photo"><img src="https://images.unsplash.com/photo-1571306130639-22a185b29822?w=1200&q=72&auto=format&fit=crop" alt="Red Chinese New Year lanterns at night" loading="lazy"><p class="ct-pill"><i>✓</i>Free to join</p><p class="ct-pc"><b>CNY · Raya</b>2027 deals</p></div>
         <p class="ct-hint"><a href="festive-marketing-singapore.html">Back to festive coupon deals</a></p>
       </aside>
-      <form class="ct-form" id="wlForm" novalidate>
+      <form class="ct-form bk" id="wlForm" data-role="shopper" novalidate>
+        <i class="bk-staple s1" aria-hidden="true"></i><i class="bk-staple s2" aria-hidden="true"></i>
+        <p class="bk-head" aria-hidden="true"><span id="bkPage">Page 1 · For shoppers</span><span>JB Coupon Booklet · No. 000001</span></p>
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <fieldset class="ct-role"><legend>I'm a</legend>
           <label><input type="radio" name="role" value="shopper" id="wl-shopper" checked><span>Shopper, I want coupons</span></label>
@@ -732,7 +751,26 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
   function setRole(){const b=f.role.value==="business";biz.hidden=!b;document.getElementById("wl-shop").required=b;
     document.getElementById("wl-address").placeholder=b?"e.g. Jurong East, Singapore":"e.g. Tampines, Singapore"}
   const P=new URLSearchParams(location.search);if(P.get("role")==="business")document.getElementById("wl-business").checked=true;
-  f.addEventListener("change",e=>{if(e.target.name==="role")setRole()});setRole();
+  const bkPage=document.getElementById("bkPage"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function paint(){const b=f.role.value==="business";f.dataset.role=b?"business":"shopper";bkPage.textContent=b?"Page 2 · For shops":"Page 1 · For shoppers"}
+  function bringIntoView(){const r=f.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)scrollTo({top:scrollY+r.top-90,behavior:still?"auto":"smooth"})}
+  async function turn(){
+    const toBiz=f.role.value==="business";
+    f.getAnimations().forEach(a=>a.finish());
+    if(still||!f.animate){setRole();paint();bringIntoView();return}
+    const P="perspective(1800px) ";
+    if(toBiz){
+      await f.animate([{transform:P+"rotateY(0deg)"},{transform:P+"rotateY(-86deg)",opacity:.75}],{duration:450,easing:"cubic-bezier(.45,0,.75,.3)"}).finished.catch(()=>{});
+      setRole();paint();
+      f.animate([{transform:"translateX(14px)",opacity:.35},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.7,.3,1)"});
+    }else{
+      await f.animate([{opacity:1},{opacity:.35}],{duration:160}).finished.catch(()=>{});
+      setRole();paint();
+      f.animate([{transform:P+"rotateY(-86deg)",opacity:.75},{transform:P+"rotateY(0deg)",opacity:1}],{duration:520,easing:"cubic-bezier(.2,.7,.3,1)"});
+    }
+    bringIntoView();
+  }
+  f.addEventListener("change",e=>{if(e.target.name==="role")turn()});setRole();paint();
   ["input","change"].forEach(t=>f.addEventListener(t,e=>{const b=e.target.closest(".bad");if(b)b.classList.remove("bad")}));
   f.addEventListener("submit",e=>{e.preventDefault();
     const role=f.role.value,isBiz=role==="business",name=f.name.value.trim(),email=f.email.value.trim(),addr=f.address.value.trim();
@@ -754,7 +792,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
         "Shop or company":isBiz?shop:"-","Shop address":isBiz?val("shopAddress"):"-","Interested in":ints.join(", "),"Agreed to be contacted":"Yes","Page":"getseaport.com/waitlist.html"})})
     .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success===false)throw (j.message||("Error "+r.status));return j}))
     .then(()=>fetch(API+"/hit/"+NS+"/"+KEY).then(r=>r.json()).then(j=>j&&j.value!=null?BASE+(+j.value):null).catch(()=>null))
-    .then(n=>{if(n)show(n);f.reset();setRole();btn.textContent="You're on the list";
+    .then(n=>{if(n)show(n);f.reset();setRole();paint();btn.textContent="You're on the list";
       st.textContent="Thanks "+name.split(" ")[0]+(n?". You're number "+n.toLocaleString("en-SG")+" on the waitlist.":". You're on the waitlist.")+" We'll email "+email+" before the deals go live.";
       setTimeout(()=>{btn.disabled=false;btn.textContent="Join the waitlist"},5000)})
     .catch(err=>{btn.disabled=false;btn.textContent="Join the waitlist";
