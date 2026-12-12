@@ -454,6 +454,13 @@ footer.sf .sf-bar{display:none}
 footer.sf::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,8,6,.74),rgba(18,8,6,.88))}
 footer.sf .sf-pledge .p1b{display:none!important}footer.sf .sf-pledge .p1w{display:block!important}
 footer.sf .sf-logo .sp-mark{color:#fff3df}
+@media (min-width:761px){
+.wl-stage{position:relative;isolation:isolate;clip-path:inset(0)}
+.wl-stage .ct{background-color:transparent!important;clip-path:none}
+footer.sf{background:transparent}
+footer.sf::before{display:none}
+footer.sf::after{background:rgba(18,8,6,.74);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+}
 </style></head><body>
 <canvas id="ink" aria-hidden="true"></canvas>
 
@@ -490,7 +497,8 @@ footer.sf .sf-logo .sp-mark{color:#fff3df}
   </header>
   <div class="spacer" id="top"></div>
 
-  <section class="ct" id="waitlist"><div class="ct-bg" aria-hidden="true"></div><div class="wrap ct-wrap">
+  <div class="wl-stage"><div class="ct-bg" aria-hidden="true"></div>
+  <section class="ct" id="waitlist"><div class="wrap ct-wrap">
     <div class="ct-head">
       <p class="ct-eye">Festive coupon deals 2027</p>
       <h1 class="ct-title">Join the <em>waitlist.</em></h1>
@@ -587,6 +595,7 @@ footer.sf .sf-logo .sp-mark{color:#fff3df}
     </div>
     <div class="sf-bottom"><span>&copy; 2026 Seaport Pte. Ltd. All rights reserved. UEN 202619369N</span><span>Based in one-north, Singapore · Working across Southeast Asia</span><a href="privacy.html">Privacy policy</a></div>
   </div></footer>
+  </div>
 </main>
 
 <script>
