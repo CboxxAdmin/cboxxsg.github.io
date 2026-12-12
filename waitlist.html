@@ -1037,8 +1037,11 @@ list.addEventListener("click",async e=>{const b=e.target.closest("button[data-i]
   const i=+b.dataset.i;q.textContent=QA[i][0];a.textContent=QA[i][1];ans.hidden=false;
   await flip(list,"rotateX(0deg)","rotateX(-178deg)",700);list.hidden=true;list.getAnimations().forEach(x=>x.cancel());busy=false;back.focus({preventScroll:true})});
 document.getElementById("wlForm").addEventListener("change",e=>{if(e.target.name==="role"&&!busy){list.hidden=false;ans.hidden=true}});
-back.addEventListener("click",async()=>{if(busy)return;busy=true;list.hidden=false;
-  await flip(list,"rotateX(-178deg)","rotateX(0deg)",650);list.getAnimations().forEach(x=>x.cancel());ans.hidden=true;busy=false;if(last)last.focus({preventScroll:true})});
+async function close(focus){if(busy||!list.hidden)return;busy=true;list.hidden=false;
+  await flip(list,"rotateX(-178deg)","rotateX(0deg)",650);list.getAnimations().forEach(x=>x.cancel());ans.hidden=true;busy=false;if(focus&&last)last.focus({preventScroll:true})}
+back.addEventListener("click",()=>close(true));
+document.addEventListener("pointerdown",e=>{if(!pad.contains(e.target))close(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pad.contains(document.activeElement))close(true)});
 })();
 </script>
 </body></html>
