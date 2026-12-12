@@ -519,7 +519,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
           <label class="ct-field"><span>Your email *</span><input id="wl-email" name="email" type="email" autocomplete="email" placeholder="e.g. you@gmail.com" required></label>
         </div>
         <div class="ct-row">
-          <label class="ct-field"><span>Your address or area *</span><input id="wl-address" name="address" type="text" autocomplete="street-address" placeholder="e.g. Tampines, Singapore" required></label>
+          <label class="ct-field"><span>Your postal code *</span><input id="wl-address" name="address" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[0-9]{6}" placeholder="e.g. 520201" required></label>
           <label class="ct-field"><span>WhatsApp number (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+65"></label>
         </div>
         <div class="ct-cr ct-pnl" id="wlBiz" hidden>
@@ -782,8 +782,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     const done=()=>{b.classList.add("copied");setTimeout(()=>b.classList.remove("copied"),1600)};
     try{navigator.clipboard.writeText(t).then(done,()=>{const r=document.createRange();r.selectNodeContents(b);const s=getSelection();s.removeAllRanges();s.addRange(r)})}catch(e){}}));
   const st=document.getElementById("wlStatus"),biz=document.getElementById("wlBiz"),btn=f.querySelector(".ct-btn");
-  function setRole(){const b=f.role.value==="business";biz.hidden=!b;document.getElementById("wl-shop").required=b;
-    document.getElementById("wl-address").placeholder=b?"e.g. Jurong East, Singapore":"e.g. Tampines, Singapore"}
+  function setRole(){const b=f.role.value==="business";biz.hidden=!b;document.getElementById("wl-shop").required=b;}
   const P=new URLSearchParams(location.search);if(P.get("role")==="business")document.getElementById("wl-business").checked=true;
   const bkPage=document.getElementById("bkPage"),bkLeft=document.getElementById("bkLeft"),spread=document.getElementById("bkSpread"),
     left=spread.querySelector(".ct-info"),still=matchMedia("(prefers-reduced-motion: reduce)").matches,wide=matchMedia("(min-width:900px)");
@@ -820,16 +819,16 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
   f.addEventListener("change",e=>{if(e.target.name==="role")turn()});setRole();paint();lockHeight();addEventListener("resize",()=>{clearTimeout(window.__bkR);window.__bkR=setTimeout(lockHeight,150)});
   ["input","change"].forEach(t=>f.addEventListener(t,e=>{const b=e.target.closest(".bad");if(b)b.classList.remove("bad")}));
   f.addEventListener("submit",e=>{e.preventDefault();
-    const role=f.role.value,isBiz=role==="business",name=f.name.value.trim(),email=f.email.value.trim(),addr=f.address.value.trim();
+    const role=f.role.value,isBiz=role==="business",name=f.name.value.trim(),email=f.email.value.trim(),addr=f.address.value.replace(/\D/g,"");
     const ints=[...f.querySelectorAll(isBiz?'input[name="bizType"]:checked':'input[name="interest"]:checked')].map(i=>i.value);const shop=(f.shop.value||"").trim();
     const ag=document.getElementById("wl-agree");let ok=true;
     const mark=(el,v)=>{el.classList.toggle("bad",!v);if(!v)ok=false};
     mark(document.getElementById("wl-name").closest(".ct-field"),name);
     mark(document.getElementById("wl-email").closest(".ct-field"),/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
-    mark(document.getElementById("wl-address").closest(".ct-field"),addr);
+    mark(document.getElementById("wl-address").closest(".ct-field"),/^\d{6}$/.test(addr));
     if(isBiz)mark(document.getElementById("wl-shop").closest(".ct-field"),shop);
     mark(document.getElementById(isBiz?"wl-biz-f":"wl-int-f"),ints.length);mark(document.getElementById("wl-agree-f"),ag.checked);
-    if(!ok){st.textContent="Please fill in the fields marked * and tick the box.";return}
+    if(!ok){st.textContent="Please fill in the fields marked * (postal code is 6 digits) and tick the box.";return}
     const val=n=>((f.elements[n]&&f.elements[n].value)||"").trim()||"-";
     const subj=(isBiz?"Waitlist (business): ":"Waitlist (shopper): ")+(isBiz?shop+", ":"")+name;
     btn.disabled=true;btn.textContent="Joining...";st.textContent="";
@@ -847,7 +846,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
       st.textContent="Thanks "+name.split(" ")[0]+(n?". You're number "+n.toLocaleString("en-SG")+" on the waitlist.":". You're on the waitlist.")+" We'll email "+email+" before the deals go live.";
       setTimeout(()=>{btn.disabled=false;btn.textContent="Join the waitlist"},5000)})
     .catch(err=>{btn.disabled=false;btn.textContent="Join the waitlist";
-      const body="Waitlist\nType: "+(isBiz?"Business":"Shopper")+"\nName: "+name+"\nEmail: "+email+"\nAddress or area: "+addr+(isBiz?"\nShop: "+shop:"")+(isBiz?"\nBusiness type: ":"\nInterested in: ")+ints.join(", ");
+      const body="Waitlist\nType: "+(isBiz?"Business":"Shopper")+"\nName: "+name+"\nEmail: "+email+"\nPostal code: "+addr+(isBiz?"\nShop: "+shop:"")+(isBiz?"\nBusiness type: ":"\nInterested in: ")+ints.join(", ");
       st.innerHTML="";const p1=document.createElement("span");p1.textContent="That didn't go through online"+(typeof err==="string"&&err?" ("+err+")":"")+". Send it here instead:";st.appendChild(p1);
       const row=document.createElement("span");row.className="ct-alt";
       [["WhatsApp us","https://wa.me/6584988225?text="+encodeURIComponent(body),"wa"],["Email us","mailto:team@getseaport.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body),"em"]].forEach(([l,h,c])=>{const a=document.createElement("a");a.href=h;a.textContent=l;a.className="ct-alt-"+c;if(c==="wa"){a.target="_blank";a.rel="noopener"}row.appendChild(a)});
