@@ -410,14 +410,16 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .ct .ct-form .ap-chips span:hover{border-color:#a99f92!important}
 .ct .ct-form .ap-chips input:checked+span{background:var(--accent);border-color:var(--accent)!important;color:#fff}
 .ct .ct-form{background:rgba(248,244,238,.97)!important;color:#111!important;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-@media (min-width:761px) and (hover:hover){.ct{background-attachment:fixed!important;background-position:center center!important}}
+.ct-bg{display:none}
+@media (min-width:761px){.ct{background-image:none!important}.ct-bg{display:block;position:sticky;top:0;height:100vh;margin-bottom:-100vh;z-index:-2;background:url("assets/img/jb-coupon-booklet-bg.jpg") center/cover no-repeat;pointer-events:none}}
 @media (max-width:760px){.ct{background-size:auto 520px!important;background-position:62% 0!important;background-color:#1d0e0b!important}.ct::before{background:linear-gradient(180deg,rgba(18,8,6,.55) 0,rgba(18,8,6,.78) 340px,#1d0e0b 520px)}}
 </style><style id="wl-booklet">
 /* waitlist: an open coupon booklet. Left page = info, right page = form, spine in the middle */
 .bk-head{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:0 0 4px;padding-bottom:12px;border-bottom:1px dashed #d3c8b8;font:600 12px Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a7d6c}
 #bkPage,#bkLeft{color:var(--bk,#a81016);transition:color .4s}
 .bk-spread{--bk:#a81016}.bk-spread[data-role=business]{--bk:#0a5c34}
-.bk-spread[data-role=shopper] .bk-l-biz,.bk-spread[data-role=business] .bk-l-shop{display:none}
+.bk-spread[data-role=shopper] .bk-l-biz,.bk-spread[data-role=business] .bk-l-shop,.bk-spread[data-role=shopper] #wl-biz-f,.bk-spread[data-role=business] #wl-int-f{display:none}
+.ct .bk-spread .ap-chips{gap:10px 10px}
 .bk-l-shop,.bk-l-biz{display:flex;flex-direction:column;gap:22px}
 .ct .bk-spread .bk-big{margin:0!important;font:800 clamp(26px,2.6vw,36px)/1.05 "Albert Sans",Inter,sans-serif!important;letter-spacing:-.02em!important;color:#1d120c!important;max-width:14ch}
 .ct .bk-spread>.ct-info,.ct .bk-spread>.ct-form{background:#fbf7f0!important;color:#1d120c!important}
@@ -429,13 +431,13 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .ct .bk-spread .ct-btn{background:var(--bk)!important;transition:background .4s}
 .bk-spine{display:none}
 @media (min-width:900px){
- .ct .bk-spread{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)!important;gap:0!important;align-items:stretch!important;position:relative;perspective:2600px;filter:drop-shadow(0 34px 44px rgba(0,0,0,.5))}
+ .ct .bk-spread{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)!important;gap:0!important;align-items:stretch!important;position:relative}
  .ct .bk-spread>.ct-info{order:0!important;border-radius:14px 3px 3px 14px;padding:34px 48px 34px 38px;transform-origin:right center;
   background:linear-gradient(270deg,rgba(70,45,20,.22) 0,rgba(70,45,20,.06) 26px,rgba(70,45,20,0) 80px),#fbf7f0!important;
-  box-shadow:-4px 4px 0 -1px #efe8dc,-4px 4px 0 0 #d6cdbd,-8px 8px 0 -1px #e9e1d3,-8px 8px 0 0 #cbc0ae,-12px 12px 0 -1px #e2d9ca,-12px 12px 0 0 #c1b5a2}
+  box-shadow:-4px 4px 0 -1px #efe8dc,-4px 4px 0 0 #d6cdbd,-8px 8px 0 -1px #e9e1d3,-8px 8px 0 0 #cbc0ae,-12px 12px 0 -1px #e2d9ca,-12px 12px 0 0 #c1b5a2,-6px 30px 40px rgba(0,0,0,.42)}
  .ct .bk-spread>.ct-form{order:1!important;border-radius:3px 14px 14px 3px!important;padding:34px 38px 34px 48px!important;transform-origin:left center;
   background:linear-gradient(90deg,rgba(70,45,20,.22) 0,rgba(70,45,20,.06) 26px,rgba(70,45,20,0) 80px),#fbf7f0!important;
-  box-shadow:4px 4px 0 -1px #efe8dc,4px 4px 0 0 #d6cdbd,8px 8px 0 -1px #e9e1d3,8px 8px 0 0 #cbc0ae,12px 12px 0 -1px #e2d9ca,12px 12px 0 0 #c1b5a2!important}
+  box-shadow:4px 4px 0 -1px #efe8dc,4px 4px 0 0 #d6cdbd,8px 8px 0 -1px #e9e1d3,8px 8px 0 0 #cbc0ae,12px 12px 0 -1px #e2d9ca,12px 12px 0 0 #c1b5a2,6px 30px 40px rgba(0,0,0,.42)!important}
  .bk-spine{display:block;position:absolute;top:0;bottom:0;left:calc(100% / 2.4);width:2px;margin-left:-1px;background:rgba(60,40,20,.35);z-index:3;pointer-events:none}
  .bk-spine i{position:absolute;left:-2px;width:6px;height:48px;border-radius:2px;background:linear-gradient(90deg,#86898f,#e4e6ea 45%,#86898f);box-shadow:0 1px 2px rgba(0,0,0,.45)}
  .bk-spine i:first-child{top:16%}.bk-spine i:last-child{bottom:16%}
@@ -478,7 +480,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
   </header>
   <div class="spacer" id="top"></div>
 
-  <section class="ct" id="waitlist"><div class="wrap ct-wrap">
+  <section class="ct" id="waitlist"><div class="ct-bg" aria-hidden="true"></div><div class="wrap ct-wrap">
     <div class="ct-head">
       <p class="ct-eye">Festive coupon deals 2027</p>
       <h1 class="ct-title">Join the <em>waitlist.</em></h1>
@@ -500,7 +502,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
         <div class="bk-l-biz">
           <h3>For shops near JB customs</h3>
           <p class="bk-big">Get your shop in the booklet.</p>
-          <ol class="wl-steps"><li><b>Tell us</b> your offer, like 1-for-1 or RM10 off.</li><li><b>We design</b> and print your coupon page.</li><li><b>We hand out</b> the booklets to Singaporeans heading to JB.</li><li><b>You pay</b> only when a customer uses your coupon.</li></ol>
+          <ol class="wl-steps"><li><b>Tell us</b> your offer, like 1-for-1 or RM10 off.</li><li><b>We design</b> and print your coupon page.</li><li><b>We hand out</b> the booklets to Singaporeans heading to JB.</li><li><b>We talk</b> pricing and payment with you directly.</li></ol>
           <div><h3>Questions?</h3><button type="button" class="ct-mail" data-copy="team@getseaport.com">team@getseaport.com</button></div>
         </div>
       </aside>
@@ -525,7 +527,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
             <label class="ct-field"><span>Shop address</span><input name="shopAddress" type="text" placeholder="e.g. Blk 201 Tampines St 21, #01-1153"></label>
           </div>
         </div>
-        <div class="ct-field" id="wl-int-f"><span>What are you interested in? *</span><div class="ap-chips">
+        <div class="ct-field" id="wl-int-f"><span>What deals do you want? *</span><div class="ap-chips">
           <label><input type="checkbox" name="interest" value="Chinese New Year deals"><span>Chinese New Year deals</span></label>
           <label><input type="checkbox" name="interest" value="Ramadan and Hari Raya deals"><span>Ramadan and Hari Raya deals</span></label>
           <label><input type="checkbox" name="interest" value="Food and drinks"><span>Food and drinks</span></label>
@@ -533,6 +535,15 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
           <label><input type="checkbox" name="interest" value="Fashion and gifts"><span>Fashion and gifts</span></label>
           <label><input type="checkbox" name="interest" value="Shops near JB customs"><span>Shops near JB customs</span></label>
           <label><input type="checkbox" name="interest" value="Other"><span>Other</span></label>
+        </div></div>
+        <div class="ct-field" id="wl-biz-f"><span>What kind of business are you? *</span><div class="ap-chips">
+          <label><input type="checkbox" name="bizType" value="Restaurant or food stall"><span>Restaurant or food stall</span></label>
+          <label><input type="checkbox" name="bizType" value="Cafe or dessert"><span>Cafe or dessert</span></label>
+          <label><input type="checkbox" name="bizType" value="Hair, beauty or spa"><span>Hair, beauty or spa</span></label>
+          <label><input type="checkbox" name="bizType" value="Retail or gifts"><span>Retail or gifts</span></label>
+          <label><input type="checkbox" name="bizType" value="Activities and fun"><span>Activities and fun</span></label>
+          <label><input type="checkbox" name="bizType" value="Shop near JB customs"><span>Shop near JB customs</span></label>
+          <label><input type="checkbox" name="bizType" value="Other"><span>Other</span></label>
         </div></div>
         <label class="ct-agree ct-field" id="wl-agree-f"><input id="wl-agree" type="checkbox"><span>I agree Seaport can contact me about coupon deals *</span></label>
         <div class="ct-send"><button class="ct-btn" type="submit">Join the waitlist</button><p class="ct-status" id="wlStatus" aria-live="polite">Free to join. Unsubscribe any time.</p></div>
@@ -792,9 +803,11 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     const P="perspective(2600px) ";
     if(wide.matches){
       const a=toBiz?f:left,b=toBiz?left:f,dirA=toBiz?"rotateY(-90deg)":"rotateY(90deg)",dirB=toBiz?"rotateY(90deg)":"rotateY(-90deg)";
-      await a.animate([{transform:P+"rotateY(0deg)",filter:"brightness(1)"},{transform:P+dirA,filter:"brightness(.8)"}],{duration:420,easing:"cubic-bezier(.45,0,.8,.4)"}).finished.catch(()=>{});
+      a.style.willChange=b.style.willChange="transform";
+      await a.animate([{transform:P+"rotateY(0deg)"},{transform:P+dirA}],{duration:380,easing:"cubic-bezier(.45,0,.8,.4)"}).finished.catch(()=>{});
       setRole();paint();
-      await b.animate([{transform:P+dirB,filter:"brightness(.8)"},{transform:P+"rotateY(0deg)",filter:"brightness(1)"}],{duration:480,easing:"cubic-bezier(.2,.7,.3,1)"}).finished.catch(()=>{});
+      await b.animate([{transform:P+dirB},{transform:P+"rotateY(0deg)"}],{duration:420,easing:"cubic-bezier(.2,.7,.3,1)"}).finished.catch(()=>{});
+      a.style.willChange=b.style.willChange="";
     }else{
       await f.animate([{opacity:1},{opacity:.2}],{duration:160}).finished.catch(()=>{});
       setRole();paint();
@@ -807,14 +820,14 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
   ["input","change"].forEach(t=>f.addEventListener(t,e=>{const b=e.target.closest(".bad");if(b)b.classList.remove("bad")}));
   f.addEventListener("submit",e=>{e.preventDefault();
     const role=f.role.value,isBiz=role==="business",name=f.name.value.trim(),email=f.email.value.trim(),addr=f.address.value.trim();
-    const ints=[...f.querySelectorAll('input[name="interest"]:checked')].map(i=>i.value);const shop=(f.shop.value||"").trim();
+    const ints=[...f.querySelectorAll(isBiz?'input[name="bizType"]:checked':'input[name="interest"]:checked')].map(i=>i.value);const shop=(f.shop.value||"").trim();
     const ag=document.getElementById("wl-agree");let ok=true;
     const mark=(el,v)=>{el.classList.toggle("bad",!v);if(!v)ok=false};
     mark(document.getElementById("wl-name").closest(".ct-field"),name);
     mark(document.getElementById("wl-email").closest(".ct-field"),/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
     mark(document.getElementById("wl-address").closest(".ct-field"),addr);
     if(isBiz)mark(document.getElementById("wl-shop").closest(".ct-field"),shop);
-    mark(document.getElementById("wl-int-f"),ints.length);mark(document.getElementById("wl-agree-f"),ag.checked);
+    mark(document.getElementById(isBiz?"wl-biz-f":"wl-int-f"),ints.length);mark(document.getElementById("wl-agree-f"),ag.checked);
     if(!ok){st.textContent="Please fill in the fields marked * and tick the box.";return}
     const val=n=>((f.elements[n]&&f.elements[n].value)||"").trim()||"-";
     const subj=(isBiz?"Waitlist (business): ":"Waitlist (shopper): ")+(isBiz?shop+", ":"")+name;
@@ -822,14 +835,14 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
       body:JSON.stringify({access_key:"a8ef825d-75b6-4b35-9f97-510e2d0a1200",botcheck:f.botcheck&&f.botcheck.checked?true:"",subject:subj,from_name:"Seaport waitlist",
         "Type":isBiz?"Business":"Shopper",name:name,email:email,replyto:email,"Address or area":addr,"WhatsApp":val("whatsapp"),
-        "Shop or company":isBiz?shop:"-","Shop address":isBiz?val("shopAddress"):"-","Interested in":ints.join(", "),"Agreed to be contacted":"Yes","Page":"getseaport.com/waitlist.html"})})
+        "Shop or company":isBiz?shop:"-","Shop address":isBiz?val("shopAddress"):"-",[isBiz?"Business type":"Interested in"]:ints.join(", "),"Agreed to be contacted":"Yes","Page":"getseaport.com/waitlist.html"})})
     .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success===false)throw (j.message||("Error "+r.status));return j}))
     .then(()=>fetch(API+"/hit/"+NS+"/"+KEY).then(r=>r.json()).then(j=>j&&j.value!=null?BASE+(+j.value):null).catch(()=>null))
     .then(n=>{if(n)show(n);f.reset();setRole();paint();btn.textContent="You're on the list";
       st.textContent="Thanks "+name.split(" ")[0]+(n?". You're number "+n.toLocaleString("en-SG")+" on the waitlist.":". You're on the waitlist.")+" We'll email "+email+" before the deals go live.";
       setTimeout(()=>{btn.disabled=false;btn.textContent="Join the waitlist"},5000)})
     .catch(err=>{btn.disabled=false;btn.textContent="Join the waitlist";
-      const body="Waitlist\nType: "+(isBiz?"Business":"Shopper")+"\nName: "+name+"\nEmail: "+email+"\nAddress or area: "+addr+(isBiz?"\nShop: "+shop:"")+"\nInterested in: "+ints.join(", ");
+      const body="Waitlist\nType: "+(isBiz?"Business":"Shopper")+"\nName: "+name+"\nEmail: "+email+"\nAddress or area: "+addr+(isBiz?"\nShop: "+shop:"")+(isBiz?"\nBusiness type: ":"\nInterested in: ")+ints.join(", ");
       st.innerHTML="";const p1=document.createElement("span");p1.textContent="That didn't go through online"+(typeof err==="string"&&err?" ("+err+")":"")+". Send it here instead:";st.appendChild(p1);
       const row=document.createElement("span");row.className="ct-alt";
       [["WhatsApp us","https://wa.me/6584988225?text="+encodeURIComponent(body),"wa"],["Email us","mailto:team@getseaport.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body),"em"]].forEach(([l,h,c])=>{const a=document.createElement("a");a.href=h;a.textContent=l;a.className="ct-alt-"+c;if(c==="wa"){a.target="_blank";a.rel="noopener"}row.appendChild(a)});
