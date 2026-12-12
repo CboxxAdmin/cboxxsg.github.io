@@ -8,10 +8,10 @@
     ".jbp{position:relative;width:min(760px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border-radius:18px;color:#fff3df;font-family:Inter,Arial,sans-serif;",
     "background:linear-gradient(90deg,#a81016 0%,#a81016 36%,#0a5c34 64%,#0a5c34 100%);box-shadow:0 24px 60px rgba(0,0,0,.45);transform:translateY(40px) scale(.92);transition:transform .9s cubic-bezier(.22,.7,.2,1)}",
     ".jbp-back.on .jbp{transform:none}",
-    ".jbp img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 42%}",
+    ".jbp img{display:block;width:100%;aspect-ratio:2/1;max-height:38vh;max-height:38dvh;object-fit:cover;object-position:50% 42%}",
     ".jbp-body{padding:26px 32px 30px;text-align:center}",
     ".jbp-eye{margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:.2em;color:#ffd36b}",
-    ".jbp h2{margin:0;font-family:'Archivo Black','Arial Black',Arial,sans-serif;font-weight:400;font-size:clamp(38px,9vw,68px);line-height:1;color:#fff3df}",
+    ".jbp h2{margin:0;font-family:'Archivo Black','Arial Black',Arial,sans-serif;font-weight:400;font-size:clamp(26px,5.2vw,44px);line-height:1.08;text-wrap:balance;max-width:640px;margin-inline:auto!important;color:#fff3df}",
     ".jbp-sub{margin:12px auto 22px;max-width:560px;font-size:clamp(16px,2.2vw,19px);line-height:1.45;color:#fff3df}",
     ".jbp-go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border-radius:999px;background:#ffd36b;color:#3b1408;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}",
     ".jbp-go:hover{background:#ffe08f;color:#3b1408}",
@@ -25,14 +25,21 @@
     var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"; document.head.appendChild(fl);
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     var back = document.createElement("div"); back.className = "jbp-back";
+    var VERS = [
+      ["Going Johor Bahru for your long weekend in CNY and Hari Raya?", "Save on your trip with our discount coupons and enjoy your long holiday with a smile."],
+      ["Don\u2019t know what to do during CNY or Hari Raya?", "Get discount coupons and GO JB LA!"]
+    ];
+    var vi = Math.floor(Math.random() * 2);
+    try { var last = +localStorage.getItem("jbpV"); if (last === 0 || last === 1) vi = 1 - last; localStorage.setItem("jbpV", vi); } catch (e) {}
+    var V = VERS[vi];
     back.innerHTML =
       '<div class="jbp" role="dialog" aria-modal="true" aria-labelledby="jbp-t">' +
       '<button class="jbp-x" type="button" aria-label="Close">&times;</button>' +
       '<img src="assets/img/jb-coupon-booklet.jpg" alt="The Johor Bahru Coupon Booklet with food and cafe coupons">' +
       '<div class="jbp-body">' +
       '<p class="jbp-eye">CHINESE NEW YEAR · HARI RAYA 2027</p>' +
-      '<h2 id="jbp-t">Save big in JB</h2>' +
-      '<p class="jbp-sub">Our Johor Bahru Coupon Booklet is coming. Food, cafe and spa deals near JB customs. Join the waitlist to hear first.</p>' +
+      '<h2 id="jbp-t">' + V[0] + '</h2>' +
+      '<p class="jbp-sub">' + V[1] + '</p>' +
       '<a class="jbp-go" href="waitlist.html">Join the waitlist</a>' +
       '<button class="jbp-later" type="button">Maybe later</button>' +
       '</div></div>';
