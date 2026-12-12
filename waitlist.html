@@ -413,22 +413,35 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 @media (min-width:761px) and (hover:hover){.ct{background-attachment:fixed!important;background-position:center center!important}}
 @media (max-width:760px){.ct{background-size:auto 520px!important;background-position:62% 0!important;background-color:#1d0e0b!important}.ct::before{background:linear-gradient(180deg,rgba(18,8,6,.55) 0,rgba(18,8,6,.78) 340px,#1d0e0b 520px)}}
 </style><style id="wl-booklet">
-/* waitlist form as a page of the coupon booklet */
-.ct .ct-form.bk{--stub:#a81016;position:relative;border-radius:4px 16px 16px 4px!important;
- padding:clamp(20px,2.6vw,34px) clamp(20px,2.6vw,34px) clamp(22px,2.6vw,34px) calc(clamp(20px,2.6vw,34px) + 34px)!important;
- background:linear-gradient(90deg,rgba(70,45,20,.10) 0,rgba(70,45,20,0) 70px),#fbf7f0!important;
- box-shadow:5px 5px 0 -1px #efe8dc,5px 5px 0 0 #d9d0c1,10px 10px 0 -1px #e9e1d3,10px 10px 0 0 #cfc5b4,15px 15px 0 -1px #e2d9ca,15px 15px 0 0 #c6bba9,0 34px 70px rgba(0,0,0,.45)!important;
- transform-origin:left center;backface-visibility:hidden;will-change:transform}
-.ct .ct-form.bk[data-role=business]{--stub:#0a5c34}
-.ct .ct-form.bk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;border-radius:4px 0 0 4px;background:var(--stub);transition:background .4s}
-.ct .ct-form.bk::after{content:"";position:absolute;left:31px;top:12px;bottom:12px;width:3px;background:radial-gradient(circle,rgba(60,40,20,.45) 1.2px,transparent 1.7px) 0 0/3px 10px repeat-y;pointer-events:none}
-.bk-staple{position:absolute;left:8px;width:10px;height:44px;border-radius:2px;background:linear-gradient(90deg,#86898f,#e4e6ea 45%,#86898f);box-shadow:0 1px 2px rgba(0,0,0,.45);z-index:2}
-.bk-staple.s1{top:14%}.bk-staple.s2{bottom:14%}
-.bk-head{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:0;padding-bottom:12px;border-bottom:1px dashed #d3c8b8;font:600 12px Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a7d6c}
-#bkPage{color:var(--stub);transition:color .4s}
-.ct .bk .ct-role input:checked+span{background:var(--stub)!important;border-color:var(--stub)!important;color:#fff!important}
-.ct .bk .ct-btn{background:var(--stub)!important;transition:background .4s}
-@media (max-width:760px){.ct .ct-form.bk{padding-left:52px!important;box-shadow:4px 4px 0 -1px #efe8dc,4px 4px 0 0 #d9d0c1,8px 8px 0 -1px #e9e1d3,8px 8px 0 0 #cfc5b4,0 24px 50px rgba(0,0,0,.45)!important}}
+/* waitlist: an open coupon booklet. Left page = info, right page = form, spine in the middle */
+.bk-head{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:0 0 4px;padding-bottom:12px;border-bottom:1px dashed #d3c8b8;font:600 12px Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a7d6c}
+#bkPage,#bkLeft{color:var(--bk,#a81016);transition:color .4s}
+.bk-spread{--bk:#a81016}.bk-spread[data-role=business]{--bk:#0a5c34}
+.bk-spread[data-role=shopper] .bk-l-biz,.bk-spread[data-role=business] .bk-l-shop{display:none}
+.bk-l-shop,.bk-l-biz{display:flex;flex-direction:column;gap:22px}
+.ct .bk-spread .bk-big{margin:0!important;font:800 clamp(26px,2.6vw,36px)/1.05 "Albert Sans",Inter,sans-serif!important;letter-spacing:-.02em!important;color:#1d120c!important;max-width:14ch}
+.ct .bk-spread>.ct-info,.ct .bk-spread>.ct-form{background:#fbf7f0!important;color:#1d120c!important}
+.ct .bk-spread .ct-info h3{color:#8a7d6c!important;opacity:1}
+.ct .bk-spread .ct-info li,.ct .bk-spread .ct-info b,.ct .bk-spread .ct-info .ct-hint{color:#1d120c!important}
+.ct .bk-spread .ct-mail{color:#1d120c!important;border-color:#1d120c!important}
+.ct .bk-spread .ct-hint a{color:var(--bk)!important}
+.ct .bk-spread .ct-role input:checked+span{background:var(--bk)!important;border-color:var(--bk)!important;color:#fff!important}
+.ct .bk-spread .ct-btn{background:var(--bk)!important;transition:background .4s}
+.bk-spine{display:none}
+@media (min-width:900px){
+ .ct .bk-spread{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)!important;gap:0!important;align-items:stretch!important;position:relative;perspective:2600px;filter:drop-shadow(0 34px 44px rgba(0,0,0,.5))}
+ .ct .bk-spread>.ct-info{order:0!important;border-radius:14px 3px 3px 14px;padding:34px 48px 34px 38px;transform-origin:right center;
+  background:linear-gradient(270deg,rgba(70,45,20,.22) 0,rgba(70,45,20,.06) 26px,rgba(70,45,20,0) 80px),#fbf7f0!important;
+  box-shadow:-4px 4px 0 -1px #efe8dc,-4px 4px 0 0 #d6cdbd,-8px 8px 0 -1px #e9e1d3,-8px 8px 0 0 #cbc0ae,-12px 12px 0 -1px #e2d9ca,-12px 12px 0 0 #c1b5a2}
+ .ct .bk-spread>.ct-form{order:1!important;border-radius:3px 14px 14px 3px!important;padding:34px 38px 34px 48px!important;transform-origin:left center;
+  background:linear-gradient(90deg,rgba(70,45,20,.22) 0,rgba(70,45,20,.06) 26px,rgba(70,45,20,0) 80px),#fbf7f0!important;
+  box-shadow:4px 4px 0 -1px #efe8dc,4px 4px 0 0 #d6cdbd,8px 8px 0 -1px #e9e1d3,8px 8px 0 0 #cbc0ae,12px 12px 0 -1px #e2d9ca,12px 12px 0 0 #c1b5a2!important}
+ .bk-spine{display:block;position:absolute;top:0;bottom:0;left:calc(100% / 2.4);width:2px;margin-left:-1px;background:rgba(60,40,20,.35);z-index:3;pointer-events:none}
+ .bk-spine i{position:absolute;left:-2px;width:6px;height:48px;border-radius:2px;background:linear-gradient(90deg,#86898f,#e4e6ea 45%,#86898f);box-shadow:0 1px 2px rgba(0,0,0,.45)}
+ .bk-spine i:first-child{top:16%}.bk-spine i:last-child{bottom:16%}
+}
+@media (max-width:899px){.ct .bk-spread>.ct-info,.ct .bk-spread>.ct-form{border-radius:14px!important;padding:24px!important;box-shadow:0 20px 44px rgba(0,0,0,.4)!important}.ct .bk-spread>.ct-info{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){.bk-spread *{transition:none!important}}
 </style></head><body>
 <canvas id="ink" aria-hidden="true"></canvas>
 
@@ -472,18 +485,27 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
       <p class="ct-sub">Hear first when our Chinese New Year and Hari Raya coupon deals go live. Shoppers get the deals first. Businesses get first pick of hand out dates.</p>
       <p class="wl-big" id="wlBig" aria-live="polite"><b id="wlCount">&nbsp;</b><span id="wlLbl">on the waitlist</span></p>
     </div>
-    <div class="ct-grid">
+    <div class="ct-grid bk-spread" id="bkSpread" data-role="shopper">
+      <div class="bk-spine" aria-hidden="true"><i></i><i></i></div>
       <aside class="ct-info">
+        <p class="bk-head" aria-hidden="true"><span id="bkLeft">Page 2</span><span>JB Coupon Booklet 2027</span></p>
+        <div class="bk-l-shop">
         <div><h3>How it works</h3>
           <ol class="wl-steps"><li><b>Join</b> with your name, email and area.</li><li><b>Hear first</b> by email or WhatsApp before each festival.</li><li><b>Redeem</b> your coupon at the shop and save.</li></ol>
         </div>
         <div><h3>Questions?</h3><button type="button" class="ct-mail" data-copy="team@getseaport.com">team@getseaport.com</button><p class="ct-hint">Click to copy.</p></div>
         <div class="ct-photo"><img src="https://images.unsplash.com/photo-1571306130639-22a185b29822?w=1200&q=72&auto=format&fit=crop" alt="Red Chinese New Year lanterns at night" loading="lazy"><p class="ct-pill"><i>✓</i>Free to join</p><p class="ct-pc"><b>CNY · Raya</b>2027 deals</p></div>
         <p class="ct-hint"><a href="festive-marketing-singapore.html">Back to festive coupon deals</a></p>
+        </div>
+        <div class="bk-l-biz">
+          <h3>For shops near JB customs</h3>
+          <p class="bk-big">Get your shop in the booklet.</p>
+          <ol class="wl-steps"><li><b>Tell us</b> your offer, like 1-for-1 or RM10 off.</li><li><b>We design</b> and print your coupon page.</li><li><b>We hand out</b> the booklets to Singaporeans heading to JB.</li><li><b>You pay</b> only when a customer uses your coupon.</li></ol>
+          <div><h3>Questions?</h3><button type="button" class="ct-mail" data-copy="team@getseaport.com">team@getseaport.com</button></div>
+        </div>
       </aside>
-      <form class="ct-form bk" id="wlForm" data-role="shopper" novalidate>
-        <i class="bk-staple s1" aria-hidden="true"></i><i class="bk-staple s2" aria-hidden="true"></i>
-        <p class="bk-head" aria-hidden="true"><span id="bkPage">Page 1 · For shoppers</span><span>JB Coupon Booklet · No. 000001</span></p>
+      <form class="ct-form" id="wlForm" novalidate>
+        <p class="bk-head" aria-hidden="true"><span id="bkPage">Page 3 · For shoppers</span><span>No. 000001</span></p>
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <fieldset class="ct-role"><legend>I'm a</legend>
           <label><input type="radio" name="role" value="shopper" id="wl-shopper" checked><span>Shopper, I want coupons</span></label>
@@ -751,26 +773,37 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
   function setRole(){const b=f.role.value==="business";biz.hidden=!b;document.getElementById("wl-shop").required=b;
     document.getElementById("wl-address").placeholder=b?"e.g. Jurong East, Singapore":"e.g. Tampines, Singapore"}
   const P=new URLSearchParams(location.search);if(P.get("role")==="business")document.getElementById("wl-business").checked=true;
-  const bkPage=document.getElementById("bkPage"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function paint(){const b=f.role.value==="business";f.dataset.role=b?"business":"shopper";bkPage.textContent=b?"Page 2 · For shops":"Page 1 · For shoppers"}
-  function bringIntoView(){const r=f.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)scrollTo({top:scrollY+r.top-90,behavior:still?"auto":"smooth"})}
-  async function turn(){
-    const toBiz=f.role.value==="business";
-    f.getAnimations().forEach(a=>a.finish());
-    if(still||!f.animate){setRole();paint();bringIntoView();return}
-    const P="perspective(1800px) ";
-    if(toBiz){
-      await f.animate([{transform:P+"rotateY(0deg)"},{transform:P+"rotateY(-86deg)",opacity:.75}],{duration:450,easing:"cubic-bezier(.45,0,.75,.3)"}).finished.catch(()=>{});
-      setRole();paint();
-      f.animate([{transform:"translateX(14px)",opacity:.35},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.7,.3,1)"});
-    }else{
-      await f.animate([{opacity:1},{opacity:.35}],{duration:160}).finished.catch(()=>{});
-      setRole();paint();
-      f.animate([{transform:P+"rotateY(-86deg)",opacity:.75},{transform:P+"rotateY(0deg)",opacity:1}],{duration:520,easing:"cubic-bezier(.2,.7,.3,1)"});
-    }
-    bringIntoView();
+  const bkPage=document.getElementById("bkPage"),bkLeft=document.getElementById("bkLeft"),spread=document.getElementById("bkSpread"),
+    left=spread.querySelector(".ct-info"),still=matchMedia("(prefers-reduced-motion: reduce)").matches,wide=matchMedia("(min-width:900px)");
+  function paint(){const b=f.role.value==="business";spread.dataset.role=b?"business":"shopper";
+    bkPage.textContent=b?"Page 5 · For shops":"Page 3 · For shoppers";bkLeft.textContent=b?"Page 4":"Page 2"}
+  function lockHeight(){ // both spreads get the same height, so nothing on the page moves when switching
+    spread.style.minHeight="";const keep=f.role.value,bizEl=document.getElementById("wlBiz"),hid=bizEl.hidden;let h=0;
+    ["shopper","business"].forEach(r=>{spread.dataset.role=r;bizEl.hidden=r!=="business";h=Math.max(h,spread.offsetHeight)});
+    bizEl.hidden=hid;spread.dataset.role=keep==="business"?"business":"shopper";
+    if(wide.matches){spread.style.minHeight=h+"px";f.style.minHeight="";left.style.minHeight=""}else{f.style.minHeight="";left.style.minHeight="";const fh=[],lh=[];["shopper","business"].forEach(r=>{spread.dataset.role=r;bizEl.hidden=r!=="business";fh.push(f.offsetHeight);lh.push(left.offsetHeight)});bizEl.hidden=hid;spread.dataset.role=keep==="business"?"business":"shopper";f.style.minHeight=Math.max(...fh)+"px";left.style.minHeight=Math.max(...lh)+"px"}
   }
-  f.addEventListener("change",e=>{if(e.target.name==="role")turn()});setRole();paint();
+  let turning=false;
+  async function turn(){
+    const toBiz=f.role.value==="business",y=scrollY;
+    if(turning){setRole();paint();return}
+    if(still||!f.animate){setRole();paint();return}
+    turning=true;
+    const P="perspective(2600px) ";
+    if(wide.matches){
+      const a=toBiz?f:left,b=toBiz?left:f,dirA=toBiz?"rotateY(-90deg)":"rotateY(90deg)",dirB=toBiz?"rotateY(90deg)":"rotateY(-90deg)";
+      await a.animate([{transform:P+"rotateY(0deg)",filter:"brightness(1)"},{transform:P+dirA,filter:"brightness(.8)"}],{duration:420,easing:"cubic-bezier(.45,0,.8,.4)"}).finished.catch(()=>{});
+      setRole();paint();
+      await b.animate([{transform:P+dirB,filter:"brightness(.8)"},{transform:P+"rotateY(0deg)",filter:"brightness(1)"}],{duration:480,easing:"cubic-bezier(.2,.7,.3,1)"}).finished.catch(()=>{});
+    }else{
+      await f.animate([{opacity:1},{opacity:.2}],{duration:160}).finished.catch(()=>{});
+      setRole();paint();
+      await f.animate([{opacity:.2,transform:"translateX(12px)"},{opacity:1,transform:"none"}],{duration:320,easing:"ease-out"}).finished.catch(()=>{});
+    }
+    if(Math.abs(scrollY-y)>1)scrollTo(0,y);
+    turning=false;
+  }
+  f.addEventListener("change",e=>{if(e.target.name==="role")turn()});setRole();paint();lockHeight();addEventListener("resize",()=>{clearTimeout(window.__bkR);window.__bkR=setTimeout(lockHeight,150)});
   ["input","change"].forEach(t=>f.addEventListener(t,e=>{const b=e.target.closest(".bad");if(b)b.classList.remove("bad")}));
   f.addEventListener("submit",e=>{e.preventDefault();
     const role=f.role.value,isBiz=role==="business",name=f.name.value.trim(),email=f.email.value.trim(),addr=f.address.value.trim();
