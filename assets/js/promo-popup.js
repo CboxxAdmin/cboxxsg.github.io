@@ -5,7 +5,7 @@
   if (/waitlist\.html|contact\.html|apply\.html/.test(location.pathname)) return;
 
   var css = [
-    ".jbp-back{position:fixed;inset:0;z-index:9999;background:rgba(10,6,4,.62);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .25s}",
+    ".jbp-back{position:fixed;inset:0;z-index:9999;background:rgba(10,6,4,.62);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .4s}",
     ".jbp-back.on{opacity:1}",
     ".jbp{position:relative;width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:18px;color:#fff3df;font-family:Inter,Arial,sans-serif;",
     "background:linear-gradient(90deg,#a81016 0%,#a81016 36%,#0a5c34 64%,#0a5c34 100%);box-shadow:0 24px 60px rgba(0,0,0,.45);transform:translateY(12px);transition:transform .25s}",
@@ -41,12 +41,35 @@
       '</div></div>';
     document.body.appendChild(back);
     var prev = document.activeElement;
-    requestAnimationFrame(function () { back.classList.add("on"); });
+    var box = back.querySelector(".jbp");
+    var card = document.querySelector(".pd-sl1");
+    card = card && card.closest(".pd-pic");
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function fromCard() {
+      if (!card || reduce || !box.animate) return null;
+      var c = card.getBoundingClientRect();
+      if (c.bottom < 0 || c.top > innerHeight || c.width < 10) return null; // card not on screen
+      var m = box.getBoundingClientRect();
+      var dx = (c.left + c.width / 2) - (m.left + m.width / 2);
+      var dy = (c.top + c.height / 2) - (m.top + m.height / 2);
+      return "translate(" + dx + "px," + dy + "px) scale(" + (c.width / m.width) + "," + (c.height / m.height) + ")";
+    }
+    var startT = fromCard();
+    if (startT) {
+      box.style.transition = "none";
+      back.classList.add("on");
+      box.animate([{ transform: startT, borderRadius: "40px", opacity: .85 }, { transform: "none", borderRadius: "18px", opacity: 1 }],
+        { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" });
+    } else {
+      requestAnimationFrame(function () { back.classList.add("on"); });
+    }
     var go = back.querySelector(".jbp-go"); go.focus();
     function close() {
+      var endT = fromCard();
+      if (endT) box.animate([{ transform: "none", opacity: 1 }, { transform: endT, opacity: .6 }], { duration: 420, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" });
       back.classList.remove("on");
       document.removeEventListener("keydown", onKey);
-      setTimeout(function () { back.remove(); if (prev && prev.focus) prev.focus(); }, 260);
+      setTimeout(function () { back.remove(); if (prev && prev.focus) prev.focus(); }, 430);
     }
     function onKey(e) {
       if (e.key === "Escape") close();
@@ -61,5 +84,7 @@
     back.querySelector(".jbp-later").addEventListener("click", close);
     document.addEventListener("keydown", onKey);
   }
-  setTimeout(open, 5000);
+  // wait for the homepage intro to finish, then open 1 second later
+  function introDone() { var i = document.getElementById("intro"); return !i || !i.isConnected || i.classList.contains("gone"); }
+  (function wait() { if (introDone()) setTimeout(open, 1000); else setTimeout(wait, 150); })();
 })();
