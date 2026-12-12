@@ -410,6 +410,8 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .ct .ct-form .ap-chips span:hover{border-color:#a99f92!important}
 .ct .ct-form .ap-chips input:checked+span{background:var(--accent);border-color:var(--accent)!important;color:#fff}
 .ct .ct-form{background:rgba(248,244,238,.97)!important;color:#111!important;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ct{clip-path:inset(0)}
+.wl-privacy{padding:14px 16px;border:1px dashed #cdbfab;border-radius:10px;background:#f3ece1;font-size:13.5px;line-height:1.55;color:#3d362e}.wl-privacy b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7a6c5b}.wl-privacy p{margin:0}.wl-privacy a,.ct-agree a{color:var(--bk,#a81016);font-weight:600;text-underline-offset:3px}
 .ct-bg{display:none}
 @media (min-width:761px){.ct{background-image:none!important}.ct-bg{display:block;position:sticky;top:0;height:100vh;margin-bottom:-100vh;z-index:-2;background:url("assets/img/jb-coupon-booklet-bg.jpg") center/cover no-repeat;pointer-events:none}}
 @media (max-width:760px){.ct{background-size:auto 520px!important;background-position:62% 0!important;background-color:#1d0e0b!important}.ct::before{background:linear-gradient(180deg,rgba(18,8,6,.55) 0,rgba(18,8,6,.78) 340px,#1d0e0b 520px)}}
@@ -552,7 +554,8 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
           <label><input type="checkbox" name="bizType" value="Shop near JB customs"><span>Shop near JB customs</span></label>
           <label><input type="checkbox" name="bizType" value="Other"><span>Other</span></label>
         </div></div>
-        <label class="ct-agree ct-field" id="wl-agree-f"><input id="wl-agree" type="checkbox"><span>I agree Seaport can contact me about coupon deals *</span></label>
+        <div class="wl-privacy" id="wl-privacy"><b>Your privacy</b><p>We use your details only to run the coupon waitlist: to tell you when the booklet is ready, send you deals that match what you picked, and plan where to hand booklets out. We keep them in our own Google Sheet, never sell them, and delete them when you ask. Read the <a href="privacy.html#waitlist" target="_blank" rel="noopener">privacy policy</a>.</p></div>
+        <label class="ct-agree ct-field" id="wl-agree-f"><input id="wl-agree" type="checkbox"><span>I agree Seaport can contact me about coupon deals, and I have read the <a href="privacy.html#waitlist" target="_blank" rel="noopener">privacy policy</a> *</span></label>
         <div class="ct-send"><button class="ct-btn" type="submit">Join the waitlist</button><p class="ct-status" id="wlStatus" aria-live="polite">Free to join. Unsubscribe any time.</p></div>
       </form>
     </div>
