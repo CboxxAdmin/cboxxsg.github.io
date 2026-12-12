@@ -495,7 +495,7 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid rgba(
 .sn-back{align-self:flex-start;margin-top:14px;padding:9px 14px;border:1.5px solid #8a6d12;border-radius:999px;background:transparent;font:600 13.5px Inter,Arial,sans-serif;color:#3a2f12;cursor:pointer}
 .sn-back:hover{background:#3a2f12;color:#fde98a}
 @media (max-width:760px){.sn{height:430px;margin:28px 4px 8px}.sn li button{font-size:14px}}
-</style></head><body>
+</style><style>.bk-spread .wp-biz{display:none}.bk-spread[data-role="business"] .wp-biz{display:inline}.bk-spread[data-role="business"] p.wp-biz{display:block}.bk-spread[data-role="business"] .wp-shop{display:none}</style></head><body>
 <canvas id="ink" aria-hidden="true"></canvas>
 
 <main id="main" data-page="creators">
@@ -609,8 +609,8 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid rgba(
           <label><input type="checkbox" name="bizType" value="Shop near JB customs"><span>Shop near JB customs</span></label>
           <label><input type="checkbox" name="bizType" value="Other"><span>Other</span></label>
         </div></div>
-        <div class="wl-privacy" id="wl-privacy"><b>Your privacy</b><p>We use your details only to run the coupon waitlist: to tell you when the booklet is ready, send you deals that match what you picked, and plan where to hand booklets out. We keep them in our own Google Sheet, never sell them, and delete them when you ask. Read the <a href="privacy.html#waitlist" target="_blank" rel="noopener">privacy policy</a>.</p></div>
-        <label class="ct-agree ct-field" id="wl-agree-f"><input id="wl-agree" type="checkbox"><span>I agree Seaport can contact me about coupon deals, and I have read the <a href="privacy.html#waitlist" target="_blank" rel="noopener">privacy policy</a> *</span></label>
+        <div class="wl-privacy" id="wl-privacy"><b>Your privacy</b><p class="wp-shop">We use your details only to run the coupon waitlist: to tell you when the booklet is ready, send you deals that match what you picked, and plan where to hand booklets out. We keep them in our own Google Sheet, never sell them, never share them with the shops, and delete them when you ask. Read the <a href="privacy.html#waitlist-shoppers" target="_blank" rel="noopener">privacy policy for shoppers</a>.</p><p class="wp-biz">We use your details only to contact you about putting your shop in the booklet, prepare your coupon page, and discuss pricing and payment. Your shop name, address and offer will be printed in the booklet and may appear on our website and social media once you confirm. Your contact details stay private. Read the <a href="privacy.html#waitlist-business" target="_blank" rel="noopener">privacy policy for businesses</a>.</p></div>
+        <label class="ct-agree ct-field" id="wl-agree-f"><input id="wl-agree" type="checkbox"><span class="wp-shop">I agree Seaport can contact me about coupon deals, and I have read the <a href="privacy.html#waitlist-shoppers" target="_blank" rel="noopener">privacy policy</a> *</span><span class="wp-biz">I agree Seaport can contact me about listing my shop, and I have read the <a href="privacy.html#waitlist-business" target="_blank" rel="noopener">privacy policy</a> *</span></label>
         <div class="ct-send"><button class="ct-btn" type="submit">Join the waitlist</button><p class="ct-status" id="wlStatus" aria-live="polite">Free to join. Unsubscribe any time.</p></div>
       </form>
     </div>
