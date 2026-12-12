@@ -473,6 +473,28 @@ footer.sf .ft-social{margin-top:18px;gap:12px}
 footer.sf .sf-pledge{margin-top:0;max-width:330px;font-size:12.5px}footer.sf .sf-pledge img{height:48px}
 footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid rgba(255,243,223,.18);font-size:11.5px}
 @media (max-width:720px){footer.sf .sf-right{align-items:flex-start;width:100%}footer.sf .sf-cols{gap:22px 36px}}
+</style><style id="wl-faq">
+.sn{position:relative;margin:30px 6px 10px;height:400px;perspective:1400px}
+.sn-tape{position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.12);transform:rotate(-2deg);z-index:5}
+.sn-stack,.sn-sheet{position:absolute;inset:0;border-radius:2px 2px 6px 6px}
+.sn-stack{background:#f2d65c;transform:rotate(1.6deg) translate(4px,5px);box-shadow:0 10px 22px rgba(60,40,0,.18)}
+.sn-stack::before{content:"";position:absolute;inset:0;background:#f6de70;transform:rotate(-2.4deg) translate(-3px,2px);border-radius:inherit}
+.sn-sheet{background:#fde98a linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%);padding:24px 24px 20px;color:#3a2f12;transform-origin:50% 0;backface-visibility:hidden;box-shadow:0 2px 0 rgba(0,0,0,.04),0 6px 14px rgba(80,60,0,.12);display:flex;flex-direction:column;overflow:hidden}
+.sn-sheet[hidden]{display:none}
+.sn-list{z-index:2}
+.sn-k{margin:0 0 10px;font:700 11px Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a6d12}
+.sn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+.sn li{border-bottom:1px solid rgba(138,109,18,.25)}
+.sn li:last-child{border-bottom:0}
+.sn li button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 2px;background:none;border:0;font:600 14.5px/1.3 Inter,Arial,sans-serif;color:#2d250d;text-align:left;cursor:pointer}
+.sn li button i{font-style:normal;color:#a8841a;transition:transform .2s}
+.sn li button:hover span{text-decoration:underline;text-underline-offset:3px}.sn li button:hover i{transform:translateX(3px)}
+.sn button:focus-visible{outline:2px solid #a81016;outline-offset:2px;border-radius:3px}
+.sn-ans h4{margin:0 0 12px;font:800 22px/1.2 "Albert Sans",Inter,sans-serif;color:#2d250d;letter-spacing:-.01em}
+.sn-ans p#snA{margin:0;font:400 16px/1.55 Inter,Arial,sans-serif;color:#3a2f12;flex:1;overflow:auto}
+.sn-back{align-self:flex-start;margin-top:14px;padding:9px 14px;border:1.5px solid #8a6d12;border-radius:999px;background:transparent;font:600 13.5px Inter,Arial,sans-serif;color:#3a2f12;cursor:pointer}
+.sn-back:hover{background:#3a2f12;color:#fde98a}
+@media (max-width:760px){.sn{height:430px;margin:28px 4px 8px}.sn li button{font-size:14px}}
 </style></head><body>
 <canvas id="ink" aria-hidden="true"></canvas>
 
@@ -535,6 +557,12 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid rgba(
           <ol class="wl-steps"><li><b>Tell us</b> your offer, like 1-for-1 or RM10 off.</li><li><b>We design</b> and print your coupon page.</li><li><b>We hand out</b> the booklets to Singaporeans heading to JB.</li><li><b>We talk</b> pricing and payment with you directly.</li></ol>
           <div><h3>Questions?</h3><button type="button" class="ct-mail" data-copy="team@getseaport.com">team@getseaport.com</button></div>
         </div>
+        <section class="sn" id="snPad" aria-label="Common questions">
+          <div class="sn-stack" aria-hidden="true"></div>
+          <div class="sn-sheet sn-ans" id="snAns" hidden><p class="sn-k">Q&amp;A</p><h4 id="snQ"></h4><p id="snA"></p><button type="button" class="sn-back" id="snBack">&larr; Back to questions</button></div>
+          <div class="sn-sheet sn-list" id="snList"><p class="sn-k">Common questions</p><ul><li><button type="button" data-i="0"><span>What is the JB coupon booklet?</span><i aria-hidden="true">&rarr;</i></button></li><li><button type="button" data-i="1"><span>Is it free to join the waitlist?</span><i aria-hidden="true">&rarr;</i></button></li><li><button type="button" data-i="2"><span>When do I get the booklet?</span><i aria-hidden="true">&rarr;</i></button></li><li><button type="button" data-i="3"><span>How do I use a coupon?</span><i aria-hidden="true">&rarr;</i></button></li><li><button type="button" data-i="4"><span>Which shops are in it?</span><i aria-hidden="true">&rarr;</i></button></li><li><button type="button" data-i="5"><span>Why do you ask for my postal code?</span><i aria-hidden="true">&rarr;</i></button></li><li><button type="button" data-i="6"><span>I own a shop. How do I get in?</span><i aria-hidden="true">&rarr;</i></button></li><li><button type="button" data-i="7"><span>How do I leave the waitlist?</span><i aria-hidden="true">&rarr;</i></button></li></ul></div>
+          <i class="sn-tape" aria-hidden="true"></i>
+        </section>
       </aside>
       <form class="ct-form" id="wlForm" novalidate>
         <p class="bk-head" aria-hidden="true"><span id="bkPage">Page 3 · For shoppers</span><span>No. 000001</span></p>
@@ -1000,4 +1028,16 @@ if(!intro){main.classList.add("in")}else if(reduce){reveal()}else{
 </script>
 <script>/* face-safe crops */(function(){var P="50% 25%";function fix(r){(r||document).querySelectorAll('[style*="background-image"]').forEach(function(e){var b=e.style.backgroundImage||"";if(/unsplash|assets\/img\/creators/.test(b)&&e.dataset.fp!==b){e.style.backgroundPosition=P;e.dataset.fp=b}})}fix();new MutationObserver(function(){fix()}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["style"],childList:true})})();</script><script src="assets/js/country-picker.js?v=4" defer></script>
 <script src="assets/js/other-specify.js?v=1" defer></script>
+<script>
+(function(){const QA=[["What is the JB coupon booklet?", "A printed booklet of coupon deals from shops near JB customs, made for Singaporeans shopping in Johor Bahru over Chinese New Year and Hari Raya 2027."], ["Is it free to join the waitlist?", "Yes. Joining is free and you can leave any time."], ["When do I get the booklet?", "We message waitlist members first, before Chinese New Year and again before Hari Raya 2027, with where and when to collect it."], ["How do I use a coupon?", "Show the coupon at the shop before you pay. Each coupon can be used once, and its dates and terms are printed on it."], ["Which shops are in it?", "Shops near JB customs: food, cafes, beauty, retail and more. We share the full list before launch."], ["Why do you ask for my postal code?", "So we can plan where in Singapore to hand out booklets. We only look at it by area."], ["I own a shop. How do I get in?", "Pick Business on the form and fill in your shop details. We will contact you and talk pricing and payment with you directly."], ["How do I leave the waitlist?", "Email team@getseaport.com and we will delete your details."]];const pad=document.getElementById("snPad");if(!pad)return;
+const list=document.getElementById("snList"),ans=document.getElementById("snAns"),q=document.getElementById("snQ"),a=document.getElementById("snA"),back=document.getElementById("snBack");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let busy=false,last=null;
+function flip(el,from,to,ms){return still?Promise.resolve():el.animate([{transform:from},{transform:to}],{duration:ms,easing:"cubic-bezier(.45,.05,.25,1)",fill:"forwards"}).finished}
+list.addEventListener("click",async e=>{const b=e.target.closest("button[data-i]");if(!b||busy)return;busy=true;last=b;
+  const i=+b.dataset.i;q.textContent=QA[i][0];a.textContent=QA[i][1];ans.hidden=false;
+  await flip(list,"rotateX(0deg)","rotateX(-178deg)",700);list.hidden=true;list.getAnimations().forEach(x=>x.cancel());busy=false;back.focus({preventScroll:true})});
+back.addEventListener("click",async()=>{if(busy)return;busy=true;list.hidden=false;
+  await flip(list,"rotateX(-178deg)","rotateX(0deg)",650);list.getAnimations().forEach(x=>x.cancel());ans.hidden=true;busy=false;if(last)last.focus({preventScroll:true})});
+})();
+</script>
 </body></html>
