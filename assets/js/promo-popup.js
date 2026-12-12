@@ -12,6 +12,7 @@
     ".jbp-body{padding:26px 32px 30px;text-align:center}",
     ".jbp-eye{margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:.2em;color:#ffd36b}",
     ".jbp h2{margin:0;font-family:'Archivo Black','Arial Black',Arial,sans-serif;font-weight:400;font-size:clamp(26px,5.2vw,44px);line-height:1.08;text-wrap:balance;max-width:640px;margin-inline:auto!important;color:#fff3df}",
+    ".jbp-hi{font-family:'Archivo Black','Arial Black',Arial,sans-serif;font-weight:400;color:#ffd36b;letter-spacing:.02em;white-space:nowrap}",
     ".jbp-sub{margin:12px auto 22px;max-width:560px;font-size:clamp(16px,2.2vw,19px);line-height:1.45;color:#fff3df}",
     ".jbp-go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border-radius:999px;background:#ffd36b;color:#3b1408;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}",
     ".jbp-go:hover{background:#ffe08f;color:#3b1408}",
@@ -27,7 +28,7 @@
     var back = document.createElement("div"); back.className = "jbp-back";
     var VERS = [
       ["Going Johor Bahru for your long weekend in CNY and Hari Raya?", "Save on your trip with our discount coupons and enjoy your long holiday with a smile."],
-      ["Don\u2019t know what to do during CNY or Hari Raya?", "Get discount coupons and GO JB LA!"]
+      ["Don\u2019t know what to do during CNY or Hari Raya?", "Get discount coupons and <b class=\"jbp-hi\">GO JB LA!</b>"]
     ];
     var vi = Math.floor(Math.random() * 2);
     try { var last = +localStorage.getItem("jbpV"); if (last === 0 || last === 1) vi = 1 - last; localStorage.setItem("jbpV", vi); } catch (e) {}
