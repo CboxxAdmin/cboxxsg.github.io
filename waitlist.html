@@ -395,7 +395,24 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .ct-agree{flex-direction:row!important;align-items:center;gap:12px!important;cursor:pointer}
 .ct-agree input{width:22px;height:22px;accent-color:var(--accent);flex:none}
 .ct-agree.bad span{color:#ff6b6b}
-</style><style>.wl-big{display:flex;align-items:baseline;gap:12px;margin:26px 0 0;font-size:16px;color:#555;font-weight:500}.wl-big[hidden]{display:none}.wl-big b{font-family:"Albert Sans","Inter",sans-serif;font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1;color:#111;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.wl-big::before{content:"";align-self:center;width:10px;height:10px;border-radius:50%;background:#1fa463;box-shadow:0 0 0 5px rgba(31,164,99,.2)}.wl-steps{margin:10px 0 0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px;line-height:1.5}.wl-steps b{font-weight:700}.ct-role label{display:inline-flex}.ct-field.bad .ap-chips,.ct-agree.bad span{color:#c4161c}</style></head><body>
+</style><style>.wl-big{display:flex;align-items:baseline;gap:12px;margin:26px 0 0;font-size:16px;color:#555;font-weight:500}.wl-big[hidden]{display:none}.wl-big b{font-family:"Albert Sans","Inter",sans-serif;font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1;color:#111;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.wl-big::before{content:"";align-self:center;width:10px;height:10px;border-radius:50%;background:#1fa463;box-shadow:0 0 0 5px rgba(31,164,99,.2)}.wl-steps{margin:10px 0 0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px;line-height:1.5}.wl-steps b{font-weight:700}.ct-role label{display:inline-flex}.ct-field.bad .ap-chips,.ct-agree.bad span{color:#c4161c}</style><style id="wl-bg">
+/* waitlist: booklet photo behind the whole section */
+.ct{position:relative;isolation:isolate;background:#1a0d0a url("assets/img/jb-coupon-booklet-bg.jpg") center 35%/cover no-repeat!important;color:#fff3df!important}
+.ct::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,8,6,.86) 0%,rgba(18,8,6,.68) 42%,rgba(18,8,6,.38) 100%)}
+.ct .ct-eye{color:#ffd36b!important}
+.ct .ct-title,.ct .ct-title em,.ct .ct-sub,.ct .ct-info,.ct .ct-info h3,.ct .ct-info li,.ct .ct-info b,.ct .ct-hint,.ct .wl-big,.ct .wl-big b{color:#fff3df!important}
+.ct .ct-sub{opacity:.92}
+.ct .ct-info h3{opacity:.8}
+.ct .ct-mail{color:#fff3df!important;border-color:rgba(255,243,223,.6)!important}
+.ct .ct-hint a{color:#ffd36b!important}
+.ct .wl-big::before{background:#3ddc84!important}
+.ct .ct-form .ap-chips span{background:#ebe5db;border-color:#d6cec2!important;color:#111}
+.ct .ct-form .ap-chips span:hover{border-color:#a99f92!important}
+.ct .ct-form .ap-chips input:checked+span{background:var(--accent);border-color:var(--accent)!important;color:#fff}
+.ct .ct-form{background:rgba(248,244,238,.97)!important;color:#111!important;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+@media (min-width:761px) and (hover:hover){.ct{background-attachment:fixed!important;background-position:center center!important}}
+@media (max-width:760px){.ct{background-size:auto 520px!important;background-position:62% 0!important;background-color:#1d0e0b!important}.ct::before{background:linear-gradient(180deg,rgba(18,8,6,.55) 0,rgba(18,8,6,.78) 340px,#1d0e0b 520px)}}
+</style></head><body>
 <canvas id="ink" aria-hidden="true"></canvas>
 
 <main id="main" data-page="creators">
