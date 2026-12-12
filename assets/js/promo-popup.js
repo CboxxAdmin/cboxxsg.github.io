@@ -1,8 +1,5 @@
-/* JB Coupon Booklet pop-up: shows once per visitor, a few seconds after the page loads. */
+/* JB Coupon Booklet pop-up: shows on every page load (refresh included), 2 seconds after the page is ready. */
 (function () {
-  var KEY = "sp_jb_popup_seen_v1";
-  var force = /[?&]popup\b/.test(location.search); // getseaport.com/?popup always shows it
-  try { if (!force && localStorage.getItem(KEY)) return; } catch (e) {}
   if (/waitlist\.html|contact\.html|apply\.html/.test(location.pathname)) return;
 
   var css = [
@@ -25,7 +22,6 @@
   ].join("");
 
   function open() {
-    try { localStorage.setItem(KEY, "1"); } catch (e) {}
     var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"; document.head.appendChild(fl);
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     var back = document.createElement("div"); back.className = "jbp-back";
