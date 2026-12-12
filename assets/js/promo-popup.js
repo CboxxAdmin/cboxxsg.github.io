@@ -1,7 +1,8 @@
 /* JB Coupon Booklet pop-up: shows once per visitor, a few seconds after the page loads. */
 (function () {
   var KEY = "sp_jb_popup_seen_v1";
-  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  var force = /[?&]popup\b/.test(location.search); // getseaport.com/?popup always shows it
+  try { if (!force && localStorage.getItem(KEY)) return; } catch (e) {}
   if (/waitlist\.html|contact\.html|apply\.html/.test(location.pathname)) return;
 
   var css = [
