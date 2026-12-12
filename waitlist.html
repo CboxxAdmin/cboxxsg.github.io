@@ -525,15 +525,20 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
         <div class="ct-cr ct-pnl" id="wlBiz" hidden>
           <div class="ct-row">
             <label class="ct-field"><span>Shop or company name *</span><input id="wl-shop" name="shop" type="text" autocomplete="organization" placeholder="e.g. Tan's Bakery"></label>
-            <label class="ct-field"><span>Shop address</span><input name="shopAddress" type="text" placeholder="e.g. Blk 201 Tampines St 21, #01-1153"></label>
+            <label class="ct-field"><span>Shop postal code</span><input id="wl-shoppc" name="shopPostal" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="e.g. 520201"></label>
           </div>
+          <label class="ct-field"><span>Shop address</span><input name="shopAddress" type="text" placeholder="e.g. Blk 201 Tampines St 21, #01-1153"></label>
         </div>
         <div class="ct-field" id="wl-int-f"><span>What deals do you want? *</span><div class="ap-chips">
           <label><input type="checkbox" name="interest" value="Chinese New Year deals"><span>Chinese New Year deals</span></label>
           <label><input type="checkbox" name="interest" value="Ramadan and Hari Raya deals"><span>Ramadan and Hari Raya deals</span></label>
-          <label><input type="checkbox" name="interest" value="Food and drinks"><span>Food and drinks</span></label>
-          <label><input type="checkbox" name="interest" value="Hair, beauty and wellness"><span>Hair, beauty and wellness</span></label>
-          <label><input type="checkbox" name="interest" value="Fashion and gifts"><span>Fashion and gifts</span></label>
+          <label><input type="checkbox" name="interest" value="Food"><span>Food</span></label>
+          <label><input type="checkbox" name="interest" value="Drinks"><span>Drinks</span></label>
+          <label><input type="checkbox" name="interest" value="Hair"><span>Hair</span></label>
+          <label><input type="checkbox" name="interest" value="Beauty"><span>Beauty</span></label>
+          <label><input type="checkbox" name="interest" value="Wellness"><span>Wellness</span></label>
+          <label><input type="checkbox" name="interest" value="Fashion"><span>Fashion</span></label>
+          <label><input type="checkbox" name="interest" value="Gifts"><span>Gifts</span></label>
           <label><input type="checkbox" name="interest" value="Shops near JB customs"><span>Shops near JB customs</span></label>
           <label><input type="checkbox" name="interest" value="Other"><span>Other</span></label>
         </div></div>
@@ -826,7 +831,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     mark(document.getElementById("wl-name").closest(".ct-field"),name);
     mark(document.getElementById("wl-email").closest(".ct-field"),/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
     mark(document.getElementById("wl-address").closest(".ct-field"),/^\d{6}$/.test(addr));
-    if(isBiz)mark(document.getElementById("wl-shop").closest(".ct-field"),shop);
+    if(isBiz)mark(document.getElementById("wl-shop").closest(".ct-field"),shop);const spc=(f.shopPostal.value||"").replace(/\D/g,"");if(isBiz)mark(document.getElementById("wl-shoppc").closest(".ct-field"),!spc||spc.length===6);
     mark(document.getElementById(isBiz?"wl-biz-f":"wl-int-f"),ints.length);mark(document.getElementById("wl-agree-f"),ag.checked);
     if(!ok){st.textContent="Please fill in the fields marked * (postal code is 6 digits) and tick the box.";return}
     const val=n=>((f.elements[n]&&f.elements[n].value)||"").trim()||"-";
@@ -836,7 +841,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     // goes to the "Seaport Waitlist (jan-march 2027)" Google Sheet, which also emails team@getseaport.com
     const SHEET="https://script.google.com/macros/s/AKfycbyM4F-vBUhJ5wSyTqxbF5SRBoTItRQORnTqzHY0ZpaCvUoZ6qBKxzAaaEXgUh3VmUW8/exec";
     const payload=JSON.stringify({"Type":isBiz?"Business":"Shopper","Name":name,"Email":email,"Address or area":addr,"WhatsApp":val("whatsapp"),
-        "Shop or company":isBiz?shop:"","Shop address":isBiz?val("shopAddress"):"","Interested in":isBiz?"":ints.join(", "),"Business type":isBiz?ints.join(", "):"","Page":"getseaport.com/waitlist.html"});
+        "Shop or company":isBiz?shop:"","Shop address":isBiz?[f.shopAddress.value.trim(),spc&&("Singapore "+spc)].filter(Boolean).join(", ")||"-":"","Interested in":isBiz?"":ints.join(", "),"Business type":isBiz?ints.join(", "):"","Page":"getseaport.com/waitlist.html"});
     // normal send; if a browser extension blocks Google's reply, resend in a simple mode that still delivers the row
     fetch(SHEET,{method:"POST",body:payload})
     .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw ("Error "+r.status);return j}))
@@ -846,7 +851,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
       st.textContent="Thanks "+name.split(" ")[0]+(n?". You're number "+n.toLocaleString("en-SG")+" on the waitlist.":". You're on the waitlist.")+" We'll email "+email+" before the deals go live.";
       setTimeout(()=>{btn.disabled=false;btn.textContent="Join the waitlist"},5000)})
     .catch(err=>{btn.disabled=false;btn.textContent="Join the waitlist";
-      const body="Waitlist\nType: "+(isBiz?"Business":"Shopper")+"\nName: "+name+"\nEmail: "+email+"\nPostal code: "+addr+(isBiz?"\nShop: "+shop:"")+(isBiz?"\nBusiness type: ":"\nInterested in: ")+ints.join(", ");
+      const body="Waitlist\nType: "+(isBiz?"Business":"Shopper")+"\nName: "+name+"\nEmail: "+email+"\nPostal code: "+addr+(isBiz?"\nShop: "+shop+"\nShop postal code: "+(spc||"-"):"")+(isBiz?"\nBusiness type: ":"\nInterested in: ")+ints.join(", ");
       st.innerHTML="";const p1=document.createElement("span");p1.textContent="That didn't go through online"+(typeof err==="string"&&err?" ("+err+")":"")+". Send it here instead:";st.appendChild(p1);
       const row=document.createElement("span");row.className="ct-alt";
       [["WhatsApp us","https://wa.me/6584988225?text="+encodeURIComponent(body),"wa"],["Email us","mailto:team@getseaport.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body),"em"]].forEach(([l,h,c])=>{const a=document.createElement("a");a.href=h;a.textContent=l;a.className="ct-alt-"+c;if(c==="wa"){a.target="_blank";a.rel="noopener"}row.appendChild(a)});
