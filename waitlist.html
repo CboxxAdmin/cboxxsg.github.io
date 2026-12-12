@@ -522,6 +522,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
           <label class="ct-field"><span>Your postal code *</span><input id="wl-address" name="address" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[0-9]{6}" placeholder="e.g. 520201" required></label>
           <label class="ct-field"><span>WhatsApp number (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+65"></label>
         </div>
+        <style>#wlHome[hidden]{display:none}</style><label class="ct-field" id="wlHome"><span>Home address (optional)</span><input id="wl-home" name="homeAddress" type="text" autocomplete="street-address" placeholder="e.g. Blk 520 Tampines St 52, #08-12"></label>
         <div class="ct-cr ct-pnl" id="wlBiz" hidden>
           <div class="ct-row">
             <label class="ct-field"><span>Shop or company name *</span><input id="wl-shop" name="shop" type="text" autocomplete="organization" placeholder="e.g. Tan's Bakery"></label>
@@ -787,7 +788,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     const done=()=>{b.classList.add("copied");setTimeout(()=>b.classList.remove("copied"),1600)};
     try{navigator.clipboard.writeText(t).then(done,()=>{const r=document.createRange();r.selectNodeContents(b);const s=getSelection();s.removeAllRanges();s.addRange(r)})}catch(e){}}));
   const st=document.getElementById("wlStatus"),biz=document.getElementById("wlBiz"),btn=f.querySelector(".ct-btn");
-  function setRole(){const b=f.role.value==="business";biz.hidden=!b;document.getElementById("wl-shop").required=b;}
+  function setRole(){const b=f.role.value==="business";biz.hidden=!b;document.getElementById("wlHome").hidden=b;document.getElementById("wl-shop").required=b;}
   const P=new URLSearchParams(location.search);if(P.get("role")==="business")document.getElementById("wl-business").checked=true;
   const bkPage=document.getElementById("bkPage"),bkLeft=document.getElementById("bkLeft"),spread=document.getElementById("bkSpread"),
     left=spread.querySelector(".ct-info"),still=matchMedia("(prefers-reduced-motion: reduce)").matches,wide=matchMedia("(min-width:900px)");
@@ -840,7 +841,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     if(f.botcheck&&f.botcheck.checked){st.textContent="";btn.disabled=false;btn.textContent="Join the waitlist";return}
     // goes to the "Seaport Waitlist (jan-march 2027)" Google Sheet, which also emails team@getseaport.com
     const SHEET="https://script.google.com/macros/s/AKfycbyM4F-vBUhJ5wSyTqxbF5SRBoTItRQORnTqzHY0ZpaCvUoZ6qBKxzAaaEXgUh3VmUW8/exec";
-    const payload=JSON.stringify({"Type":isBiz?"Business":"Shopper","Name":name,"Email":email,"Address or area":addr,"WhatsApp":val("whatsapp"),
+    const payload=JSON.stringify({"Type":isBiz?"Business":"Shopper","Name":name,"Email":email,"Address or area":(!isBiz&&f.homeAddress.value.trim()?f.homeAddress.value.trim()+", Singapore ":"")+addr,"WhatsApp":val("whatsapp"),
         "Shop or company":isBiz?shop:"","Shop address":isBiz?[f.shopAddress.value.trim(),spc&&("Singapore "+spc)].filter(Boolean).join(", ")||"-":"","Interested in":isBiz?"":ints.join(", "),"Business type":isBiz?ints.join(", "):"","Page":"getseaport.com/waitlist.html"});
     // normal send; if a browser extension blocks Google's reply, resend in a simple mode that still delivers the row
     fetch(SHEET,{method:"POST",body:payload})
@@ -851,7 +852,7 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
       st.textContent="Thanks "+name.split(" ")[0]+(n?". You're number "+n.toLocaleString("en-SG")+" on the waitlist.":". You're on the waitlist.")+" We'll email "+email+" before the deals go live.";
       setTimeout(()=>{btn.disabled=false;btn.textContent="Join the waitlist"},5000)})
     .catch(err=>{btn.disabled=false;btn.textContent="Join the waitlist";
-      const body="Waitlist\nType: "+(isBiz?"Business":"Shopper")+"\nName: "+name+"\nEmail: "+email+"\nPostal code: "+addr+(isBiz?"\nShop: "+shop+"\nShop postal code: "+(spc||"-"):"")+(isBiz?"\nBusiness type: ":"\nInterested in: ")+ints.join(", ");
+      const body="Waitlist\nType: "+(isBiz?"Business":"Shopper")+"\nName: "+name+"\nEmail: "+email+"\nPostal code: "+addr+(!isBiz?"\nHome address: "+(f.homeAddress.value.trim()||"-"):"")+(isBiz?"\nShop: "+shop+"\nShop postal code: "+(spc||"-"):"")+(isBiz?"\nBusiness type: ":"\nInterested in: ")+ints.join(", ");
       st.innerHTML="";const p1=document.createElement("span");p1.textContent="That didn't go through online"+(typeof err==="string"&&err?" ("+err+")":"")+". Send it here instead:";st.appendChild(p1);
       const row=document.createElement("span");row.className="ct-alt";
       [["WhatsApp us","https://wa.me/6584988225?text="+encodeURIComponent(body),"wa"],["Email us","mailto:team@getseaport.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body),"em"]].forEach(([l,h,c])=>{const a=document.createElement("a");a.href=h;a.textContent=l;a.className="ct-alt-"+c;if(c==="wa"){a.target="_blank";a.rel="noopener"}row.appendChild(a)});
