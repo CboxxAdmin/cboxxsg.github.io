@@ -8,7 +8,7 @@
   var css = [
     ".jbp-back{position:fixed;inset:0;z-index:9999;background:rgba(10,6,4,.62);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .4s}",
     ".jbp-back.on{opacity:1}",
-    ".jbp{position:relative;width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:18px;color:#fff3df;font-family:Inter,Arial,sans-serif;",
+    ".jbp{position:relative;width:min(760px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border-radius:18px;color:#fff3df;font-family:Inter,Arial,sans-serif;",
     "background:linear-gradient(90deg,#a81016 0%,#a81016 36%,#0a5c34 64%,#0a5c34 100%);box-shadow:0 24px 60px rgba(0,0,0,.45);transform:translateY(12px);transition:transform .25s}",
     ".jbp-back.on .jbp{transform:none}",
     ".jbp img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 42%}",
@@ -40,8 +40,15 @@
       '<a class="jbp-go" href="waitlist.html">Join the waitlist</a>' +
       '<button class="jbp-later" type="button">Maybe later</button>' +
       '</div></div>';
-    document.body.appendChild(back);
     var prev = document.activeElement;
+    var html = document.documentElement, oldOverflow = html.style.overflow, oldPad = document.body.style.paddingRight;
+    var sbw = innerWidth - html.clientWidth; // keep layout steady when the scrollbar disappears
+    html.style.overflow = "hidden"; if (sbw > 0) document.body.style.paddingRight = sbw + "px";
+    var hidden = [];
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el.tagName !== "SCRIPT" && el.tagName !== "STYLE" && !el.inert && !el.hasAttribute("aria-hidden")) { el.inert = true; el.setAttribute("aria-hidden", "true"); hidden.push(el); }
+    });
+    document.body.appendChild(back);
     var box = back.querySelector(".jbp");
     var card = document.querySelector(".pd-sl1");
     card = card && card.closest(".pd-pic");
@@ -65,15 +72,20 @@
       requestAnimationFrame(function () { back.classList.add("on"); });
     }
     var go = back.querySelector(".jbp-go"); go.focus();
+    var closing = false;
     function close() {
+      if (closing) return; closing = true;
+      html.style.overflow = oldOverflow; document.body.style.paddingRight = oldPad;
+      hidden.forEach(function (el) { el.inert = false; el.removeAttribute("aria-hidden"); });
       var endT = fromCard();
       if (endT) box.animate([{ transform: "none", opacity: 1 }, { transform: endT, opacity: .6 }], { duration: 420, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" });
       back.classList.remove("on");
-      document.removeEventListener("keydown", onKey);
-      setTimeout(function () { back.remove(); if (prev && prev.focus) prev.focus(); }, 430);
+      document.removeEventListener("keydown", onKey, true);
+      setTimeout(function () { back.remove(); if (prev && prev.focus && prev !== document.body) prev.focus(); }, 430);
     }
     function onKey(e) {
-      if (e.key === "Escape") close();
+      if (e.key !== "Tab" && e.key !== "Enter" && e.key !== " ") e.stopImmediatePropagation(); // page shortcuts stay off while open
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
       if (e.key === "Tab") { // keep focus inside the pop-up
         var f = back.querySelectorAll("button,a"); var first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -83,7 +95,7 @@
     back.addEventListener("click", function (e) { if (e.target === back) close(); });
     back.querySelector(".jbp-x").addEventListener("click", close);
     back.querySelector(".jbp-later").addEventListener("click", close);
-    document.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey, true);
   }
   // wait for the homepage intro to finish, then open 1 second later
   function introDone() { var i = document.getElementById("intro"); return !i || !i.isConnected || i.classList.contains("gone"); }
