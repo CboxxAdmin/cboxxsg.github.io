@@ -832,11 +832,12 @@ function whyScroll(){if(!whyList)return;let best=0,bd=1e9;[...whyImgs.children].
     const val=n=>((f.elements[n]&&f.elements[n].value)||"").trim()||"-";
     const subj=(isBiz?"Waitlist (business): ":"Waitlist (shopper): ")+(isBiz?shop+", ":"")+name;
     btn.disabled=true;btn.textContent="Joining...";st.textContent="";
-    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
-      body:JSON.stringify({access_key:"a8ef825d-75b6-4b35-9f97-510e2d0a1200",botcheck:f.botcheck&&f.botcheck.checked?true:"",subject:subj,from_name:"Seaport waitlist",
-        "Type":isBiz?"Business":"Shopper",name:name,email:email,replyto:email,"Address or area":addr,"WhatsApp":val("whatsapp"),
-        "Shop or company":isBiz?shop:"-","Shop address":isBiz?val("shopAddress"):"-",[isBiz?"Business type":"Interested in"]:ints.join(", "),"Agreed to be contacted":"Yes","Page":"getseaport.com/waitlist.html"})})
-    .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success===false)throw (j.message||("Error "+r.status));return j}))
+    if(f.botcheck&&f.botcheck.checked){st.textContent="";btn.disabled=false;btn.textContent="Join the waitlist";return}
+    // goes to the "Seaport Waitlist (jan-march 2027)" Google Sheet, which also emails team@getseaport.com
+    fetch("https://script.google.com/macros/s/AKfycbyM4F-vBUhJ5wSyTqxbF5SRBoTItRQORnTqzHY0ZpaCvUoZ6qBKxzAaaEXgUh3VmUW8/exec",{method:"POST",
+      body:JSON.stringify({"Type":isBiz?"Business":"Shopper","Name":name,"Email":email,"Address or area":addr,"WhatsApp":val("whatsapp"),
+        "Shop or company":isBiz?shop:"","Shop address":isBiz?val("shopAddress"):"","Interested in":isBiz?"":ints.join(", "),"Business type":isBiz?ints.join(", "):"","Page":"getseaport.com/waitlist.html"})})
+    .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw ("Error "+r.status);return j}))
     .then(()=>fetch(API+"/hit/"+NS+"/"+KEY).then(r=>r.json()).then(j=>j&&j.value!=null?BASE+(+j.value):null).catch(()=>null))
     .then(n=>{if(n)show(n);f.reset();setRole();paint();btn.textContent="You're on the list";
       st.textContent="Thanks "+name.split(" ")[0]+(n?". You're number "+n.toLocaleString("en-SG")+" on the waitlist.":". You're on the waitlist.")+" We'll email "+email+" before the deals go live.";
