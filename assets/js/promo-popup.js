@@ -171,10 +171,6 @@
       var r = track.getBoundingClientRect();
       goTo(((e.clientX - r.left) < r.width / 2 ? cur - 1 + slides.length : cur + 1) % slides.length);
     });
-    track.addEventListener("mousemove", function (e) {
-      var r = track.getBoundingClientRect();
-      track.style.cursor = e.target.closest("a,button") ? "" : ((e.clientX - r.left) < r.width / 2 ? "w-resize" : "e-resize");
-    });
     // change slide every 2 seconds until the visitor touches the pop-up
     if (!reduce) auto = setInterval(function () { if (!closing) goTo((cur + 1) % slides.length); else stopAuto(); }, 2000);
     back.addEventListener("pointerdown", stopAuto, true);
