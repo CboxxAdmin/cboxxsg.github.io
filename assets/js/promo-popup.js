@@ -75,7 +75,7 @@
       '<button class="jbp-x" type="button" aria-label="Close">&times;</button>' +
       '<span class="jbp-swipe" aria-hidden="true">1 of 2</span>' +
       '<div class="jbp-track">' +
-      '<section class="jbp-slide jbp-s1" aria-roledescription="slide" aria-label="1 of 2">' +
+      '<section class="jbp-slide jbp-s1" aria-roledescription="slide" aria-label="1 of 3">' +
       '<img src="assets/img/jb-coupon-booklet.jpg" alt="The Johor Bahru Coupon Booklet with food and cafe coupons">' +
       '<div class="jbp-body">' +
       '<p class="jbp-eye">CHINESE NEW YEAR · HARI RAYA 2027</p>' +
@@ -84,7 +84,7 @@
       '<a class="jbp-go" href="waitlist.html">Join the waitlist</a>' +
       '<button class="jbp-later" type="button">Maybe later</button>' +
       '</div></section>' +
-      '<section class="jbp-slide jbp-s2" aria-roledescription="slide" aria-label="2 of 2">' +
+      '<section class="jbp-slide jbp-s2" aria-roledescription="slide" aria-label="2 of 3">' +
       '<div class="pn-top"><span>ANNOUNCEMENT</span><span>DECEMBER 2026</span></div>' +
       '<div class="pn-hero"><i class="pn-spark pn-s1" aria-hidden="true">\u2726</i><i class="pn-spark pn-s2" aria-hidden="true">\u2726</i>' +
       '<span class="pn-tile pn-sea"><svg viewBox="0 -10 332 242" aria-hidden="true"><g transform="translate(8,8) translate(-40,-20)"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"><path d="M300,20 C196,22 106,30 104,58 C102,88 224,114 224,150 C224,186 124,200 40,214"/><path transform="translate(56,12)" d="M300,20 C196,22 106,30 104,58 C102,88 224,114 224,150 C224,186 124,200 40,214"/></g><circle cx="300" cy="20" r="17" fill="currentColor"/><circle cx="96" cy="226" r="17" fill="#D2231C"/></g></svg></span><span class="pn-x" aria-hidden="true">\u00d7</span>' +
