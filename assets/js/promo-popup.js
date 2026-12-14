@@ -43,8 +43,19 @@
     ".jbp-x{z-index:3;position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:40px;cursor:pointer}",
     ".jbp-x:focus-visible,.jbp-go:focus-visible,.jbp-later:focus-visible,.jbp-arr:focus-visible,.jbp-dots button:focus-visible{outline:3px solid #fff;outline-offset:2px}",
     "@media (max-width:560px){.jbp-dots button{padding:0 14px;font-size:13.5px}.pn-top{padding:18px 60px 0 20px;font-size:11px;letter-spacing:.14em}.pn-s1{left:12%}.pn-s2{right:12%}}",
+    ".jbp-s3{display:flex;flex-direction:column;justify-content:center;background:radial-gradient(130% 80% at 50% 0%,#3a0d10 0%,#140b0a 60%)}",
+    ".so-hero{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,26px);padding:clamp(44px,7vh,64px) 0 clamp(14px,2.4vh,24px)}",
+    ".so-big{display:flex;align-items:center;justify-content:center;width:clamp(70px,12vw,96px);aspect-ratio:1;border-radius:26px;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.4)}",
+    ".so-big svg{width:50%;height:auto}",
+    ".so-ig{background:linear-gradient(45deg,#f9a03f,#e1306c 50%,#833ab4);transform:rotate(-6deg)}.so-fb{background:#1877f2;transform:translateY(-10px)}.so-tt{background:#111;border:2px dashed rgba(255,255,255,.35);transform:rotate(6deg);opacity:.75}",
+    ".jbp-s3 .jbp-body{display:flex;flex-direction:column;align-items:center}.jbp-s3{padding-bottom:40px}",
+    ".so-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:2px 0 4px}",
+    ".so-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:#F0142A;color:#fff;font-weight:700;font-size:15px;text-decoration:none}",
+    ".so-btn svg{width:20px;height:20px}.so-btn:hover{background:#ff3347;color:#fff}",
+    ".so-soon{background:transparent;border:1.5px dashed rgba(255,243,223,.5);color:#ffe7c4;cursor:default}.so-soon small{font-weight:500;opacity:.8}",
+    ".so-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}",
     ".jbp-swipe{display:none}",
-    "@media (max-height:720px){.jbp-s1>img{max-height:30vh;max-height:30dvh}.jbp-body{padding:18px 24px 74px}.jbp-sub{margin:8px auto 14px}.pn-hero{padding:22px 0 14px}.pn-tile{width:76px}.pn-line{margin-bottom:12px}.pn-url{display:none}}",
+    "@media (max-height:720px){.jbp-s1>img{max-height:30vh;max-height:30dvh}.jbp-body{padding:18px 24px 74px}.jbp-sub{margin:8px auto 14px}.pn-hero{padding:22px 0 14px}.pn-tile{width:76px}.pn-line{margin-bottom:12px}.pn-url{display:none}.so-hero{padding:30px 0 10px}.so-big{width:64px;border-radius:20px}.so-btn{min-height:42px;padding:0 14px}}",
     "@media (prefers-reduced-motion:reduce){.jbp-back,.jbp{transition:none}}"
   ].join("");
 
@@ -86,8 +97,21 @@
       '<p class="pn-url">getseaport.com</p>' +
       '<button class="jbp-later" type="button">Maybe later</button>' +
       '</div></section>' +
+      '<section class="jbp-slide jbp-s3" aria-roledescription="slide" aria-label="3 of 3">' +
+      '<div class="so-hero" aria-hidden="true"><span class="so-big so-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></span><span class="so-big so-fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg></span><span class="so-big so-tt"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.6-.3-3.9-1.1v5.6c0 3.7-3.2 6.2-6.6 5.4-3.6-.8-4.9-5.4-2.3-8 1.1-1.1 2.6-1.6 4.4-1.4v3.1c-.8-.2-1.8-.1-2.4.5-1.2 1.2-.5 3.4 1.3 3.6 1.4.2 2.6-.8 2.6-2.4V3z"/></svg></span></div>' +
+      '<div class="jbp-body">' +
+      '<p class="jbp-eye">STAY IN THE LOOP</p>' +
+      '<h2>Follow our socials</h2>' +
+      '<p class="jbp-sub">New coupon deals, JB finds and behind the scenes. Follow Seaport to see them first.</p>' +
+      '<div class="so-row">' +
+      '<a class="so-btn" href="https://www.instagram.com/getseaport/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a>' +
+      '<a class="so-btn" href="https://www.facebook.com/profile.php?id=61592977871526" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg><span>Facebook</span></a>' +
+      '<span class="so-btn so-soon" aria-label="TikTok coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.6-.3-3.9-1.1v5.6c0 3.7-3.2 6.2-6.6 5.4-3.6-.8-4.9-5.4-2.3-8 1.1-1.1 2.6-1.6 4.4-1.4v3.1c-.8-.2-1.8-.1-2.4.5-1.2 1.2-.5 3.4 1.3 3.6 1.4.2 2.6-.8 2.6-2.4V3z"/></svg><span>TikTok <small>soon</small></span></span>' +
       '</div>' +
-      '<div class="jbp-nav"><div class="jbp-dots"><button type="button" aria-current="true">JB coupons</button><button type="button">Pledge 1%</button></div></div>' +
+      '<button class="jbp-later" type="button">Maybe later</button>' +
+      '</div></section>' +
+      '</div>' +
+      '<div class="jbp-nav"><div class="jbp-dots"><button type="button" aria-current="true">JB coupons</button><button type="button">Pledge 1%</button><button type="button">Socials</button></div></div>' +
       '</div>';
     var prev = document.activeElement;
     var html = document.documentElement, oldOverflow = html.style.overflow, oldPad = document.body.style.paddingRight;
@@ -133,7 +157,7 @@
       setTimeout(function () { back.remove(); if (prev && prev.focus && prev !== document.body) prev.focus(); }, 820);
     }
     function onKey(e) {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.stopImmediatePropagation(); if (auto) { clearInterval(auto); auto = null; } e.preventDefault(); goTo(cur + (e.key === "ArrowRight" ? 1 : -1)); return; }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.stopImmediatePropagation(); stopAuto(); e.preventDefault(); goTo(cur + (e.key === "ArrowRight" ? 1 : -1)); return; }
       if (e.key !== "Tab" && e.key !== "Enter" && e.key !== " ") e.stopImmediatePropagation(); // page shortcuts stay off while open
       if (e.key === "Escape") { e.preventDefault(); close(); return; }
       if (e.key === "Tab") { // keep focus inside the pop-up
@@ -164,15 +188,16 @@
     window.addEventListener("resize", function () { track.scrollLeft = cur * track.clientWidth; });
     // tap the left or right half of the pop-up to go back or forward (buttons and links keep working)
     var auto = null;
-    function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
+    function tick() { if (!closing) goTo((cur + 1) % slides.length); else clearInterval(auto); }
+    function stopAuto() { if (reduce) return; clearInterval(auto); auto = setInterval(tick, 2000); } // a tap restarts the 2 second countdown, rotation keeps going
     track.addEventListener("click", function (e) {
       if (e.target.closest("a,button")) return;
       stopAuto();
       var r = track.getBoundingClientRect();
       goTo(((e.clientX - r.left) < r.width / 2 ? cur - 1 + slides.length : cur + 1) % slides.length);
     });
-    // change slide every 2 seconds until the visitor touches the pop-up
-    if (!reduce) auto = setInterval(function () { if (!closing) goTo((cur + 1) % slides.length); else stopAuto(); }, 2000);
+    // change slide every 2 seconds, looping
+    if (!reduce) auto = setInterval(tick, 2000);
     back.addEventListener("pointerdown", stopAuto, true);
     back.addEventListener("keydown", stopAuto, true);
     track.addEventListener("scroll", function () { requestAnimationFrame(paint); }, { passive: true });
