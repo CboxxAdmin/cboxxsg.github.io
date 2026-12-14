@@ -171,6 +171,8 @@
       // tapping or clicking outside does nothing: they must close it (X, Maybe later, Esc) or pick an option
       if (box.animate && !reduce) box.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(-4px)" }, { transform: "translateX(0)" }], { duration: 320 });
     });
+    // keep swipes inside the pop-up from reaching the page (the page has its own swipe-back gesture)
+    ["touchstart", "touchend"].forEach(function (t) { back.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
     back.addEventListener("touchmove", function (e) { if (!box.contains(e.target)) e.preventDefault(); }, { passive: false });
     back.querySelector(".jbp-x").addEventListener("click", close);
     Array.prototype.forEach.call(back.querySelectorAll(".jbp-later"), function (b) { b.addEventListener("click", close); });
@@ -190,8 +192,19 @@
     var auto = null;
     function tick() { if (!closing) goTo((cur + 1) % slides.length); else clearInterval(auto); }
     function stopAuto() { if (reduce) return; clearInterval(auto); auto = setInterval(tick, 3000); } // a tap restarts the 3 second countdown, rotation keeps going
+    // phone and iPad: swipe left for the next notice, right for the one before
+    var sx = null, sy = 0, swiped = 0;
+    track.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+    track.addEventListener("touchend", function (e) {
+      if (sx === null) return;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        swiped = Date.now(); stopAuto();
+        goTo((dx < 0 ? cur + 1 : cur - 1 + slides.length) % slides.length);
+      }
+    }, { passive: true });
     track.addEventListener("click", function (e) {
-      if (e.target.closest("a,button")) return;
+      if (e.target.closest("a,button") || Date.now() - swiped < 400) return;
       stopAuto();
       var r = track.getBoundingClientRect();
       goTo(((e.clientX - r.left) < r.width / 2 ? cur - 1 + slides.length : cur + 1) % slides.length);
