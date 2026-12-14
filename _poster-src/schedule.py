@@ -1,9 +1,11 @@
 # Posting schedule: date(s) in Singapore time -> poster slug, website copy, social caption.
 # Website: one notice per day (first listed wins; others shown as "Also today").
 S = []
-def add(dates, slug, name, line, caption, tags):
+def add(dates, slug, name, line, caption, tags, web_extra=()):
+    # dates: each one gets a review 3 days before, a social post at 12am and the website notice.
+    # web_extra: extra days the website notice also shows; approved together with the first date, no social post.
     S.append(dict(dates=dates if isinstance(dates, list) else [dates], slug=slug, name=name, line=line,
-                  caption=caption, tags=tags))
+                  caption=caption, tags=tags, web_extra=list(web_extra)))
 
 T = '#Seaport #getseaport #Singapore'
 add(['2026-12-24', '2027-12-24'], '01-christmas-eve', 'Christmas Eve', 'Wishing everyone celebrating a peaceful night.',
@@ -20,12 +22,12 @@ add('2027-01-21', '06-singapore-art-week', 'Singapore Art Week', 'The city becom
     "Singapore Art Week starts today. The whole city becomes a gallery. What’s on your list?", '#SingaporeArtWeek #SAW ' + T)
 add('2027-01-21', '07-national-hugging-day', 'National Hugging Day', 'Go on. Hug someone.',
     "It’s National Hugging Day. Go on, hug someone today (ask first). Tag who deserves one.", '#NationalHuggingDay ' + T)
-add(['2027-01-21', '2027-01-22'], '08-art-sg', 'ART SG', 'Best experienced in person.',
-    "ART SG is on at Marina Bay Sands. Art is better in person. Who’s going?", '#ARTSG #SGArts ' + T)
+add('2027-01-21', '08-art-sg', 'ART SG', 'Best experienced in person.',
+    "ART SG is on at Marina Bay Sands. Art is better in person. Who’s going?", '#ARTSG #SGArts ' + T, web_extra=['2027-01-22'])
 add('2027-02-04', '09-world-cancer-day', 'World Cancer Day', 'No one should hold on alone.',
     "World Cancer Day. No one should hold on alone. Check in on someone today.", '#WorldCancerDay ' + T)
-add(['2027-02-06', '2027-02-07', '2027-02-08'], '10-chinese-new-year', 'Happy Chinese New Year', '新年快乐! Seaport wishes you a prosperous year.',
-    "新年快乐! Seaport wishes you and your family a prosperous Chinese New Year. 恭喜发财!", '#ChineseNewYear #CNY #新年快乐 ' + T)
+add('2027-02-06', '10-chinese-new-year', 'Happy Chinese New Year', '新年快乐! Seaport wishes you a prosperous year.',
+    "新年快乐! Seaport wishes you and your family a prosperous Chinese New Year. 恭喜发财!", '#ChineseNewYear #CNY #新年快乐 ' + T, web_extra=['2027-02-07', '2027-02-08'])
 add('2027-02-10', '11-world-pulses-day', 'World Pulses Day', 'Small seeds. Big impact.',
     "World Pulses Day. Lentils, beans and chickpeas quietly feed the world. Dhal or tau suan, which team are you?", '#WorldPulsesDay ' + T)
 add('2027-02-14', '12-valentines-day', "Valentine's Day", 'Love, delivered.',
