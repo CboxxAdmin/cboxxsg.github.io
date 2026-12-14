@@ -189,15 +189,15 @@
     // tap the left or right half of the pop-up to go back or forward (buttons and links keep working)
     var auto = null;
     function tick() { if (!closing) goTo((cur + 1) % slides.length); else clearInterval(auto); }
-    function stopAuto() { if (reduce) return; clearInterval(auto); auto = setInterval(tick, 2000); } // a tap restarts the 2 second countdown, rotation keeps going
+    function stopAuto() { if (reduce) return; clearInterval(auto); auto = setInterval(tick, 3000); } // a tap restarts the 3 second countdown, rotation keeps going
     track.addEventListener("click", function (e) {
       if (e.target.closest("a,button")) return;
       stopAuto();
       var r = track.getBoundingClientRect();
       goTo(((e.clientX - r.left) < r.width / 2 ? cur - 1 + slides.length : cur + 1) % slides.length);
     });
-    // change slide every 2 seconds, looping
-    if (!reduce) auto = setInterval(tick, 2000);
+    // change slide every 3 seconds, looping
+    if (!reduce) auto = setInterval(tick, 3000);
     back.addEventListener("pointerdown", stopAuto, true);
     back.addEventListener("keydown", stopAuto, true);
     track.addEventListener("scroll", function () { requestAnimationFrame(paint); }, { passive: true });
