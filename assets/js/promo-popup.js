@@ -43,6 +43,11 @@
     ".jbp-x{z-index:3;position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:40px;cursor:pointer}",
     ".jbp-x:focus-visible,.jbp-go:focus-visible,.jbp-later:focus-visible,.jbp-arr:focus-visible,.jbp-dots button:focus-visible{outline:3px solid #fff;outline-offset:2px}",
     "@media (max-width:560px){.jbp-dots button{padding:0 14px;font-size:13.5px}.pn-top{padding:18px 60px 0 20px;font-size:11px;letter-spacing:.14em}.pn-s1{left:12%}.pn-s2{right:12%}}",
+    ".jbp-s0{display:flex;flex-direction:column;padding-top:58px;background:radial-gradient(120% 80% at 50% 0%,#22252b 0%,#0e0f12 65%)}",
+    ".jbp-s0>img{display:block;width:calc(100% - 32px);margin:0 auto;border-radius:12px;aspect-ratio:16/9;max-height:42vh;max-height:42dvh;object-fit:cover}",
+    ".jbp-s0 .jbp-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}",
+    ".jbp-s0 .dy-also{margin:-6px 0 14px;color:#c9c9c9;font:500 13px Inter,Arial,sans-serif}",
+    "@media (max-height:720px){.jbp-s0>img{max-height:32vh;max-height:32dvh}}",
     ".jbp-s3{display:flex;flex-direction:column;justify-content:center;background:radial-gradient(130% 80% at 50% 0%,#3a0d10 0%,#140b0a 60%)}",
     ".so-hero{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,26px);padding:clamp(44px,7vh,64px) 0 clamp(14px,2.4vh,24px)}",
     ".so-big{display:flex;align-items:center;justify-content:center;width:clamp(70px,12vw,96px);aspect-ratio:1;border-radius:26px;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.4)}",
@@ -70,21 +75,35 @@
     var vi = Math.floor(Math.random() * 2);
     try { var last = +localStorage.getItem("jbpV"); if (last === 0 || last === 1) vi = 1 - last; localStorage.setItem("jbpV", vi); } catch (e) {}
     var V = VERS[vi];
+    // dated notices: switch on at 12am Singapore time on the day, off at midnight
+    var DAYS = {"2026-12-24":[["01-christmas-eve","Christmas Eve","Wishing everyone celebrating a peaceful night."]],"2027-12-24":[["01-christmas-eve","Christmas Eve","Wishing everyone celebrating a peaceful night."]],"2026-12-25":[["02-christmas-day","Merry Christmas","From all of us at Seaport."]],"2027-12-25":[["02-christmas-day","Merry Christmas","From all of us at Seaport."]],"2026-12-31":[["03-new-years-eve","New Year's Eve","See you on the other side."]],"2027-12-31":[["03-new-years-eve","New Year's Eve","See you on the other side."]],"2027-01-01":[["04-new-years-day","Happy New Year","Clear horizon. Here’s to a fresh start."]],"2027-01-15":[["05-light-to-night","Light to Night Singapore","Art lights up the Civic District."]],"2027-01-21":[["06-singapore-art-week","Singapore Art Week","The city becomes a gallery."],["07-national-hugging-day","National Hugging Day","Go on. Hug someone."],["08-art-sg","ART SG","Best experienced in person."]],"2027-01-22":[["08-art-sg","ART SG","Best experienced in person."]],"2027-02-04":[["09-world-cancer-day","World Cancer Day","No one should hold on alone."]],"2027-02-06":[["10-chinese-new-year","Happy Chinese New Year","新年快乐! Seaport wishes you a prosperous year."]],"2027-02-07":[["10-chinese-new-year","Happy Chinese New Year","新年快乐! Seaport wishes you a prosperous year."]],"2027-02-08":[["10-chinese-new-year","Happy Chinese New Year","新年快乐! Seaport wishes you a prosperous year."]],"2027-02-10":[["11-world-pulses-day","World Pulses Day","Small seeds. Big impact."]],"2027-02-14":[["12-valentines-day","Valentine's Day","Love, delivered."]],"2027-03-08":[["13-international-womens-day","International Women's Day","Here’s to the women who build, lead and lift."]],"2027-03-10":[["14-hari-raya-puasa","Selamat Hari Raya Aidilfitri","To all our Muslim friends and partners celebrating."]],"2027-03-26":[["15-good-friday","Good Friday","Wishing our Christian friends a peaceful and meaningful day."]],"2027-03-27":[["16-world-theatre-day","World Theatre Day","The curtain rises."]],"2027-04-01":[["17-april-fools-day","April Fools' Day","We’re being totally serious today."]],"2027-04-15":[["18-world-art-day","World Art Day","Make something today."]],"2027-04-21":[["19-world-creativity-innovation-day","World Creativity and Innovation Day","Ideas need a spark."]],"2027-04-22":[["20-earth-day","Earth Day","There’s only one."]],"2027-04-27":[["21-world-design-day","World Design Day","Good design starts with a sketch."]],"2027-04-29":[["22-international-dance-day","International Dance Day","Move like no one’s scrolling."]],"2027-04-30":[["23-bubble-tea-day","National Bubble Tea Day","Extra pearls, please."]],"2027-05-01":[["24-labour-day","Happy Labour Day","To everyone who keeps the world running."]],"2027-05-09":[["25-mothers-day","Happy Mother's Day","For the first person who believed in you."]],"2027-05-16":[["26-international-day-of-light","International Day of Light","Light connects us."]],"2027-05-17":[["27-hari-raya-haji","Selamat Hari Raya Aidiladha","Peace and blessings to all our Muslim friends celebrating."]],"2027-05-18":[["28-international-museum-day","International Museum Day","Every object has a story."]],"2027-05-20":[["30-vesak-day","Happy Vesak Day","Peace and joy to all our Buddhist friends celebrating."],["29-520-day","520 Day","In Mandarin, 5-2-0 sounds like “I love you”."],["31-world-bee-day","World Bee Day","Protect the pollinators."]],"2027-05-21":[["32-international-tea-day","International Tea Day","Steep. Sip. Slow down."]],"2027-06-20":[["33-fathers-day","Happy Father's Day","Lifting us up. Always."]],"2027-06-21":[["34-world-music-day","World Music Day","Turn it up."]],"2027-07-15":[["35-world-youth-skills-day","World Youth Skills Day","Skills are the new currency."]],"2027-07-17":[["36-world-emoji-day","World Emoji Day","Say it with a smile."]],"2027-07-18":[["37-ice-cream-day","National Ice Cream Day","Life is short. Get two scoops."]],"2027-07-21":[["38-racial-harmony-day","Racial Harmony Day","Many races. One Singapore."]],"2027-08-01":[["39-girlfriend-day","National Girlfriend Day","To the girls who just get it."]],"2027-08-08":[["40-international-cat-day","International Cat Day","Approved by the cat."]],"2027-08-09":[["41-singapore-national-day","Happy Birthday, Singapore","Majulah Singapura."]],"2027-08-12":[["42-international-youth-day","International Youth Day","The future is already here."]],"2027-08-19":[["43-world-photography-day","World Photography Day","Capture what matters."]],"2027-08-31":[["44-malaysia-merdeka","Selamat Hari Merdeka","Happy National Day to our Malaysian friends."]],"2027-09-03":[["45-singapore-teachers-day","Teachers' Day","Thank you, Teacher. Terima kasih, Cikgu. 谢谢老师."]],"2027-09-05":[["46-international-day-of-charity","International Day of Charity","Give a little. Change a lot."]],"2027-10-01":[["47-world-smile-day","World Smile Day","Smile. It’s free."],["49-singapore-childrens-day","Happy Children's Day","Stay curious. Stay playful."],["48-international-coffee-day","International Coffee Day","But first, coffee."]],"2027-10-03":[["50-boyfriend-day","National Boyfriend Day","Tag him."]],"2027-10-04":[["51-world-architecture-day","World Architecture Day","Built with intention."]],"2027-10-05":[["52-world-teachers-day","World Teachers' Day","Every page, a teacher."]],"2027-10-16":[["53-world-food-day","World Food Day","Good food for all."]],"2027-10-28":[["54-deepavali","Happy Deepavali","A bright and joyful Deepavali to all our Hindu friends celebrating."],["55-world-animation-day","World Animation Day","Every frame counts."]],"2027-10-31":[["56-halloween","Happy Halloween","Trick or treat?"]],"2027-11-13":[["57-world-kindness-day","World Kindness Day","Be kind. Always."]],"2027-11-26":[["58-black-friday","Black Friday","Shop smart. Support local."]]};
+    var sgt = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    var today = DAYS[sgt] || null, dayHtml = "", dayTab = "";
+    if (today) {
+      var t0 = today[0], also = today.slice(1).map(function (x) { return x[1]; }).join(" \u00b7 ");
+      dayHtml = '<section class="jbp-slide jbp-s0" aria-roledescription="slide">' +
+        '<img src="assets/img/days/' + t0[0] + '.jpg" alt="Seaport poster: ' + t0[1] + '">' +
+        '<div class="jbp-body"><p class="jbp-eye">TODAY</p><h2 id="jbp-t">' + t0[1] + '</h2>' +
+        '<p class="jbp-sub">' + t0[2] + '</p>' + (also ? '<p class="dy-also">Also today: ' + also + '</p>' : "") +
+        '<a class="jbp-go" href="https://www.instagram.com/getseaport/" target="_blank" rel="noopener">Say hi on Instagram</a>' +
+        '<button class="jbp-later" type="button">Maybe later</button></div></section>';
+      dayTab = '<button type="button" aria-current="true">Today</button>';
+    }
     back.innerHTML =
       '<div class="jbp" role="dialog" aria-modal="true" aria-labelledby="jbp-t">' +
       '<button class="jbp-x" type="button" aria-label="Close">&times;</button>' +
-      '<span class="jbp-swipe" aria-hidden="true">1 of 2</span>' +
-      '<div class="jbp-track">' +
-      '<section class="jbp-slide jbp-s1" aria-roledescription="slide" aria-label="1 of 3">' +
+      '<span class="jbp-swipe" aria-hidden="true"></span>' +
+      '<div class="jbp-track">' + dayHtml +
+      '<section class="jbp-slide jbp-s1" aria-roledescription="slide">' +
       '<img src="assets/img/jb-coupon-booklet.jpg" alt="The Johor Bahru Coupon Booklet with food and cafe coupons">' +
       '<div class="jbp-body">' +
       '<p class="jbp-eye">CHINESE NEW YEAR · HARI RAYA 2027</p>' +
-      '<h2 id="jbp-t">' + V[0] + '</h2>' +
+      '<h2' + (today ? '' : ' id="jbp-t"') + '>' + V[0] + '</h2>' +
       '<p class="jbp-sub">' + V[1] + '</p>' +
       '<a class="jbp-go" href="waitlist.html">Join the waitlist</a>' +
       '<button class="jbp-later" type="button">Maybe later</button>' +
       '</div></section>' +
-      '<section class="jbp-slide jbp-s2" aria-roledescription="slide" aria-label="2 of 3">' +
+      '<section class="jbp-slide jbp-s2" aria-roledescription="slide">' +
       '<div class="pn-top"><span>ANNOUNCEMENT</span><span>DECEMBER 2026</span></div>' +
       '<div class="pn-hero"><i class="pn-spark pn-s1" aria-hidden="true">\u2726</i><i class="pn-spark pn-s2" aria-hidden="true">\u2726</i>' +
       '<span class="pn-tile pn-sea"><svg viewBox="0 -10 332 242" aria-hidden="true"><g transform="translate(8,8) translate(-40,-20)"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"><path d="M300,20 C196,22 106,30 104,58 C102,88 224,114 224,150 C224,186 124,200 40,214"/><path transform="translate(56,12)" d="M300,20 C196,22 106,30 104,58 C102,88 224,114 224,150 C224,186 124,200 40,214"/></g><circle cx="300" cy="20" r="17" fill="currentColor"/><circle cx="96" cy="226" r="17" fill="#D2231C"/></g></svg></span><span class="pn-x" aria-hidden="true">\u00d7</span>' +
@@ -97,7 +116,7 @@
       '<p class="pn-url">getseaport.com</p>' +
       '<button class="jbp-later" type="button">Maybe later</button>' +
       '</div></section>' +
-      '<section class="jbp-slide jbp-s3" aria-roledescription="slide" aria-label="3 of 3">' +
+      '<section class="jbp-slide jbp-s3" aria-roledescription="slide">' +
       '<div class="so-hero" aria-hidden="true"><span class="so-big so-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></span><span class="so-big so-fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg></span><span class="so-big so-tt"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.6-.3-3.9-1.1v5.6c0 3.7-3.2 6.2-6.6 5.4-3.6-.8-4.9-5.4-2.3-8 1.1-1.1 2.6-1.6 4.4-1.4v3.1c-.8-.2-1.8-.1-2.4.5-1.2 1.2-.5 3.4 1.3 3.6 1.4.2 2.6-.8 2.6-2.4V3z"/></svg></span></div>' +
       '<div class="jbp-body">' +
       '<p class="jbp-eye">STAY IN THE LOOP</p>' +
@@ -111,7 +130,7 @@
       '<button class="jbp-later" type="button">Maybe later</button>' +
       '</div></section>' +
       '</div>' +
-      '<div class="jbp-nav"><div class="jbp-dots"><button type="button" aria-current="true">JB coupons</button><button type="button">Pledge 1%</button><button type="button">Socials</button></div></div>' +
+      '<div class="jbp-nav"><div class="jbp-dots">' + dayTab + '<button type="button" aria-current="' + (today ? 'false' : 'true') + '">JB coupons</button><button type="button">Pledge 1%</button><button type="button">Socials</button></div></div>' +
       '</div>';
     var prev = document.activeElement;
     var html = document.documentElement, oldOverflow = html.style.overflow, oldPad = document.body.style.paddingRight;
@@ -179,6 +198,8 @@
     // swipe between notices
     var track = back.querySelector(".jbp-track"), slides = back.querySelectorAll(".jbp-slide"), dots = back.querySelectorAll(".jbp-dots button");
     var hint = back.querySelector(".jbp-swipe"), cur = 0;
+    Array.prototype.forEach.call(slides, function (s, k) { s.setAttribute("aria-label", (k + 1) + " of " + slides.length); });
+    hint.textContent = "1 of " + slides.length;
     function goTo(i) { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? "auto" : "smooth" }); }
     function paint() {
       var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i === cur) return; cur = i;
