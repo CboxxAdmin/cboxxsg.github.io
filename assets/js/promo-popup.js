@@ -5,7 +5,7 @@
   var css = [
     ".jbp-back{position:fixed;inset:0;z-index:9999;background:rgba(10,6,4,.62);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .8s}",
     ".jbp-back.on{opacity:1}",
-    ".jbp{position:relative;width:min(760px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;border-radius:18px;color:#fff3df;font-family:Inter,Arial,sans-serif;",
+    ".jbp{position:relative;width:min(760px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:hidden;touch-action:none;border-radius:18px;color:#fff3df;font-family:Inter,Arial,sans-serif;",
     "background:#a81016;box-shadow:0 24px 60px rgba(0,0,0,.45);transform:translateY(40px) scale(.92);transition:transform .9s cubic-bezier(.22,.7,.2,1)}",
     ".jbp-back.on .jbp{transform:none}",
     ".jbp-track{display:flex;overflow:hidden;touch-action:pan-y}.jbp-track::-webkit-scrollbar{display:none}",
@@ -44,6 +44,7 @@
     ".jbp-x:focus-visible,.jbp-go:focus-visible,.jbp-later:focus-visible,.jbp-arr:focus-visible,.jbp-dots button:focus-visible{outline:3px solid #fff;outline-offset:2px}",
     "@media (max-width:560px){.jbp-dots button{padding:0 14px;font-size:13.5px}.pn-top{padding:18px 60px 0 20px;font-size:11px;letter-spacing:.14em}.pn-s1{left:12%}.pn-s2{right:12%}}",
     ".jbp-swipe{display:none}",
+    "@media (max-height:720px){.jbp-s1>img{max-height:30vh;max-height:30dvh}.jbp-body{padding:18px 24px 74px}.jbp-sub{margin:8px auto 14px}.pn-hero{padding:22px 0 14px}.pn-tile{width:76px}.pn-line{margin-bottom:12px}.pn-url{display:none}}",
     "@media (prefers-reduced-motion:reduce){.jbp-back,.jbp{transition:none}}"
   ].join("");
 
@@ -132,7 +133,7 @@
       setTimeout(function () { back.remove(); if (prev && prev.focus && prev !== document.body) prev.focus(); }, 820);
     }
     function onKey(e) {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.stopImmediatePropagation(); e.preventDefault(); goTo(cur + (e.key === "ArrowRight" ? 1 : -1)); return; }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.stopImmediatePropagation(); if (auto) { clearInterval(auto); auto = null; } e.preventDefault(); goTo(cur + (e.key === "ArrowRight" ? 1 : -1)); return; }
       if (e.key !== "Tab" && e.key !== "Enter" && e.key !== " ") e.stopImmediatePropagation(); // page shortcuts stay off while open
       if (e.key === "Escape") { e.preventDefault(); close(); return; }
       if (e.key === "Tab") { // keep focus inside the pop-up
@@ -161,6 +162,23 @@
     }
     Array.prototype.forEach.call(slides, function (s, k) { s.inert = k !== 0; });
     window.addEventListener("resize", function () { track.scrollLeft = cur * track.clientWidth; });
+    // tap the left or right half of the pop-up to go back or forward (buttons and links keep working)
+    var auto = null;
+    function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
+    track.addEventListener("click", function (e) {
+      if (e.target.closest("a,button")) return;
+      stopAuto();
+      var r = track.getBoundingClientRect();
+      goTo(((e.clientX - r.left) < r.width / 2 ? cur - 1 + slides.length : cur + 1) % slides.length);
+    });
+    track.addEventListener("mousemove", function (e) {
+      var r = track.getBoundingClientRect();
+      track.style.cursor = e.target.closest("a,button") ? "" : ((e.clientX - r.left) < r.width / 2 ? "w-resize" : "e-resize");
+    });
+    // change slide every 2 seconds until the visitor touches the pop-up
+    if (!reduce) auto = setInterval(function () { if (!closing) goTo((cur + 1) % slides.length); else stopAuto(); }, 2000);
+    back.addEventListener("pointerdown", stopAuto, true);
+    back.addEventListener("keydown", stopAuto, true);
     track.addEventListener("scroll", function () { requestAnimationFrame(paint); }, { passive: true });
     Array.prototype.forEach.call(dots, function (d, k) { d.addEventListener("click", function () { goTo(k); }); });
     back.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") goTo(cur + 1); else if (e.key === "ArrowLeft") goTo(cur - 1); });
