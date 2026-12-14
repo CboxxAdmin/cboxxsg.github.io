@@ -11,13 +11,23 @@
     ".jbp-track{display:flex;overflow:hidden;touch-action:pan-y}.jbp-track::-webkit-scrollbar{display:none}",
     ".jbp-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column}",
     ".jbp-s1{background:linear-gradient(90deg,#a81016 0%,#a81016 36%,#0a5c34 64%,#0a5c34 100%)}",
-    ".jbp-s2{background:#15110f}",
+    ".jbp-s2{position:relative;background:#141d45 url(https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=70) 50% 30%/100% auto no-repeat}",
+    ".jbp-s2::before{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,29,69,.55) 0%,rgba(20,29,69,.82) 30%,#141d45 52%)}",
+    ".jbp-s2>*{position:relative}",
     ".jbp-s1 .jbp-body,.jbp-s2 .jbp-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}",
-    ".jbp-p1{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,28px);width:100%;aspect-ratio:2/1;max-height:38vh;max-height:38dvh;background:radial-gradient(120% 90% at 50% 100%,#F0142A 0%,#8a0a17 45%,#15110f 80%)}",
-    ".jbp-p1 img{width:clamp(70px,14vw,120px);height:auto;aspect-ratio:auto;max-height:none}",
-    ".jbp-p1 span{font-family:'Archivo Black','Arial Black',Arial,sans-serif;font-size:clamp(24px,5vw,44px);color:#fff;line-height:1}",
-    ".jbp-p1 i{font-style:normal;font-size:clamp(20px,4vw,34px);color:#ffb3bb}",
-    ".jbp-s2 .jbp-eye{color:#ff8a96}.jbp-s2 .jbp-go{background:#F0142A;color:#fff}.jbp-s2 .jbp-go:hover{background:#ff3347;color:#fff}",
+    ".pn-top{display:flex;justify-content:space-between;padding:22px 64px 0 30px;font-size:12px;font-weight:700;letter-spacing:.2em;color:#fff3df}",
+    ".pn-hero{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,20px);padding:clamp(30px,6vh,56px) 0 clamp(18px,3vh,28px)}",
+    ".pn-hero::before{content:\"\";position:absolute;width:clamp(200px,34vw,280px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,243,223,.14);left:50%;top:50%;transform:translate(-50%,-50%)}",
+    ".pn-tile{display:flex;align-items:center;justify-content:center;width:clamp(84px,15vw,112px);aspect-ratio:1;border-radius:24px;box-shadow:0 14px 30px rgba(0,0,0,.35)}",
+    ".pn-sea{background:#fff3df;color:#141d45;transform:rotate(-4deg)}.pn-sea svg{width:68%;height:auto}",
+    ".pn-p1{background:#F0142A;transform:rotate(4deg)}.pn-p1 img{width:52%;height:auto}",
+    ".pn-x{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#fff3df;color:#141d45;font-size:22px;font-weight:700;z-index:1;margin:0 -10px}",
+    ".pn-spark{position:absolute;font-style:normal;color:#fff3df;font-size:22px}.pn-s1{left:calc(50% - 150px);top:30%}.pn-s2{right:calc(50% - 150px);bottom:22%;color:#ff6b5b;font-size:16px}",
+    ".pn-body{padding-top:0}.jbp-s2 h2{font-size:clamp(28px,5vw,44px)}",
+    ".jbp-s2 .jbp-sub{color:#c9cfe8;margin-bottom:14px}",
+    ".pn-line{margin:0 0 20px;font-size:12px;font-weight:700;letter-spacing:.16em;color:#ff6b5b}",
+    ".jbp-s2 .jbp-go{background:#ff6b5b;color:#1a0f0c}.jbp-s2 .jbp-go:hover{background:#ff8577;color:#1a0f0c}",
+    ".pn-url{margin:12px 0 0;font-size:14px;color:#c9cfe8}",
     ".jbp-nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 0 16px;position:absolute;left:0;right:0;bottom:0;pointer-events:none}",
     ".jbp-dots{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(0,0,0,.35);pointer-events:auto}.jbp-dots button{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:#fff3df;font:600 14px Inter,Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s}.jbp-dots button[aria-current=true]{background:#fff3df;color:#2a120c}.jbp-dots button:not([aria-current=true]):hover{background:rgba(255,255,255,.15)}",
     ".jbp-swipe{position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.5);font-size:12.5px;font-weight:600;letter-spacing:.04em;color:#fff;z-index:2;pointer-events:none;transition:opacity .4s}",
@@ -30,9 +40,10 @@
     ".jbp-go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border-radius:999px;background:#ffd36b;color:#3b1408;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}",
     ".jbp-go:hover{background:#ffe08f;color:#3b1408}",
     ".jbp-later{display:block;margin:12px auto 0;background:none;border:0;color:#ffe7c4;font:500 14px Inter,Arial,sans-serif;cursor:pointer;text-decoration:underline;padding:8px}",
-    ".jbp-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:40px;cursor:pointer}",
+    ".jbp-x{z-index:3;position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:40px;cursor:pointer}",
     ".jbp-x:focus-visible,.jbp-go:focus-visible,.jbp-later:focus-visible,.jbp-arr:focus-visible,.jbp-dots button:focus-visible{outline:3px solid #fff;outline-offset:2px}",
-    "@media (max-width:560px){.jbp-dots button{padding:0 14px;font-size:13.5px}.jbp-p1{flex-direction:column;gap:10px}.jbp-p1 img{width:64px}.jbp-p1 span{font-size:26px}.jbp-p1 i{font-size:20px}}",
+    "@media (max-width:560px){.jbp-dots button{padding:0 14px;font-size:13.5px}.pn-top{padding:18px 60px 0 20px;font-size:11px;letter-spacing:.14em}.pn-s1{left:12%}.pn-s2{right:12%}}",
+    ".jbp-swipe{display:none}",
     "@media (prefers-reduced-motion:reduce){.jbp-back,.jbp{transition:none}}"
   ].join("");
 
@@ -62,12 +73,16 @@
       '<button class="jbp-later" type="button">Maybe later</button>' +
       '</div></section>' +
       '<section class="jbp-slide jbp-s2" aria-roledescription="slide" aria-label="2 of 2">' +
-      '<div class="jbp-p1"><img src="assets/img/pledge1-white.png" alt="Pledge 1% logo"><span>Seaport <i>\u00d7</i> Pledge 1%</span></div>' +
-      '<div class="jbp-body">' +
-      '<p class="jbp-eye">ANNOUNCEMENT</p>' +
-      '<h2>Seaport has joined Pledge 1%</h2>' +
-      '<p class="jbp-sub">We pledge 1% of our product: each year we run marketing and coupon campaigns for selected Singapore nonprofits and social enterprises.</p>' +
-      '<a class="jbp-go" href="why.html#giving">Learn more</a>' +
+      '<div class="pn-top"><span>ANNOUNCEMENT</span><span>DECEMBER 2026</span></div>' +
+      '<div class="pn-hero"><i class="pn-spark pn-s1" aria-hidden="true">\u2726</i><i class="pn-spark pn-s2" aria-hidden="true">\u2726</i>' +
+      '<span class="pn-tile pn-sea"><svg viewBox="0 -10 332 242" aria-hidden="true"><g transform="translate(8,8) translate(-40,-20)"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"><path d="M300,20 C196,22 106,30 104,58 C102,88 224,114 224,150 C224,186 124,200 40,214"/><path transform="translate(56,12)" d="M300,20 C196,22 106,30 104,58 C102,88 224,114 224,150 C224,186 124,200 40,214"/></g><circle cx="300" cy="20" r="17" fill="currentColor"/><circle cx="96" cy="226" r="17" fill="#D2231C"/></g></svg></span><span class="pn-x" aria-hidden="true">\u00d7</span>' +
+      '<span class="pn-tile pn-p1"><img src="assets/img/pledge1-white.png" alt=""></span></div>' +
+      '<div class="jbp-body pn-body">' +
+      '<h2>Seaport \u00d7 Pledge 1%</h2>' +
+      '<p class="jbp-sub">We pledge 1% of our product to Singapore nonprofits and social enterprises.</p>' +
+      '<p class="pn-line">MARKETING AND COUPON CAMPAIGNS FOR SELECTED CAUSES, EVERY YEAR</p>' +
+      '<a class="jbp-go" href="why.html#giving">Read the announcement</a>' +
+      '<p class="pn-url">getseaport.com</p>' +
       '<button class="jbp-later" type="button">Maybe later</button>' +
       '</div></section>' +
       '</div>' +
