@@ -1,6 +1,8 @@
 /* JB Coupon Booklet pop-up: shows on every page load (refresh included), 2 seconds after the page is ready. */
 (function () {
   if (/waitlist\.html|contact\.html|apply\.html/.test(location.pathname)) return;
+  // phones get the news ticker banner instead (assets/js/news-ticker.js)
+  if (window.matchMedia && matchMedia("(max-width: 720px)").matches) return;
 
   var css = [
     ".jbp-back{position:fixed;inset:0;z-index:9999;background:rgba(10,6,4,.62);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .8s}",
