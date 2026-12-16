@@ -1,8 +1,10 @@
-/* JB Coupon Booklet pop-up: shows on every page load (refresh included), 8 seconds after the page is ready (computer and iPad only). */
+/* JB Coupon Booklet pop-up: shows once per visit, 8 seconds after the page is ready (computer and iPad only). */
 (function () {
   if (/waitlist\.html|contact\.html|apply\.html/.test(location.pathname)) return;
   // phones get the news ticker banner instead (assets/js/news-ticker.js)
   if (window.matchMedia && matchMedia("(max-width: 720px)").matches) return;
+  // once per visit: after it has opened once, it stays away until the browser tab is closed (add ?popup to the address to see it again)
+  try { if (sessionStorage.getItem("jbpSeen") && !/[?&]popup\b/.test(location.search)) return; } catch (e) {}
 
   var css = [
     ".jbp-back{position:fixed;inset:0;z-index:9999;background:rgba(10,6,4,.62);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .8s}",
@@ -67,6 +69,7 @@
   ].join("");
 
   function open() {
+    try { sessionStorage.setItem("jbpSeen", "1"); } catch (e) {}
     var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"; document.head.appendChild(fl);
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     var back = document.createElement("div"); back.className = "jbp-back";
