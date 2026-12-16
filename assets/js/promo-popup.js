@@ -1,4 +1,4 @@
-/* JB Coupon Booklet pop-up: shows once per visit, 8 seconds after the page is ready (computer and iPad only). */
+/* JB Coupon Booklet pop-up: shows once per visit, 4 seconds after the page opens (computer and iPad only). */
 (function () {
   if (/waitlist\.html|contact\.html|apply\.html/.test(location.pathname)) return;
   // phones get the news ticker banner instead (assets/js/news-ticker.js)
@@ -252,5 +252,7 @@
   }
   // wait for the homepage intro to finish, then open 2 seconds later
   function introDone() { var i = document.getElementById("intro"); return !i || !i.isConnected || i.classList.contains("gone"); }
-  (function wait() { if (introDone()) setTimeout(open, 8000); else setTimeout(wait, 150); })();
+  // opens 4 seconds after the page starts loading; if the homepage intro is still playing then, right after it ends
+  function since() { return window.performance && performance.now ? performance.now() : 0; } // time since the page started opening
+  (function wait() { if (introDone()) setTimeout(open, Math.max(300, 3800 - since())); else setTimeout(wait, 150); })();
 })();
