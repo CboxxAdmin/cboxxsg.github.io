@@ -1,4 +1,4 @@
-/* JB Coupon Booklet pop-up: shows on every page load (refresh included), 2 seconds after the page is ready. */
+/* JB Coupon Booklet pop-up: shows on every page load (refresh included), 8 seconds after the page is ready (computer and iPad only). */
 (function () {
   if (/waitlist\.html|contact\.html|apply\.html/.test(location.pathname)) return;
   // phones get the news ticker banner instead (assets/js/news-ticker.js)
@@ -245,5 +245,5 @@
   }
   // wait for the homepage intro to finish, then open 2 seconds later
   function introDone() { var i = document.getElementById("intro"); return !i || !i.isConnected || i.classList.contains("gone"); }
-  (function wait() { if (introDone()) setTimeout(open, 2000); else setTimeout(wait, 150); })();
+  (function wait() { if (introDone()) setTimeout(open, 8000); else setTimeout(wait, 150); })();
 })();
