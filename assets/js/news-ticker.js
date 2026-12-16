@@ -37,10 +37,14 @@
     bar.innerHTML = '<div class="tk-view"><div class="tk-run"><div class="tk-set">' + one + '</div><div class="tk-set" aria-hidden="true">' + one.replace(/<a /g, '<a tabindex="-1" ') + '</div></div></div>' +
       '<button class="tk-x" type="button" aria-label="Close announcements">×</button>';
     var host = document.getElementById("main") || document.body;
+    // if the visitor has already scrolled, add the bar without moving what they are reading
+    var scrolled = window.scrollY > 4, anchor = null, before = 0;
+    if (scrolled) { anchor = document.elementFromPoint(innerWidth / 2, innerHeight / 2); if (anchor) before = anchor.getBoundingClientRect().top; }
     host.insertBefore(bar, host.firstChild);
-    // if the visitor has already scrolled, add the bar without pushing what they are reading
-    var scrolled = window.scrollY > 4;
-    if (scrolled) { bar.style.transition = "none"; bar.classList.add("tk-on"); window.scrollBy(0, 48); }
+    if (scrolled) {
+      bar.style.transition = "none"; bar.classList.add("tk-on");
+      if (anchor) { var moved = anchor.getBoundingClientRect().top - before; if (Math.abs(moved) > 1) window.scrollBy(0, moved); }
+    }
     else requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add("tk-on"); }); });
     bar.addEventListener("touchstart", function () { bar.classList.add("is-held"); }, { passive: true });
     bar.addEventListener("touchend", function () { setTimeout(function () { bar.classList.remove("is-held"); }, 1500); }, { passive: true });

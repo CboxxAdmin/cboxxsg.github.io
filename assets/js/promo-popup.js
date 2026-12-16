@@ -140,9 +140,12 @@
       '<div class="jbp-nav"><div class="jbp-dots">' + dayTab + '<button type="button" aria-current="' + (today ? 'false' : 'true') + '">JB coupons</button><button type="button">Pledge 1%</button><button type="button">Socials</button></div></div>' +
       '</div>';
     var prev = document.activeElement;
-    var html = document.documentElement, oldOverflow = html.style.overflow, oldPad = document.body.style.paddingRight;
+    // lock the page where the visitor is: pin the body at its current scroll position (no jump to the top)
+    var html = document.documentElement, bs = document.body.style, lockY = window.scrollY || html.scrollTop || 0;
+    var oldBody = { position: bs.position, top: bs.top, left: bs.left, right: bs.right, width: bs.width, paddingRight: bs.paddingRight };
     var sbw = innerWidth - html.clientWidth; // keep layout steady when the scrollbar disappears
-    html.style.overflow = "hidden"; if (sbw > 0) document.body.style.paddingRight = sbw + "px";
+    bs.position = "fixed"; bs.top = (-lockY) + "px"; bs.left = "0"; bs.right = "0"; bs.width = "100%";
+    if (sbw > 0) bs.paddingRight = sbw + "px";
     var hidden = [];
     Array.prototype.forEach.call(document.body.children, function (el) {
       if (el.tagName !== "SCRIPT" && el.tagName !== "STYLE" && !el.inert && !el.hasAttribute("aria-hidden")) { el.inert = true; el.setAttribute("aria-hidden", "true"); hidden.push(el); }
@@ -174,7 +177,8 @@
     var closing = false;
     function close() {
       if (closing) return; closing = true;
-      html.style.overflow = oldOverflow; document.body.style.paddingRight = oldPad;
+      for (var k in oldBody) bs[k] = oldBody[k];
+      var oldBehavior = html.style.scrollBehavior; html.style.scrollBehavior = "auto"; window.scrollTo(0, lockY); html.style.scrollBehavior = oldBehavior;
       hidden.forEach(function (el) { el.inert = false; el.removeAttribute("aria-hidden"); });
       var endT = fromCard();
       if (endT) box.animate([{ transform: "none", opacity: 1 }, { transform: endT, opacity: .6 }], { duration: 800, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" });
