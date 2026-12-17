@@ -7,7 +7,8 @@
   var ITEMS = [
     ["NEW", "CNY &amp; Hari Raya JB coupon booklet", "Join the waitlist", "waitlist.html"],
     ["NEWS", "Seaport has joined Pledge 1%", "Read more", "why.html#giving"],
-    ["FOLLOW", "New deals and JB finds on our socials", "Instagram", "https://www.instagram.com/getseaport/"]
+    ["FOLLOW", "New deals and JB finds on our socials", "Instagram", "https://www.instagram.com/getseaport/"],
+    ["FOLLOW", "Watch Seaport on TikTok", "@getseaport", "https://www.tiktok.com/@getseaport"]
   ];
 
   var css = [

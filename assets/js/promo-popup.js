@@ -56,7 +56,7 @@
     ".so-hero{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,26px);padding:clamp(44px,7vh,64px) 0 clamp(14px,2.4vh,24px)}",
     ".so-big{display:flex;align-items:center;justify-content:center;width:clamp(70px,12vw,96px);aspect-ratio:1;border-radius:26px;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.4)}",
     ".so-big svg{width:50%;height:auto}",
-    ".so-ig{background:linear-gradient(45deg,#f9a03f,#e1306c 50%,#833ab4);transform:rotate(-6deg)}.so-fb{background:#1877f2;transform:translateY(-10px)}.so-tt{background:#111;border:2px dashed rgba(255,255,255,.35);transform:rotate(6deg);opacity:.75}",
+    ".so-ig{background:linear-gradient(45deg,#f9a03f,#e1306c 50%,#833ab4);transform:rotate(-6deg)}.so-fb{background:#1877f2;transform:translateY(-10px)}.so-tt{background:#111;transform:rotate(6deg)}",
     ".jbp-s3 .jbp-body{display:flex;flex-direction:column;align-items:center}.jbp-s3{padding-bottom:40px}",
     ".so-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:2px 0 4px}",
     ".so-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:#F0142A;color:#fff;font-weight:700;font-size:15px;text-decoration:none}",
@@ -132,7 +132,7 @@
       '<div class="so-row">' +
       '<a class="so-btn" href="https://www.instagram.com/getseaport/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a>' +
       '<a class="so-btn" href="https://www.facebook.com/profile.php?id=61592977871526" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg><span>Facebook</span></a>' +
-      '<span class="so-btn so-soon" aria-label="TikTok coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.6-.3-3.9-1.1v5.6c0 3.7-3.2 6.2-6.6 5.4-3.6-.8-4.9-5.4-2.3-8 1.1-1.1 2.6-1.6 4.4-1.4v3.1c-.8-.2-1.8-.1-2.4.5-1.2 1.2-.5 3.4 1.3 3.6 1.4.2 2.6-.8 2.6-2.4V3z"/></svg><span>TikTok <small>soon</small></span></span>' +
+      '<a class="so-btn" href="https://www.tiktok.com/@getseaport" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.6-.3-3.9-1.1v5.6c0 3.7-3.2 6.2-6.6 5.4-3.6-.8-4.9-5.4-2.3-8 1.1-1.1 2.6-1.6 4.4-1.4v3.1c-.8-.2-1.8-.1-2.4.5-1.2 1.2-.5 3.4 1.3 3.6 1.4.2 2.6-.8 2.6-2.4V3z"/></svg><span>TikTok</span></a>' +
       '</div>' +
       '<button class="jbp-later" type="button">Maybe later</button>' +
       '</div></section>' +
