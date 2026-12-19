@@ -1120,14 +1120,14 @@ new MutationObserver(function(){if(dlg.open&&!dlg.classList.contains("pics")){lo
   var fan=document.querySelector('.pd-fan'),ph=document.querySelector('.pd-photo');
   if(!fan||!ph||!window.fetch||!window.createImageBitmap)return;
   fetch(ph.currentSrc||ph.src,{mode:'cors'}).then(function(r){return r.blob()}).then(createImageBitmap).then(function(bm){
-    var W=436,H=Math.round(bm.height*W/bm.width),c=document.createElement('canvas');c.width=W;c.height=H;
-    var x=c.getContext('2d');x.drawImage(bm,0,0,W,H);var img=x.getImageData(0,0,W,H),d=img.data,N=W*H,L=new Uint8Array(N),bg=new Uint8Array(N),st=[],T=185,i,j,p;
+    var W=872,H=Math.round(bm.height*W/bm.width),c=document.createElement('canvas');c.width=W;c.height=H;
+    var x=c.getContext('2d');x.drawImage(bm,0,0,W,H);var img=x.getImageData(0,0,W,H),d=img.data,N=W*H,L=new Uint8Array(N),bg=new Uint8Array(N),st=[],T=206,i,j,p;
     for(i=0;i<N;i++)L[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3;
     function seed(p){if(!bg[p]&&L[p]>=T){bg[p]=1;st.push(p)}}
     for(i=0;i<W;i++){seed(i);seed((H-1)*W+i)}for(j=0;j<H;j++){seed(j*W);seed(j*W+W-1)}
     while(st.length){p=st.pop();i=p%W;j=(p-i)/W;if(i>0)seed(p-1);if(i<W-1)seed(p+1);if(j>0)seed(p-W);if(j<H-1)seed(p+W)}
     for(p=0;p<N;p++){i=p%W;j=(p-i)/W;var v=bg[p]||(i>0&&bg[p-1])||(i<W-1&&bg[p+1])||(j>0&&bg[p-W])||(j<H-1&&bg[p+W]);d[p*4]=d[p*4+1]=d[p*4+2]=0;d[p*4+3]=v?255:0}
-    x.putImageData(img,0,0);var c2=document.createElement('canvas');c2.width=W;c2.height=H;var x2=c2.getContext('2d');x2.filter='blur(0.5px)';x2.drawImage(c,0,0);
+    x.putImageData(img,0,0);var c2=document.createElement('canvas');c2.width=W;c2.height=H;var x2=c2.getContext('2d');x2.filter='blur(0.7px)';x2.drawImage(c,0,0);
     var u='url('+c2.toDataURL('image/png')+')';
     fan.style.setProperty('--pdm',u);fan.classList.add('masked');
   }).catch(function(){});
