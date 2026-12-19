@@ -426,7 +426,7 @@ footer.sf{margin-top:72px;font-family:var(--display);color:var(--ink)}.sf-bar{he
 .pd-plate.open .pd-menu::after{top:calc(19*var(--u));width:calc(24*var(--u));transform:rotate(-45deg)}
 .pd-menu:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
 .pd-nav{display:grid;max-height:0;opacity:0;padding:0 calc(22*var(--u));transition:max-height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease,padding .45s ease;visibility:hidden}
-.pd-plate.open .pd-nav{max-height:calc(320*var(--u));opacity:1;padding-bottom:calc(12*var(--u));visibility:visible}
+.pd-plate.open .pd-nav{max-height:calc(480*var(--u));opacity:1;padding-bottom:calc(12*var(--u));visibility:visible}
 .pd-nav a{display:flex;justify-content:space-between;align-items:center;height:calc(58*var(--u));text-shadow:0 1px 8px rgba(0,0,0,.45);border-top:1px solid rgba(255,255,255,.14);color:#fff!important;text-decoration:none;font-family:var(--display);font-size:calc(20*var(--u));font-weight:500;letter-spacing:-.01em}
 .pd-nav a span{opacity:.6;transition:transform .3s ease,opacity .3s ease}
 .pd-nav a:hover span,.pd-nav a:focus-visible span{opacity:1;transform:rotate(45deg)}
@@ -622,9 +622,23 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid var(-
 .pd-fan.masked{-webkit-mask-image:var(--pdm),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:var(--pdm),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);-webkit-mask-size:cover,100% 100%;mask-size:cover,100% 100%;-webkit-mask-position:50% 0,0 0;mask-position:50% 0,0 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
 .pd-stage:has(.pd-fan.masked) .pd-photo{mix-blend-mode:normal}
 .pd-fan.masked{z-index:1}
+.pd-stage{isolation:isolate}
+.pd-title,.pd-about,.pd-kick,.pd-tr,.pd-pill,.pd-avail,.pd-out{z-index:2}
 .pd .pd-fan{translate:0 40px;transition:translate 1.3s cubic-bezier(.2,.7,.2,1)}.pd.in .pd-fan{translate:0 0}
 @media (prefers-reduced-motion:reduce){.pd .pd-fan{translate:none;transition:none}}
 @media (max-width:720px){.pd-fan.masked{-webkit-mask-image:var(--pdm);mask-image:var(--pdm);-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:50% 0;mask-position:50% 0}}
+</style>
+<style id="pd-seg-css">
+.pd-seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:calc(4*var(--u));margin-bottom:calc(16*var(--u));border-radius:999px;background:rgba(17,17,17,.08)}
+.pd-seg button{position:relative;z-index:1;height:calc(34*var(--u));padding:0 calc(16*var(--u));border:0;background:none;border-radius:999px;font:inherit;font-size:calc(13*var(--u));font-weight:600;color:var(--ink,#111);cursor:inherit;transition:color .3s ease;white-space:nowrap}
+.pd-seg button[aria-selected="true"]{color:#f4f4f4}
+.pd-seg button:focus-visible{outline:2px solid var(--accent,#d2231c);outline-offset:2px}
+.pd-seg i{position:absolute;z-index:0;top:calc(4*var(--u));bottom:calc(4*var(--u));left:calc(4*var(--u));width:calc(50% - 4*var(--u));border-radius:999px;background:var(--ink,#111);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pd-seg.biz i{transform:translateX(100%)}
+.pd-about .pd-eb{margin-bottom:calc(10*var(--u))!important}.pd-about .pd-seg{margin-bottom:calc(12*var(--u))}.pd-pane .pd-copy{margin-bottom:calc(16*var(--u))!important}
+.pd-pane{animation:pdPane .35s ease both}
+@keyframes pdPane{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pd-seg i,.pd-pane{transition:none;animation:none}}
 </style>
 </head><body>
 <script>
@@ -692,7 +706,7 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
       <p class="pd-kick pd-a" style="--d:.05s"><i></i>International creative marketing company</p>
       <div class="pd-tr pd-a" style="--d:.1s"><a class="pd-btn pd-contact" href="contact.html" aria-label="Contact us"><span>Contact Us</span> <svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       <h2 class="pd-title"><span class="pd-l"><span style="--d:.1s">Go JB,</span></span><span class="pd-l"><span style="--d:.21s">save more.</span></span></h2>
-      <div class="pd-about pd-a" style="--d:.35s"><p class="pd-eb"><i>●</i> (Coupons)</p><p class="pd-copy">Discount coupons for shops and food in Johor Bahru, in one S$20 booklet delivered to your door. Order by 1 Feb for Chinese New Year. Campaign runs February to April 2027.</p><a class="pd-btn" href="waitlist.html">Reserve my booklet <svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <div class="pd-about pd-a" style="--d:.35s"><p class="pd-eb"><i>●</i> (Current campaign: coupons)</p><div class="pd-seg" role="tablist" aria-label="Who is this for"><button type="button" role="tab" id="pdSegShop" aria-selected="true" aria-controls="pdPaneShop">For shoppers</button><button type="button" role="tab" id="pdSegBiz" aria-selected="false" aria-controls="pdPaneBiz" tabindex="-1">For businesses</button><i aria-hidden="true"></i></div><div class="pd-panes"><div class="pd-pane" id="pdPaneShop" role="tabpanel" aria-labelledby="pdSegShop"><p class="pd-copy">Discount coupons for shops and food in Johor Bahru, in one S$20 booklet delivered to your door. Order by 1 Feb for Chinese New Year. Campaign runs February to April 2027.</p><a class="pd-btn" href="waitlist.html">Reserve my booklet <svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pd-pane" id="pdPaneBiz" role="tabpanel" aria-labelledby="pdSegBiz" hidden><p class="pd-copy">Put your coupon in front of Singapore shoppers heading to JB. Partner spots open in January 2027. Corporate gifting orders welcome.</p><a class="pd-btn" href="waitlist.html?role=business">Partner with us <svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
       <div class="pd-stats pd-a" style="--d:.45s">
         <div class="pd-dark"><p class="pd-big pd-word">S$20</p><p class="pd-sm">One booklet,<br>delivered to you</p><ul class="pd-chips"><li>CNY</li><li>Hari Raya</li><li>JB</li></ul><a class="pd-bar" href="waitlist.html">Reserve now <span><svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
         <div class="pd-pic"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/a9d3641f-d629-46e5-8d2d-5f75386b803d.webp" alt="Creator in a cap, in black and white" loading="lazy"><img class="pd-sl pd-sl1" src="https://images.unsplash.com/photo-1571306130639-22a185b29822?w=700&q=70&auto=format&fit=crop" alt="Red Chinese New Year lanterns" loading="lazy"><img class="pd-sl pd-sl2" src="https://images.unsplash.com/photo-1779889237527-77378dc19921?w=700&q=70&auto=format&fit=crop" alt="Ketupat for Hari Raya" loading="lazy"><a class="pd-pic-link" href="festive-marketing-singapore.html" aria-label="Chinese New Year and Hari Raya 2027 campaigns"></a><p class="pd-feed">Launching · 2027</p><p class="pd-pc"><b class="pd-fest">JB coupon<br>booklet</b>Order by 1 Feb<br>for CNY</p></div>
@@ -1116,6 +1130,17 @@ new MutationObserver(function(){if(dlg.open&&!dlg.classList.contains("pics")){lo
     var u='url('+c2.toDataURL('image/png')+')';
     fan.style.setProperty('--pdm',u);fan.classList.add('masked');
   }).catch(function(){});
+})();
+</script>
+<script id="pd-seg-js">
+(function(){
+  var seg=document.querySelector('.pd-seg');if(!seg)return;
+  var tabs=seg.querySelectorAll('[role=tab]'),panes=[document.getElementById('pdPaneShop'),document.getElementById('pdPaneBiz')];
+  function set(n,focus){tabs.forEach(function(t,i){var on=i===n;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panes[i].hidden=!on});seg.classList.toggle('biz',n===1);if(focus)tabs[n].focus()}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){set(i)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();set(i?0:1,true)}})});
+  var box=seg.parentNode.querySelector('.pd-panes'),x0=null;
+  box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  box.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){e.stopPropagation();set(dx<0?1:0)}});
 })();
 </script>
 </body></html>
