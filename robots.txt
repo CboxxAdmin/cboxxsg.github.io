@@ -1,25 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /about.html
-Disallow: /app.html
-Disallow: /areas.html
-Disallow: /cboxx-home.html
-Disallow: /condo.html
-Disallow: /condouser.html
-Disallow: /consumer.html
-Disallow: /dashboard.html
-Disallow: /government.html
-Disallow: /marketplace.html
-Disallow: /merchants.html
-Disallow: /seaport-dashboard-company.html
-Disallow: /seaport-dashboard-creative.html
-Disallow: /seaport-login.html
-Disallow: /workforce-about.html
-Disallow: /workforce-apply.html
-Disallow: /workforce-employers.html
-Disallow: /workforce-faq.html
-Disallow: /workforce-jobseekers.html
-Disallow: /workforce-programme.html
-Disallow: /workforce.html
+
+# Old and internal pages are not blocked here on purpose: each one carries
+# <meta name="robots" content="noindex">, and Google can only see that tag
+# if it is allowed to crawl the page.
 
 Sitemap: https://getseaport.com/sitemap.xml
