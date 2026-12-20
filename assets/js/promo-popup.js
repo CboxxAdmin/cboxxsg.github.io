@@ -256,5 +256,5 @@
   function since() { return window.performance && performance.now ? performance.now() : 0; } // time since the page started opening
   // homepage coupon fan: wait until it has finished opening (about 2.2s after the intro ends), then open
   var fan = document.querySelector(".pd-fan");
-  (function wait() { if (introDone()) setTimeout(open, fan ? 2500 : Math.max(300, 3800 - since())); else setTimeout(wait, 150); })();
+  (function wait() { if (introDone()) setTimeout(open, fan ? 3500 : Math.max(300, 3800 - since())); else setTimeout(wait, 150); })();
 })();
