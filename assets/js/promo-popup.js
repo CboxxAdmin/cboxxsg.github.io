@@ -254,5 +254,7 @@
   function introDone() { var i = document.getElementById("intro"); return !i || !i.isConnected || i.classList.contains("gone"); }
   // opens 4 seconds after the page starts loading; if the homepage intro is still playing then, right after it ends
   function since() { return window.performance && performance.now ? performance.now() : 0; } // time since the page started opening
-  (function wait() { if (introDone()) setTimeout(open, Math.max(300, 3800 - since())); else setTimeout(wait, 150); })();
+  // homepage coupon fan: wait until it has finished opening (about 2.2s after the intro ends), then open
+  var fan = document.querySelector(".pd-fan");
+  (function wait() { if (introDone()) setTimeout(open, fan ? 2500 : Math.max(300, 3800 - since())); else setTimeout(wait, 150); })();
 })();
