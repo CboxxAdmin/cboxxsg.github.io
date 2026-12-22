@@ -655,6 +655,14 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid var(-
 .pd-pop-ctas{display:flex;gap:calc(8*var(--u));margin-top:calc(14*var(--u))}
 .pd-pop-ctas .pd-pop-cta{flex:1;justify-content:center;margin:0}
 .pd-pop .pd-pop-cta2{background:transparent!important;color:inherit!important;border:1.5px solid currentColor}
+.pd-ch li:has(.pd-ch-a){padding:calc(3*var(--u)) 0}
+.pd-ch-a{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr auto;gap:inherit;align-items:start;color:inherit;text-decoration:none;margin:0 calc(-10*var(--u));padding:calc(8*var(--u)) calc(10*var(--u));border-radius:calc(10*var(--u));transition:background .25s ease,transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease}
+.pd-ch-a:hover,.pd-ch-a:focus-visible{background:rgba(17,17,17,.06);transform:scale(1.025);box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.pd-ch-a:focus-visible{outline:2px solid #111;outline-offset:2px}
+.pd-ch-go{font-size:calc(15*var(--u));font-weight:700;opacity:0;transform:translate(-4px,4px);transition:opacity .25s ease,transform .25s ease;color:var(--accent,#d2231c)}
+.pd-ch-a:hover .pd-ch-go,.pd-ch-a:focus-visible .pd-ch-go{opacity:1;transform:none}
+.pd-ch-a:hover b{color:var(--accent,#d2231c)}
+@media (prefers-reduced-motion:reduce){.pd-ch-a,.pd-ch-go{transition:none}.pd-ch-a:hover{transform:none}}
 </style>
 </head><body>
 <script>
@@ -731,13 +739,13 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
           <p class="pd-pop-h">What Seaport does, with one team.</p>
           <p class="pd-pop-s pd-pop-s1">Marketing services</p>
           <ol class="pd-ch">
-            <li><span class="n">01</span><div><b>Social media marketing</b><p>TikTok and Instagram content and campaigns that grow your page and bring in customers.</p></div></li>
-            <li><span class="n">02</span><div><b>Influencer marketing</b><p>Vetted local and international creators make videos and go live for your brand. Every creator has their own code, so you see the customers they bring in.</p></div></li>
-            <li><span class="n">03</span><div><b>Foot traffic marketing</b><p>Coupon deals and in-person handouts that bring people through your door. Every visit is counted.</p></div></li>
+            <li><a class="pd-ch-a" href="services.html#services"><span class="n">01</span><div><b>Social media marketing</b><p>TikTok and Instagram content and campaigns that grow your page and bring in customers.</p></div><span class="pd-ch-go" aria-hidden="true">&#8599;</span></a></li>
+            <li><a class="pd-ch-a" href="services.html#now"><span class="n">02</span><div><b>Influencer marketing</b><p>Vetted local and international creators make videos and go live for your brand. Every creator has their own code, so you see the customers they bring in.</p></div><span class="pd-ch-go" aria-hidden="true">&#8599;</span></a></li>
+            <li><a class="pd-ch-a" href="services.html#deals"><span class="n">03</span><div><b>Foot traffic marketing</b><p>Coupon deals and in-person handouts that bring people through your door. Every visit is counted.</p></div><span class="pd-ch-go" aria-hidden="true">&#8599;</span></a></li>
           </ol>
           <p class="pd-pop-s">Incubator</p>
           <ol class="pd-ch">
-            <li><span class="n">04</span><div><b>Art incubator</b><p>We grow artists and creatives the way incubators grow startups: mentoring, paid briefs from companies, and exhibitions in shops, malls and venues.</p></div></li>
+            <li><a class="pd-ch-a" href="creatives.html"><span class="n">04</span><div><b>Art incubator</b><p>We grow artists and creatives the way incubators grow startups: mentoring, paid briefs from companies, and exhibitions in shops, malls and venues.</p></div><span class="pd-ch-go" aria-hidden="true">&#8599;</span></a></li>
           </ol>
           <div class="pd-pop-ctas"><a class="pd-btn pd-pop-cta" href="contact.html">Book a trial</a><a class="pd-btn pd-pop-cta pd-pop-cta2" href="creatives.html">Join the incubator</a></div>
         </div></div>
