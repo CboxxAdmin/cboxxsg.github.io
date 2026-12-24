@@ -1143,7 +1143,7 @@ function tick(now){if(!t0)t0=now;var p=((now-t0)/30000)%1;bgs.forEach(function(b
 new MutationObserver(function(){if(dlg.open&&!dlg.classList.contains("pics")){load();setTimeout(function(){bgs.forEach(size)},50);t0=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}}).observe(dlg,{attributes:true,attributeFilter:["open"]});
 })();
 </script>
-<script src="assets/js/promo-popup.js?v=40" defer></script><script src="assets/js/news-ticker.js?v=3" defer></script><script id="pd-fan-mask">
+<script src="assets/js/promo-popup.js?v=41" defer></script><script src="assets/js/news-ticker.js?v=3" defer></script><script id="pd-fan-mask">
 (function(){
   var fan=document.querySelector('.pd-fan'),ph=document.querySelector('.pd-photo');
   if(!fan||!ph||!window.fetch||!window.createImageBitmap)return;

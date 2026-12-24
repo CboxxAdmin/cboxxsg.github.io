@@ -92,7 +92,6 @@
         '<img src="assets/img/days/' + t0[0] + '.jpg" alt="Seaport poster: ' + t0[1] + '">' +
         '<div class="jbp-body"><p class="jbp-eye">TODAY</p><h2 id="jbp-t">' + t0[1] + '</h2>' +
         '<p class="jbp-sub">' + t0[2] + '</p>' + (also ? '<p class="dy-also">Also today: ' + also + '</p>' : "") +
-        '<a class="jbp-go" href="https://www.instagram.com/getseaport/" target="_blank" rel="noopener">Say hi on Instagram</a>' +
         '<button class="jbp-later" type="button">Maybe later</button></div></section>';
       dayTab = '<button type="button" aria-current="true">Today</button>';
     }
