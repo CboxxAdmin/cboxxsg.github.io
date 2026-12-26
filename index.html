@@ -1152,7 +1152,7 @@ hero.addEventListener("touchstart",function(e){var t=e.touches[0];start(t.client
 hero.addEventListener("touchmove",function(e){var t=e.touches[0];move(t.clientX,t.clientY,e)},{passive:false});
 hero.addEventListener("touchend",end);hero.addEventListener("touchcancel",end);
 var acc=0,tm;hero.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;acc+=e.deltaX;clearTimeout(tm);tm=setTimeout(function(){acc=0},250);if(acc>140)go()},{passive:true});
-addEventListener("keydown",function(e){if(e.key==="ArrowRight"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!cue.classList.contains("off"))go()});
+addEventListener("keydown",function(e){var r=sec.getBoundingClientRect();if(e.key==="ArrowRight"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!cue.classList.contains("off")&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5)go()});
 addEventListener("pageshow",function(){busy=false;ov.classList.remove("go");hero.style.transform="";vis()});
 })();</script>
 <script>
