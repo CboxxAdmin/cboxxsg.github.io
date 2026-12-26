@@ -2,7 +2,7 @@
    Keeps a small player on every page once the song has started this visit, and carries
    on from the same point when the visitor moves to another page. */
 (function () {
-  var SRC = "assets/audio/force1.mp3?v=2";
+  var SRC = "assets/audio/force1.mp3?v=3";
   function g(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function s(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function d(k) { try { sessionStorage.removeItem(k); } catch (e) {} }

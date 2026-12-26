@@ -980,5 +980,5 @@ document.querySelectorAll(".pr-chip").forEach(b=>b.addEventListener("click",()=>
  function t(e){if(!mq.matches)return;if(e.target.closest("a"))return;if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();var o=r.classList.toggle("open");r.setAttribute("aria-expanded",o);var mqb=document.querySelector(".pr-mq");if(mqb){var op=[].slice.call(document.querySelectorAll(".pr-row.open")),last=o?r:op[op.length-1],n=last?last.querySelector(".pr-name h3").textContent:"";mqb.dataset.quote=n;mqb.querySelector(".pr-mq-t").textContent=n?"Get a quote for "+n:"Get a quote";window.__prUpd&&window.__prUpd()}}
  r.addEventListener("click",t);r.addEventListener("keydown",t)})})();
 </script>
-<script src="assets/js/music-mini.js?v=1" defer></script>
+<script src="assets/js/music-mini.js?v=2" defer></script>
 </body></html>
