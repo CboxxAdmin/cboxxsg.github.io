@@ -679,18 +679,32 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid var(-
 .pd-out:hover .pd-qi img.qi-studio{transform:scale(1.2)}
 </style>
 <style id="pd-music-css">
-.pd-music{position:absolute;left:calc(10*var(--u));top:calc(10*var(--u));z-index:4;display:flex;align-items:center;gap:calc(8*var(--u));padding:calc(5*var(--u)) calc(12*var(--u)) calc(5*var(--u)) calc(5*var(--u));border-radius:999px;background:rgba(12,12,14,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;cursor:pointer;transition:background .25s ease,transform .25s ease}
-.pd-music:hover{background:rgba(12,12,14,.8);transform:scale(1.04)}
+.pd-player{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:calc(26*var(--u)) calc(10*var(--u)) calc(10*var(--u));background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.35) 70%,transparent);color:#fff;cursor:default}
+.pp-row{display:flex;align-items:center;gap:calc(8*var(--u))}
+.pd-music{flex:none;display:grid;place-items:center;width:calc(30*var(--u));height:calc(30*var(--u));border-radius:50%;cursor:pointer;transition:transform .2s ease}
+.pd-music:hover{transform:scale(1.08)}
 .pd-music:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.pm-ic{position:relative;flex:none;width:calc(28*var(--u));height:calc(28*var(--u));border-radius:50%;background:#fff}
+.pm-ic{position:relative;width:100%;height:100%;border-radius:50%;background:#fff}
 .pm-ic::before{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:calc(6*var(--u)) 0 calc(6*var(--u)) calc(10*var(--u));border-color:transparent transparent transparent #111}
 .pd-music.on .pm-ic{background:var(--accent,#d2231c)}
 .pd-music.on .pm-ic::before{left:50%;border:0;width:calc(9*var(--u));height:calc(9*var(--u));background:#fff;border-radius:1px}
-.pm-t{display:flex;flex-direction:column;line-height:1.15}
+.pm-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
 .pm-t b{font-size:calc(12*var(--u));font-weight:700}
-.pm-t small{font-size:calc(9.5*var(--u));opacity:.75}
-.pd-music.on .pm-t b::after{content:" · playing";font-weight:500;opacity:.75}
-@media (max-width:720px){.pd-music{left:10px;top:10px;padding:5px 12px 5px 5px}.pm-ic{width:30px;height:30px}.pm-ic::before{border-width:6px 0 6px 10px}.pd-music.on .pm-ic::before{width:10px;height:10px}.pm-t b{font-size:13px}.pm-t small{font-size:10.5px}}
+.pm-t small{font-size:calc(9.5*var(--u));opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-vol{flex:none;display:flex;align-items:center;gap:calc(4*var(--u))}
+.pp-vi{width:calc(12*var(--u));height:calc(12*var(--u));background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6h3l4-3v10l-4-3H2z'/%3E%3Cpath d='M11 5.5a3.5 3.5 0 0 1 0 5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6h3l4-3v10l-4-3H2z'/%3E%3Cpath d='M11 5.5a3.5 3.5 0 0 1 0 5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.pd-player input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;margin:0;cursor:pointer}
+.pd-player input[type=range]::-webkit-slider-runnable-track{height:calc(3*var(--u));border-radius:3px;background:linear-gradient(to right,#fff var(--p,0%),rgba(255,255,255,.35) var(--p,0%))}
+.pd-player input[type=range]::-moz-range-track{height:calc(3*var(--u));border-radius:3px;background:rgba(255,255,255,.35)}
+.pd-player input[type=range]::-moz-range-progress{height:calc(3*var(--u));background:#fff;border-radius:3px}
+.pd-player input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(11*var(--u));height:calc(11*var(--u));border-radius:50%;background:#fff;margin-top:calc(-4*var(--u));border:0}
+.pd-player input[type=range]::-moz-range-thumb{width:calc(11*var(--u));height:calc(11*var(--u));border-radius:50%;background:#fff;border:0}
+.pp-vol input{width:calc(52*var(--u));height:calc(14*var(--u))}
+.pp-seek{display:block;width:100%;height:calc(14*var(--u));margin-top:calc(6*var(--u))!important}
+.pp-by{margin:calc(4*var(--u)) 0 0!important;font-size:calc(9*var(--u));line-height:1.25;color:rgba(255,255,255,.8)}
+@media (max-width:720px){.pp-by{font-size:11px}}
+.pd-player input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:720px){.pd-player{padding:26px 10px 10px}.pd-music{width:34px;height:34px}.pm-ic::before{border-width:7px 0 7px 11px}.pd-music.on .pm-ic::before{width:10px;height:10px}.pm-t b{font-size:13px}.pm-t small{font-size:10.5px}.pp-vol input{width:64px;height:20px}.pp-seek{height:20px}.pd-player input[type=range]::-webkit-slider-thumb{width:14px;height:14px;margin-top:-5px}.pd-player input[type=range]::-webkit-slider-runnable-track{height:4px}}
 </style>
 </head><body>
 <script>
@@ -781,7 +795,7 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
           <div class="pd-pop-ctas"><a class="pd-btn pd-pop-cta" href="contact.html">Book a trial</a><a class="pd-btn pd-pop-cta pd-pop-cta2" href="creatives.html">Join the incubator</a></div>
         </div></div>
       
-      <a class="pd-out pd-a" style="--d:.5s" href="creators.html"><p><span>Join us</span><b>Creators &amp; creatives</b></p><div class="pd-qi"><img class="qi-studio" src="assets/img/creator-studio.jpg" alt="Creator recording at a laptop with a microphone" loading="lazy"><span class="pd-music" id="pdMusic" role="button" tabindex="0" aria-pressed="false" aria-label="Play Force1 by Ishikura Toya and Elee Tia Vivi"><i class="pm-ic" aria-hidden="true"></i><span class="pm-t"><b>Force1</b><small>Ishikura Toya, Elee Tia Vivi</small></span></span><audio id="pdAudio" src="assets/audio/force1.mp3?v=2" preload="none"></audio><span class="pd-arr"><svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="pd-prog"><i></i></i></div></a>
+      <a class="pd-out pd-a" style="--d:.5s" href="creators.html"><p><span>Join us</span><b>Creators &amp; creatives</b></p><div class="pd-qi"><img class="qi-studio" src="assets/img/creator-studio.jpg" alt="Creator recording at a laptop with a microphone" loading="lazy"><div class="pd-player" id="pdPlayer"><div class="pp-row"><span class="pd-music" id="pdMusic" role="button" tabindex="0" aria-pressed="false" aria-label="Play Force1 by Ishikura Toya and Elee Tia Vivi"><i class="pm-ic" aria-hidden="true"></i></span><span class="pm-t"><b>Force1</b></span><label class="pp-vol" title="Volume"><span class="pp-vi" aria-hidden="true"></span><input type="range" id="pdVol" min="0" max="1" step="0.05" value="0.6" aria-label="Volume"></label></div><input type="range" class="pp-seek" id="pdSeek" min="0" max="1000" step="1" value="0" aria-label="Song position"><p class="pp-by">Music playing by Ishikura Toya, Elee Tia Vivi</p></div><audio id="pdAudio" src="assets/audio/force1.mp3?v=2" preload="none"></audio><span class="pd-arr"><svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
       <div class="pd-fly" id="pdFly">
         <a class="pf-box" href="creators.html"><p><b>Creators</b><span>↓</span></p><div class="pf-win"><iframe title="Creators page preview" data-src="creators.html?preview=1" data-dir="1" tabindex="-1" aria-hidden="true"></iframe><i class="pf-load"></i></div></a>
         <a class="pf-box" href="creatives.html"><p><b>Creatives</b><span>↓</span></p><div class="pf-win"><iframe title="Creatives page preview" data-src="creatives.html?preview=1" data-dir="1" tabindex="-1" aria-hidden="true"></iframe><i class="pf-load"></i></div></a>
@@ -1171,7 +1185,7 @@ function tick(now){if(!t0)t0=now;var p=((now-t0)/30000)%1;bgs.forEach(function(b
 new MutationObserver(function(){if(dlg.open&&!dlg.classList.contains("pics")){load();setTimeout(function(){bgs.forEach(size)},50);t0=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}}).observe(dlg,{attributes:true,attributeFilter:["open"]});
 })();
 </script>
-<script src="assets/js/promo-popup.js?v=41" defer></script><script src="assets/js/news-ticker.js?v=3" defer></script><script id="pd-fan-mask">
+<script src="assets/js/promo-popup.js?v=42" defer></script><script src="assets/js/news-ticker.js?v=3" defer></script><script id="pd-fan-mask">
 (function(){
   var fan=document.querySelector('.pd-fan'),ph=document.querySelector('.pd-photo');
   if(!fan||!ph||!window.fetch||!window.createImageBitmap)return;
@@ -1202,13 +1216,34 @@ new MutationObserver(function(){if(dlg.open&&!dlg.classList.contains("pics")){lo
 </script>
 <script id="pd-music-js">
 (function(){
-  var b=document.getElementById('pdMusic'),a=document.getElementById('pdAudio');if(!b||!a)return;
+  var b=document.getElementById('pdMusic'),a=document.getElementById('pdAudio'),seek=document.getElementById('pdSeek'),vol=document.getElementById('pdVol'),pl=document.getElementById('pdPlayer');if(!b||!a)return;
+  var card=pl.closest('a');
+  // controls sit inside the card link: keep their clicks and taps from opening the creators page
+  card.addEventListener('click',function(e){if(e.target.closest('.pd-player'))e.preventDefault()});
+  ['touchstart','touchend','pointerdown','mousedown'].forEach(function(t){pl.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+  function fill(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
   function set(on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Stop':'Play')+' Force1 by Ishikura Toya and Elee Tia Vivi')}
-  function toggle(e){e.preventDefault();e.stopPropagation();if(a.paused){a.play().then(function(){set(true)}).catch(function(){set(false)})}else{a.pause();a.currentTime=0;set(false)}}
+  function play(){a.volume=+vol.value;return a.play().then(function(){set(true)}).catch(function(){set(false)})}
+  function stop(){a.pause();a.currentTime=0;set(false);seek.value=0;fill(seek)}
+  function toggle(e){e.preventDefault();e.stopPropagation();a.paused?play():stop()}
   b.addEventListener('click',toggle);
   b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')toggle(e)});
-  ['touchstart','touchend','pointerdown'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
-  a.addEventListener('ended',function(){a.currentTime=0;set(false)});
+  vol.addEventListener('input',function(){a.volume=+vol.value;fill(vol)});fill(vol);
+  var dragging=false;
+  seek.addEventListener('input',function(){dragging=true;fill(seek);if(a.duration)a.currentTime=seek.value/1000*a.duration});
+  seek.addEventListener('change',function(){dragging=false});
+  a.addEventListener('timeupdate',function(){if(!dragging&&a.duration){seek.value=Math.round(a.currentTime/a.duration*1000);fill(seek)}});
+  a.addEventListener('ended',stop);
+  // start the song when the visitor first closes the announcement pop-up (that click lets the browser play sound)
+  var started=false;
+  function autoStart(){if(started)return;started=true;if(a.paused)play()}
+  window.addEventListener('jbp:closed',autoStart);
+  // after a refresh the pop-up does not show again in this visit, so start on the visitor's first click or key press instead
+  var seen=false;try{seen=!!sessionStorage.getItem('jbpSeen')}catch(e){}
+  if(seen&&!matchMedia('(max-width:720px)').matches){
+    var first=function(e){if(e.target.closest&&e.target.closest('.pd-player'))return;document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);autoStart()};
+    document.addEventListener('pointerdown',first,true);document.addEventListener('keydown',first,true);
+  }
 })();
 </script>
 </body></html>

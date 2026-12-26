@@ -176,6 +176,7 @@
     var closing = false;
     function close() {
       if (closing) return; closing = true;
+      try { window.dispatchEvent(new Event("jbp:closed")); } catch (e) {}
       for (var k in oldBody) bs[k] = oldBody[k];
       var oldBehavior = html.style.scrollBehavior; html.style.scrollBehavior = "auto"; window.scrollTo(0, lockY); html.style.scrollBehavior = oldBehavior;
       hidden.forEach(function (el) { el.inert = false; el.removeAttribute("aria-hidden"); });
