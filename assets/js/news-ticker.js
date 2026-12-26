@@ -12,8 +12,11 @@
   ];
 
   var css = [
-    ".tk{position:relative;z-index:50;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#a81016,#7a0c10 45%,#0a5c34);color:#fff3df;font:600 13.5px/1 Inter,Arial,sans-serif;border-bottom:1px solid rgba(255,211,107,.35);height:0;transition:height .6s cubic-bezier(.2,.8,.2,1)}",
-    ".tk.tk-on{height:48px}",
+    ".tk-sp{height:0;transition:height .6s cubic-bezier(.2,.8,.2,1)}",
+    ".tk-sp.tk-on{height:48px}",
+    ".tk{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;height:calc(48px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);box-sizing:border-box;overflow:hidden;background:linear-gradient(90deg,#a81016,#7a0c10 45%,#0a5c34);color:#fff3df;font:600 13.5px/1 Inter,Arial,sans-serif;border-bottom:1px solid rgba(255,211,107,.35);transform:translateY(-100%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}",
+    ".tk.tk-on{transform:none}",
+    "html.tk-up .head{top:48px!important;transition:top .6s cubic-bezier(.2,.8,.2,1)}",
     ".tk-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}",
     ".tk-run{display:flex;width:max-content;animation:tkMove 26s linear infinite}",
     ".tk:focus-within .tk-run,.tk.is-held .tk-run{animation-play-state:paused}",
@@ -24,7 +27,7 @@
     ".tk-dot{font-style:normal;color:#ffd36b;opacity:.7;padding:0 18px}",
     ".tk-x{flex:none;width:44px;height:44px;border:0;background:transparent;color:inherit;font-size:22px;line-height:1}",
     "@keyframes tkMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}",
-    "@media (prefers-reduced-motion:reduce){.tk-run{animation:none}.tk-view{overflow-x:auto}.tk{transition:none}}"
+    "@media (prefers-reduced-motion:reduce){.tk-run{animation:none}.tk-view{overflow-x:auto}.tk,.tk-sp{transition:none}}"
   ].join("\n");
 
   function build() {
@@ -41,17 +44,21 @@
     // if the visitor has already scrolled, add the bar without moving what they are reading
     var scrolled = window.scrollY > 4, anchor = null, before = 0;
     if (scrolled) { anchor = document.elementFromPoint(innerWidth / 2, innerHeight / 2); if (anchor) before = anchor.getBoundingClientRect().top; }
-    host.insertBefore(bar, host.firstChild);
+    // a spacer in the page keeps the top of the page clear; the bar itself stays fixed at the top while scrolling
+    var sp = document.createElement("div"); sp.className = "tk-sp"; sp.setAttribute("aria-hidden", "true");
+    host.insertBefore(sp, host.firstChild);
+    document.body.appendChild(bar);
+    function on() { sp.classList.add("tk-on"); bar.classList.add("tk-on"); document.documentElement.classList.add("tk-up"); }
     if (scrolled) {
-      bar.style.transition = "none"; bar.classList.add("tk-on");
+      sp.style.transition = "none"; on();
       if (anchor) { var moved = anchor.getBoundingClientRect().top - before; if (Math.abs(moved) > 1) window.scrollBy(0, moved); }
     }
-    else requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add("tk-on"); }); });
+    else requestAnimationFrame(function () { requestAnimationFrame(on); });
     bar.addEventListener("touchstart", function () { bar.classList.add("is-held"); }, { passive: true });
     bar.addEventListener("touchend", function () { setTimeout(function () { bar.classList.remove("is-held"); }, 1500); }, { passive: true });
     bar.querySelector(".tk-x").addEventListener("click", function () {
-      bar.classList.remove("tk-on");
-      setTimeout(function () { bar.remove(); }, 600);
+      bar.classList.remove("tk-on"); sp.classList.remove("tk-on"); document.documentElement.classList.remove("tk-up");
+      setTimeout(function () { bar.remove(); sp.remove(); }, 600);
       try { sessionStorage.setItem("tkClosed", "1"); } catch (e) {}
     });
   }
