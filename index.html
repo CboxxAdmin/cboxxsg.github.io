@@ -678,6 +678,20 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid var(-
 .pd-qi img.qi-studio{transform:scale(1.12);transform-origin:45% 40%}
 .pd-out:hover .pd-qi img.qi-studio{transform:scale(1.2)}
 </style>
+<style id="pd-music-css">
+.pd-music{position:absolute;left:calc(10*var(--u));top:calc(10*var(--u));z-index:4;display:flex;align-items:center;gap:calc(8*var(--u));padding:calc(5*var(--u)) calc(12*var(--u)) calc(5*var(--u)) calc(5*var(--u));border-radius:999px;background:rgba(12,12,14,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;cursor:pointer;transition:background .25s ease,transform .25s ease}
+.pd-music:hover{background:rgba(12,12,14,.8);transform:scale(1.04)}
+.pd-music:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pm-ic{position:relative;flex:none;width:calc(28*var(--u));height:calc(28*var(--u));border-radius:50%;background:#fff}
+.pm-ic::before{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:calc(6*var(--u)) 0 calc(6*var(--u)) calc(10*var(--u));border-color:transparent transparent transparent #111}
+.pd-music.on .pm-ic{background:var(--accent,#d2231c)}
+.pd-music.on .pm-ic::before{left:50%;border:0;width:calc(9*var(--u));height:calc(9*var(--u));background:#fff;border-radius:1px}
+.pm-t{display:flex;flex-direction:column;line-height:1.15}
+.pm-t b{font-size:calc(12*var(--u));font-weight:700}
+.pm-t small{font-size:calc(9.5*var(--u));opacity:.75}
+.pd-music.on .pm-t b::after{content:" · playing";font-weight:500;opacity:.75}
+@media (max-width:720px){.pd-music{left:10px;top:10px;padding:5px 12px 5px 5px}.pm-ic{width:30px;height:30px}.pm-ic::before{border-width:6px 0 6px 10px}.pd-music.on .pm-ic::before{width:10px;height:10px}.pm-t b{font-size:13px}.pm-t small{font-size:10.5px}}
+</style>
 </head><body>
 <script>
 /* always open the home page at the top */
@@ -767,7 +781,7 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
           <div class="pd-pop-ctas"><a class="pd-btn pd-pop-cta" href="contact.html">Book a trial</a><a class="pd-btn pd-pop-cta pd-pop-cta2" href="creatives.html">Join the incubator</a></div>
         </div></div>
       
-      <a class="pd-out pd-a" style="--d:.5s" href="creators.html"><p><span>Join us</span><b>Creators &amp; creatives</b></p><div class="pd-qi"><img class="qi-studio" src="assets/img/creator-studio.jpg" alt="Creator recording at a laptop with a microphone" loading="lazy"><span class="pd-arr"><svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="pd-prog"><i></i></i></div></a>
+      <a class="pd-out pd-a" style="--d:.5s" href="creators.html"><p><span>Join us</span><b>Creators &amp; creatives</b></p><div class="pd-qi"><img class="qi-studio" src="assets/img/creator-studio.jpg" alt="Creator recording at a laptop with a microphone" loading="lazy"><span class="pd-music" id="pdMusic" role="button" tabindex="0" aria-pressed="false" aria-label="Play Force1 by Ishikura Toya and Elee Tia Vivi"><i class="pm-ic" aria-hidden="true"></i><span class="pm-t"><b>Force1</b><small>Ishikura Toya, Elee Tia Vivi</small></span></span><audio id="pdAudio" src="assets/audio/force1.mp3" preload="none"></audio><span class="pd-arr"><svg class="ar" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="pd-prog"><i></i></i></div></a>
       <div class="pd-fly" id="pdFly">
         <a class="pf-box" href="creators.html"><p><b>Creators</b><span>↓</span></p><div class="pf-win"><iframe title="Creators page preview" data-src="creators.html?preview=1" data-dir="1" tabindex="-1" aria-hidden="true"></iframe><i class="pf-load"></i></div></a>
         <a class="pf-box" href="creatives.html"><p><b>Creatives</b><span>↓</span></p><div class="pf-win"><iframe title="Creatives page preview" data-src="creatives.html?preview=1" data-dir="1" tabindex="-1" aria-hidden="true"></iframe><i class="pf-load"></i></div></a>
@@ -1184,6 +1198,17 @@ new MutationObserver(function(){if(dlg.open&&!dlg.classList.contains("pics")){lo
   var box=seg.parentNode.querySelector('.pd-panes'),x0=null;
   box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
   box.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){e.stopPropagation();set(dx<0?1:0)}});
+})();
+</script>
+<script id="pd-music-js">
+(function(){
+  var b=document.getElementById('pdMusic'),a=document.getElementById('pdAudio');if(!b||!a)return;
+  function set(on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Stop':'Play')+' Force1 by Ishikura Toya and Elee Tia Vivi')}
+  function toggle(e){e.preventDefault();e.stopPropagation();if(a.paused){a.play().then(function(){set(true)}).catch(function(){set(false)})}else{a.pause();a.currentTime=0;set(false)}}
+  b.addEventListener('click',toggle);
+  b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')toggle(e)});
+  ['touchstart','touchend','pointerdown'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+  a.addEventListener('ended',function(){a.currentTime=0;set(false)});
 })();
 </script>
 </body></html>
