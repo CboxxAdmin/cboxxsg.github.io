@@ -1252,6 +1252,8 @@ new MutationObserver(function(){if(dlg.open&&!dlg.classList.contains("pics")){lo
   a.addEventListener('play',showMini);
   // phones and iPads: start when the music card comes into view; if the browser blocks sound until a tap, start on the next tap
   var touch=matchMedia('(pointer:coarse)').matches;
+  // Apple only lets a page play sound after a tap, so on phones and iPads the very first tap anywhere starts the song
+  if(touch){var tap=function(e){if(e.target.closest&&(e.target.closest('.pd-player')||e.target.closest('#mMusic')||e.target.closest('.sm-pill')))return;document.removeEventListener('touchend',tap,true);document.removeEventListener('click',tap,true);var st=false;try{st=!!sessionStorage.getItem('musicStopped')}catch(x){}if(!st&&a.paused){started=true;play();showMini()}};document.addEventListener('touchend',tap,true);document.addEventListener('click',tap,true)}
   if(touch&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();showMini();if(started)return;started=true;
       play().then(function(){if(a.paused){var t=function(e){if(e.target.closest&&(e.target.closest('.pd-player')||e.target.closest('#mMusic')))return;document.removeEventListener('touchend',t,true);document.removeEventListener('click',t,true);if(a.paused)play()};document.addEventListener('touchend',t,true);document.addEventListener('click',t,true)}})},{threshold:.5});
