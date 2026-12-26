@@ -148,4 +148,5 @@ f.addEventListener('submit',e=>{e.preventDefault();const em=f.email.value.trim()
 const b=f.querySelector('button');b.disabled=true;b.textContent='Joining...';
 const payload=JSON.stringify({"Type":"Newsletter","Name":"-","Email":em,"Page":location.host+location.pathname});
 fetch(SHEET,{method:"POST",body:payload}).catch(()=>fetch(SHEET,{method:"POST",mode:"no-cors",body:payload})).then(()=>{f.reset();b.textContent='Subscribed';m.textContent="You're in. One useful idea in your inbox each month.";setTimeout(()=>{b.disabled=false;b.textContent='Subscribe'},5000)}).catch(()=>{b.disabled=false;b.textContent='Subscribe';m.textContent='Something went wrong. Please try again, or email team@getseaport.com.'})})}</script>
+<script src="assets/js/music-mini.js?v=1" defer></script>
 </body></html>
