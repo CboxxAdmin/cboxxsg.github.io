@@ -754,9 +754,9 @@ if(proc){show(0);fill(0,reduce?1:0);}
   hide();new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():hide()),{threshold:.4}).observe(loop);
 })();
 /* CREATE grid: cards rise into place, headline slides as you scroll */
-const CG=[["Food and cafes","Lifestyle video · Reviews","1581601442673-c3370bb99d8d"],["Fashion and streetwear","Fit checks · Try-ons","1730727523979-c6f800e0bec9"],["Music","Performance · Behind the scenes","1647235617723-6b2b7de8c608"],["Photography","Portraits · Product shoots","1552838333-b415b58a4c2b"],["Lifestyle","Day in the life · GRWM","1756969600753-f2669c43d38d"],["Video","Short-form · Livestream clips","1664245804956-e3b4da196832"]];
+const CG=[["Food and cafes","Lifestyle video · Reviews","1581601442673-c3370bb99d8d"],["Fashion and streetwear","Fit checks · Try-ons","1730727523979-c6f800e0bec9"],["Music","Ishikura Toya · REAL TIME","assets/img/real-time-album.jpg"],["Photography","Portraits · Product shoots","1552838333-b415b58a4c2b"],["Lifestyle","Day in the life · GRWM","1756969600753-f2669c43d38d"],["Video","Short-form · Livestream clips","1664245804956-e3b4da196832"]];
 const cgGrid=document.getElementById("cgGrid");
-if(cgGrid)CG.forEach(([t,tags,id],i)=>{const f=document.createElement("figure");f.className="cg-card";f.innerHTML=`<div class="ph" role="img" aria-label="${t}"></div><figcaption><b>${t}</b><span>${tags}</span></figcaption>`;setBg(f.firstChild,U(id),img(i+40,480,480));cgGrid.appendChild(f)});
+if(cgGrid)CG.forEach(([t,tags,id],i)=>{const f=document.createElement("figure");f.className="cg-card";f.innerHTML=`<div class="ph" role="img" aria-label="${t}"></div><figcaption><b>${t}</b><span>${tags}</span></figcaption>`;setBg(f.firstChild,(id.includes("/")?id:U(id)),img(i+40,480,480));cgGrid.appendChild(f)});
 const cgHeadB=document.querySelector("#cgHead .b");
 function cgScroll(){
   if(reduce||!cgGrid)return;
