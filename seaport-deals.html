@@ -483,7 +483,20 @@ footer.sf .ft-social{margin-top:18px;gap:12px}
 footer.sf .sf-pledge{margin-top:0;max-width:330px;font-size:12.5px}footer.sf .sf-pledge img{height:48px}
 footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid var(--rule,rgba(0,0,0,.12));font-size:11.5px}
 @media (max-width:720px){footer.sf .sf-right{align-items:flex-start;width:100%}footer.sf .sf-cols{gap:22px 36px}}
-</style></head><body>
+</style><style id="cg-ov-css">
+.cg-card .ph.has-ov{position:relative;overflow:hidden}
+.cg-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#fff;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,0) 30%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.85));font-family:Inter,Arial,sans-serif}
+.cg-ov i{align-self:flex-start;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cg-ov strong{display:block;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.cg-ov em{display:block;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.08em;color:#f3d27a;margin:3px 0 7px}
+.cg-ov p{margin:0 0 9px;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.88)}
+.cg-ov a{display:inline-block;font-size:12px;font-weight:700;color:#111;background:#fff;padding:6px 11px;border-radius:999px;text-decoration:none}
+.cg-ov>div{margin-top:auto}
+.cg-ov a:hover{background:#f3d27a}
+.cg-ov a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:720px){.cg-ov{padding:9px}.cg-ov i,.cg-ov p{display:none}.cg-ov strong{font-size:15px}.cg-ov em{font-size:10px;margin:2px 0 6px}.cg-ov a{font-size:10.5px;padding:5px 9px}}
+</style>
+</head><body>
 <canvas id="ink" aria-hidden="true"></canvas>
 
 <main id="main" data-page="deals">
@@ -758,7 +771,7 @@ if(proc){show(0);fill(0,reduce?1:0);}
 /* CREATE grid: cards rise into place, headline slides as you scroll */
 const CG=[["Food and cafes","Lifestyle video · Reviews","1581601442673-c3370bb99d8d"],["Fashion and streetwear","Fit checks · Try-ons","1730727523979-c6f800e0bec9"],["Music","Ishikura Toya · REAL TIME","assets/img/real-time-album.jpg"],["Photography","Portraits · Product shoots","1552838333-b415b58a4c2b"],["Lifestyle","Day in the life · GRWM","1756969600753-f2669c43d38d"],["Video","Short-form · Livestream clips","1664245804956-e3b4da196832"]];
 const cgGrid=document.getElementById("cgGrid");
-if(cgGrid)CG.forEach(([t,tags,id],i)=>{const f=document.createElement("figure");f.className="cg-card";f.innerHTML=`<div class="ph" role="img" aria-label="${t}"></div><figcaption><b>${t}</b><span>${tags}</span></figcaption>`;setBg(f.firstChild,(id.includes("/")?id:U(id)),img(i+40,480,480));cgGrid.appendChild(f)});
+if(cgGrid)CG.forEach(([t,tags,id],i)=>{const f=document.createElement("figure");f.className="cg-card";f.innerHTML=`<div class="ph" role="img" aria-label="${t}"></div><figcaption><b>${t}</b><span>${tags}</span></figcaption>`;setBg(f.firstChild,(id.includes("/")?id:U(id)),img(i+40,480,480));if(id.includes('real-time')){f.firstChild.classList.add('has-ov');f.firstChild.removeAttribute('role');f.firstChild.insertAdjacentHTML('beforeend',`<div class="cg-ov"><i>Featured artist</i><div><strong>Ishikura Toya</strong><em>REAL TIME · 2026</em><p>Singer, songwriter and producer. He writes and produces his own tracks, including Force1 with Elee Tia Vivi.</p><a href="https://www.youtube.com/watch?v=qhxAc9jwTUI" target="_blank" rel="noopener">Listen on YouTube ↗</a></div></div>`)}cgGrid.appendChild(f)});
 const cgHeadB=document.querySelector("#cgHead .b");
 function cgScroll(){
   if(reduce||!cgGrid)return;
