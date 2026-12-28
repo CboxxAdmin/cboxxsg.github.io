@@ -512,11 +512,13 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid var(-
 .cg-ov strong{display:block;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
 .cg-ov em{display:block;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.08em;color:#f3d27a;margin:3px 0 7px}
 .cg-ov p{margin:0 0 9px;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.88)}
-.cg-ov a{display:inline-block;font-size:12px;font-weight:700;color:#111;background:#fff;padding:6px 11px;border-radius:999px;text-decoration:none}
+.cg-soc{display:flex;gap:8px}
+.cg-soc a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#111;transition:background .2s,transform .2s}
+.cg-soc svg{width:18px;height:18px}
 .cg-ov>div{margin-top:auto}
-.cg-ov a:hover{background:#f3d27a}
+.cg-soc a:hover{background:#f3d27a;transform:translateY(-2px)}
 .cg-ov a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media (max-width:720px){.cg-ov{padding:9px}.cg-ov i,.cg-ov p{display:none}.cg-ov strong{font-size:15px}.cg-ov em{font-size:10px;margin:2px 0 6px}.cg-ov a{font-size:10.5px;padding:5px 9px}}
+@media (max-width:720px){.cg-ov{padding:9px}.cg-ov i,.cg-ov p{display:none}.cg-ov strong{font-size:15px}.cg-ov em{font-size:10px;margin:2px 0 6px}.cg-soc{gap:6px}.cg-soc a{width:28px;height:28px}.cg-soc svg{width:15px;height:15px}}
 </style>
 </head><body>
 <canvas id="ink" aria-hidden="true"></canvas>
@@ -876,7 +878,7 @@ if(proc){show(0);fill(0,reduce?1:0);}
 /* CREATE grid: cards rise into place, headline slides as you scroll */
 const CG=[["Food and cafes","Lifestyle video · Reviews","1581601442673-c3370bb99d8d"],["Fashion and streetwear","Fit checks · Try-ons","1730727523979-c6f800e0bec9"],["Music","Ishikura Toya · REAL TIME","assets/img/real-time-album.jpg"],["Photography","Portraits · Product shoots","1552838333-b415b58a4c2b"],["Lifestyle","Day in the life · GRWM","1756969600753-f2669c43d38d"],["Video","Short-form · Livestream clips","1664245804956-e3b4da196832"]];
 const cgGrid=document.getElementById("cgGrid");
-if(cgGrid)CG.forEach(([t,tags,id],i)=>{const f=document.createElement("figure");f.className="cg-card";f.innerHTML=`<div class="ph" role="img" aria-label="${t}"></div><figcaption><b>${t}</b><span>${tags}</span></figcaption>`;setBg(f.firstChild,(id.includes("/")?id:U(id)),img(i+40,480,480));if(id.includes('real-time')){f.firstChild.classList.add('has-ov');f.firstChild.removeAttribute('role');f.firstChild.insertAdjacentHTML('beforeend',`<div class="cg-ov"><i>Featured artist</i><div><strong>Ishikura Toya</strong><em>REAL TIME · 2026</em><p>Singer, songwriter and producer. He writes and produces his own tracks, including Force1 with Elee Tia Vivi.</p><a href="https://www.youtube.com/watch?v=qhxAc9jwTUI" target="_blank" rel="noopener">Listen on YouTube ↗</a></div></div>`)}cgGrid.appendChild(f)});
+if(cgGrid)CG.forEach(([t,tags,id],i)=>{const f=document.createElement("figure");f.className="cg-card";f.innerHTML=`<div class="ph" role="img" aria-label="${t}"></div><figcaption><b>${t}</b><span>${tags}</span></figcaption>`;setBg(f.firstChild,(id.includes("/")?id:U(id)),img(i+40,480,480));if(id.includes('real-time')){f.firstChild.classList.add('has-ov');f.firstChild.removeAttribute('role');f.firstChild.insertAdjacentHTML('beforeend',`<div class="cg-ov"><i>Featured artist</i><div><strong>Ishikura Toya</strong><em>REAL TIME · 2026</em><p>Independent singer, songwriter and producer from Japan, taking his sound from Japan to the world.</p><nav class="cg-soc" aria-label="Ishikura Toya on social media"><a href="https://www.instagram.com/ishikura_toya/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#E1306C"/></svg></a><a href="https://open.spotify.com/artist/3LZPnSrlJyFn1YljZdNyab" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1DB954"/><path d="M7 9.2c3.6-1 7.4-.7 10.4 1M7.6 12.4c2.9-.8 5.9-.5 8.4.9M8.2 15.4c2.3-.6 4.6-.3 6.5.7" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/></svg></a><a href="https://youtu.be/zlWSP4EIGBs" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg></a></nav></div></div>`)}cgGrid.appendChild(f)});
 const cgHeadB=document.querySelector("#cgHead .b");
 function cgScroll(){
   if(reduce||!cgGrid)return;
