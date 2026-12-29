@@ -43,7 +43,7 @@
       '<label for="' + uid + '-e">Email <span>(optional, never shown)</span><input id="' + uid + '-e" name="email" type="email" maxlength="120" autocomplete="email"></label>' +
       '</div>' +
       '<label class="nlc-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>' +
-      '<p class="nlc-note">Only Seaport sees your email, and we use it only to reply to you. Comments show here after a quick check.</p>' +
+      '<p class="nlc-note">Only Seaport sees your email, and we use it only to reply to you.</p>' +
       '<button type="submit">Send comment</button><p class="nlc-msg" role="status" aria-live="polite"></p>' +
       '</form><ol aria-label="Comments"></ol>';
 
@@ -72,7 +72,9 @@
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d.ok) { var x = new Error(d.error || ""); x.srv = 1; throw x; }
-          form.reset(); msg.textContent = "Thanks! Your comment will show here once we've checked it."; msg.classList.add("ok");
+          form.reset(); msg.classList.add("ok");
+          if (d.held) msg.textContent = "Thanks! Your comment will show here after a quick check.";
+          else { msg.textContent = "Thanks! Your comment is posted."; load(); }
         })
         .catch(function (e) { msg.textContent = (e && e.srv && e.message) || "Could not send. Please check your connection and try again."; msg.classList.add("err"); })
         .then(function () { btn.disabled = false; });
