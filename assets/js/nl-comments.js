@@ -20,7 +20,8 @@
     ".nlc button:hover{background:#F0142A}.nlc button:disabled{opacity:.5;cursor:default}" +
     ".nlc .nlc-msg{font-size:14px;margin:0;min-height:1em}.nlc .nlc-msg.ok{color:#0a7a3e}.nlc .nlc-msg.err{color:#c0101f}" +
     ".nlc .nlc-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}" +
-    ".nlc ol{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}" +
+    ".nlc ol{list-style:none;padding:0;margin:0;display:grid;gap:14px}" +
+    ".nlc .nlc-wt{font-size:17px;font-weight:700;margin:32px 0 12px}" +
     ".nlc li{padding:16px 18px;border-radius:12px;background:#f6f5f2}" +
     ".nlc li b{font-size:14px}.nlc li time{font-size:13px;color:#5f6168;margin-left:8px}" +
     ".nlc li p{margin:6px 0 0;white-space:pre-wrap;line-height:1.55}" +
@@ -36,7 +37,7 @@
     box.classList.add("nlc");
     box.innerHTML =
       '<h2>Comments</h2><p class="nlc-sub">Tell us what you think of this ' + kind + '. No log in needed, and you can stay anonymous. Only your name and comment are shown.</p>' +
-      '<form novalidate>' +
+      '<ol aria-label="Comments"></ol><h3 class="nlc-wt">Write a comment</h3><form novalidate>' +
       '<label for="' + uid + '-c">Your comment<textarea id="' + uid + '-c" name="comment" maxlength="1500" required></textarea></label>' +
       '<div class="nlc-row">' +
       '<label for="' + uid + '-n">Name <span>(optional, leave empty to post as Anonymous)</span><input id="' + uid + '-n" name="name" maxlength="40" autocomplete="nickname"></label>' +
@@ -45,7 +46,7 @@
       '<label class="nlc-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>' +
       '<p class="nlc-note">Only Seaport sees your email, and we use it only to reply to you.</p>' +
       '<button type="submit">Send comment</button><p class="nlc-msg" role="status" aria-live="polite"></p>' +
-      '</form><ol aria-label="Comments"></ol>';
+      '</form>';
 
     var form = box.querySelector("form"), msg = box.querySelector(".nlc-msg"), btn = box.querySelector("button"), list = box.querySelector("ol");
 
