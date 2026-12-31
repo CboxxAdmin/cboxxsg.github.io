@@ -677,6 +677,11 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid var(-
 .pd-hero:not(.cv-on) .cv-prev,.pd-hero.cv-on .cv-next{display:none}
 @media (max-width:760px){.cv-arrow{position:static!important;order:4;align-self:flex-end;margin-top:18px;height:48px}.cv-arrow svg{width:38px;height:38px;padding:10px}}
 .pd-hero:not(.cv-on) .cv-alt{display:none!important}
+/* creatives landing: no man in the middle, the fan shows in full */
+.pd-hero.cv-on .pd-photo{visibility:hidden}
+.pd-hero.cv-on .pd-fan.masked{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);-webkit-mask-size:auto;mask-size:auto}
+.pd-hero.cv-on .pd-mk{visibility:hidden}
+@media (max-width:720px){.pd-hero.cv-on .pd-fan.masked{-webkit-mask-image:none;mask-image:none}}
 .pd-hero.cv-on .cv-main{display:none!important}
 .pd-hero .pd-title,.pd-hero .pd-about,.pd-hero .pd-info,.pd-hero .pd-pc,.pd-hero .pd-feed,.pd-hero .pd-out p,.pd-hero .pd-eb{transition:opacity .28s ease,translate .28s ease}
 .pd-hero.cv-swap .pd-title,.pd-hero.cv-swap .pd-about,.pd-hero.cv-swap .pd-info,.pd-hero.cv-swap .pd-pc,.pd-hero.cv-swap .pd-feed,.pd-hero.cv-swap .pd-out p{opacity:0;translate:-28px 0}
