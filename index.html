@@ -668,6 +668,14 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid var(-
 @media (prefers-reduced-motion:reduce){.pd-ch-a,.pd-ch-go{transition:none}.pd-ch-a:hover{transform:none}}
 </style>
 <style id="cv-css">
+.pd{overflow-x:clip}
+.cv-arrow{position:absolute!important;top:calc(400*var(--u));z-index:5;display:flex;align-items:center;gap:8px;height:56px;padding:0 6px 0 16px;border:0;border-radius:999px;background:#141416;color:#fff;font:600 13px/1 var(--display,"Helvetica Neue",Helvetica,Arial,sans-serif);letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .25s ease,background .25s ease}
+.cv-arrow svg{width:44px;height:44px;padding:11px;border-radius:50%;background:#D2231C;box-sizing:border-box}
+.cv-arrow:hover{background:#000}.cv-arrow:focus-visible{outline:2px solid #D2231C;outline-offset:3px}
+.cv-next{right:calc(12*var(--u))}.cv-next:hover{transform:translateX(4px)}
+.cv-prev{right:calc(12*var(--u));padding:0 16px 0 6px}.cv-prev:hover{transform:translateX(-4px)}
+.pd-hero:not(.cv-on) .cv-prev,.pd-hero.cv-on .cv-next{display:none}
+@media (max-width:760px){.cv-arrow{position:static!important;order:4;align-self:flex-end;margin-top:18px;height:48px}.cv-arrow svg{width:38px;height:38px;padding:10px}}
 .pd-hero:not(.cv-on) .cv-alt{display:none!important}
 .pd-hero.cv-on .cv-main{display:none!important}
 .pd-hero .pd-title,.pd-hero .pd-about,.pd-hero .pd-info,.pd-hero .pd-pc,.pd-hero .pd-feed,.pd-hero .pd-out p,.pd-hero .pd-eb{transition:opacity .28s ease,translate .28s ease}
@@ -750,6 +758,8 @@ addEventListener("load",()=>{var el=null;try{el=seaportHash&&document.querySelec
 
   <section class="pd" id="creators" aria-label="Seaport, porting your brands">
     <div class="pd-hero">
+      <button type="button" class="cv-arrow cv-next" aria-label="Next: Seaport for creatives and creators"><span>Creatives</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="cv-arrow cv-prev" aria-label="Back: Seaport for shoppers and businesses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shoppers</span></button>
       <div class="pd-stage">
         <svg class="pd-fan" viewBox="0 0 764 1024" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><defs><clipPath id="pdFanClip"><rect x="-106" y="-358" width="212" height="352" rx="12"/></clipPath></defs><g transform="translate(382 570)"><g class="tk" style="--a:-68deg;--d:136ms"><g clip-path="url(#pdFanClip)"><image href="assets/img/fan/drinks.webp?v=2" x="-106" y="-358" width="212" height="352" preserveAspectRatio="xMidYMid slice"/></g><rect x="-106" y="-358" width="212" height="352" rx="12" fill="none" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="1.5"/></g><g class="tk" style="--a:68deg;--d:136ms"><g clip-path="url(#pdFanClip)"><image href="assets/img/fan/cake.webp?v=2" x="-106" y="-358" width="212" height="352" preserveAspectRatio="xMidYMid slice"/></g><rect x="-106" y="-358" width="212" height="352" rx="12" fill="none" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="1.5"/></g><g class="tk" style="--a:-51deg;--d:102ms"><g clip-path="url(#pdFanClip)"><image href="assets/img/fan/massage.webp?v=2" x="-106" y="-358" width="212" height="352" preserveAspectRatio="xMidYMid slice"/></g><rect x="-106" y="-358" width="212" height="352" rx="12" fill="none" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="1.5"/></g><g class="tk" style="--a:51deg;--d:102ms"><g clip-path="url(#pdFanClip)"><image href="assets/img/fan/cendol.webp?v=2" x="-106" y="-358" width="212" height="352" preserveAspectRatio="xMidYMid slice"/></g><rect x="-106" y="-358" width="212" height="352" rx="12" fill="none" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="1.5"/></g><g class="tk" style="--a:-34deg;--d:68ms"><g clip-path="url(#pdFanClip)"><image href="assets/img/fan/siumai.webp?v=2" x="-106" y="-358" width="212" height="352" preserveAspectRatio="xMidYMid slice"/></g><rect x="-106" y="-358" width="212" height="352" rx="12" fill="none" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="1.5"/></g><g class="tk" style="--a:34deg;--d:68ms"><g clip-path="url(#pdFanClip)"><image href="assets/img/fan/burger.webp?v=2" x="-106" y="-358" width="212" height="352" preserveAspectRatio="xMidYMid slice"/></g><rect x="-106" y="-358" width="212" height="352" rx="12" fill="none" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="1.5"/></g><g class="tk" style="--a:-17deg;--d:34ms"><g clip-path="url(#pdFanClip)"><image href="assets/img/fan/laksa.webp?v=2" x="-106" y="-358" width="212" height="352" preserveAspectRatio="xMidYMid slice"/></g><rect x="-106" y="-358" width="212" height="352" rx="12" fill="none" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="1.5"/></g><g class="tk" style="--a:17deg;--d:34ms"><g clip-path="url(#pdFanClip)"><image href="assets/img/fan/cny.webp?v=2" x="-106" y="-358" width="212" height="352" preserveAspectRatio="xMidYMid slice"/></g><rect x="-106" y="-358" width="212" height="352" rx="12" fill="none" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="1.5"/></g><g class="tk" style="--a:0deg;--d:0ms"><g clip-path="url(#pdFanClip)"><image href="assets/img/fan/cover.webp?v=2" x="-106" y="-358" width="212" height="352" preserveAspectRatio="xMidYMid slice"/></g><rect x="-106" y="-358" width="212" height="352" rx="12" fill="none" stroke="#1a1a1a" stroke-opacity=".4" stroke-width="1.5"/></g></g></svg>
         <img class="pd-photo" fetchpriority="high" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/7dc8b8f3-4ccb-4599-8ce4-7f7c7881bad9.webp" alt="A man in a dark jacket seen from behind, looking to his right">
@@ -1224,9 +1234,14 @@ function apply(c){on=c;hero.classList.toggle("cv-on",c);
  try{history.replaceState(null,"",c?"#creatives":location.pathname+location.search)}catch(e){}}
 function toggle(c){if(busy)return;c=c===undefined?!on:c;if(c===on)return;
  var r=hero.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)hero.scrollIntoView({behavior:reduce?"auto":"smooth"});
- if(reduce){apply(c);return}busy=true;hero.classList.add("cv-swap");
- setTimeout(function(){apply(c);requestAnimationFrame(function(){hero.classList.remove("cv-swap");setTimeout(function(){busy=false},300)})},280)}
+ if(reduce){apply(c);return}busy=true;
+ /* page slide: the current landing slides out, the other one slides in from the side */
+ var d=c?-1:1;hero.style.transition="transform .45s cubic-bezier(.6,0,.4,1),opacity .45s ease";hero.style.transform="translateX("+(d*100)+"%)";hero.style.opacity="0";
+ setTimeout(function(){apply(c);hero.style.transition="none";hero.style.transform="translateX("+(-d*100)+"%)";
+  requestAnimationFrame(function(){requestAnimationFrame(function(){hero.style.transition="transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease";hero.style.transform="";hero.style.opacity="";
+   setTimeout(function(){hero.style.transition="";busy=false},560)})})},450)}
 window.cvToggle=function(c){toggle(c)};
+hero.querySelector(".cv-next").addEventListener("click",function(){toggle(true)});hero.querySelector(".cv-prev").addEventListener("click",function(){toggle(false)});
 if(out)out.addEventListener("click",function(e){if(on){e.preventDefault();toggle(false)}});
 /* tabs inside the creatives view */
 var seg=hero.querySelector(".cv-seg");if(seg){var tabs=seg.querySelectorAll("[role=tab]"),panes=[document.getElementById("cvPaneA"),document.getElementById("cvPaneB")];
