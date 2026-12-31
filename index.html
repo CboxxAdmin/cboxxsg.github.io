@@ -683,7 +683,10 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid var(-
 .pd-hero:not(.cv-on) .pd-pic img.pd-sl{display:none}
 .pd-hero.cv-on .pd-pic img.pd-bk,.pd-hero.cv-on .pd-pic::after{display:none}
 /* creatives landing: no man in the middle, the fan shows in full */
-@keyframes cvFloat{0%{transform:translate(0,0) rotate(0) scaleX(1)}18%{transform:translate(16px,-20px) rotate(3deg) scaleX(1)}34%{transform:translate(-12px,-8px) rotate(-2deg) scaleX(1)}40%{transform:translate(-14px,-4px) rotate(-2deg) scaleX(.02)}46%{transform:translate(-16px,0) rotate(-2deg) scaleX(1)}66%{transform:translate(10px,18px) rotate(2deg) scaleX(1)}84%{transform:translate(-6px,8px) rotate(-1deg) scaleX(1)}100%{transform:translate(0,0) rotate(0) scaleX(1)}}
+@keyframes cvFloat{0%{transform:translate(0,0) rotate(0)}22%{transform:translate(16px,-20px) rotate(3deg)}45%{transform:translate(-12px,-8px) rotate(-2deg)}70%{transform:translate(10px,18px) rotate(2deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes cvFlip{0%{transform:scaleX(1)}50%{transform:scaleX(.02)}100%{transform:scaleX(1)}}
+.pd-hero.cv-on .pd-fan .tk.fl>*{animation:cvFlip .8s ease-in-out}
+.pd-hero:not(.cv-on) .pd-fan .tk-x{display:none}
 .pd-hero.cv-on .pd-fan .tk>*{transform-box:fill-box;transform-origin:center;animation:cvFloat var(--fd,16s) ease-in-out var(--fl,0s) infinite}
 .pd-hero.cv-on .pd-fan .tk:nth-child(2)>*{--fd:19s;--fl:-3s}.pd-hero.cv-on .pd-fan .tk:nth-child(3)>*{--fd:14s;--fl:-7s}
 .pd-hero.cv-on .pd-fan .tk:nth-child(4)>*{--fd:21s;--fl:-11s}.pd-hero.cv-on .pd-fan .tk:nth-child(5)>*{--fd:17s;--fl:-5s}
@@ -1246,7 +1249,9 @@ function apply(c){on=c;hero.classList.toggle("cv-on",c);
  mains.forEach(function(e){e.setAttribute("aria-hidden",c?"true":"false")});alts.forEach(function(e){e.setAttribute("aria-hidden",c?"false":"true")});
  imgs.forEach(function(im,i){im.setAttribute("href",c?FAN[i%FAN.length]:orig[i])});
  /* creatives: photos scattered all over, like a messy moodboard */
- var SC=[[-139,-31,-14,0.65],[170,-119,11,0.61],[-41,37,-6,0.71],[224,126,17,0.65],[-170,180,9,0.63],[61,-167,-19,0.57],[102,234,-10,0.67],[-102,-194,22,0.55],[14,132,4,0.69]];
+ var EX=["assets/img/seaport-creator-filming.jpg", "assets/img/creators/hakim-osman-2.jpg", "assets/img/seaport-livestream-creator.jpg", "https://images.unsplash.com/photo-1581601442673-c3370bb99d8d?w=424&h=704&q=60&auto=format&fit=crop", "assets/img/hero-brand-shoot.jpg", "assets/img/creators/hakim-osman-3.jpg", "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=424&h=704&q=60&auto=format&fit=crop"];
+ if(c&&!hero._cvx){hero._cvx=1;var all=hero.querySelectorAll(".pd-fan .tk"),src=all[all.length-1];EX.forEach(function(u){var n=src.cloneNode(true);n.classList.add("tk-x");n.querySelector("image").setAttribute("href",u);src.parentNode.appendChild(n)})}
+ var SC=[[-220,-170,-14,.56],[-40,-200,11,.52],[200,-120,-8,.56],[330,130,17,.54],[-235,215,9,.56],[30,120,-6,.58],[270,390,-12,.56],[-150,450,20,.52],[110,520,5,.56],[-170,-30,8,.5],[110,-10,-15,.5],[-205,480,-9,.52],[345,-170,12,.5],[360,430,-18,.52],[-60,310,14,.54],[190,240,-4,.5]];
  [].slice.call(hero.querySelectorAll(".pd-fan .tk")).forEach(function(g,i){var p=SC[i%SC.length];if(c){g.style.setProperty("--sx",p[0]+"px");g.style.setProperty("--sy",(p[1]+182)+"px");g.style.setProperty("--sr",p[2]+"deg");g.style.setProperty("--ss",p[3])}});
  for(var k in T)if(T[k])T[k].innerHTML=c?A[k]:O[k];
  if(picLink){picLink.setAttribute("href",c?"creatives.html":picHref);picLink.setAttribute("aria-label",c?"Seaport art incubator":"Chinese New Year and Hari Raya 2027 campaigns")}
@@ -1267,16 +1272,18 @@ function toggle(c){if(busy)return;c=c===undefined?!on:c;if(c===on)return;
 window.cvToggle=function(c){toggle(c)};
 hero.querySelector(".cv-next").addEventListener("click",function(){toggle(true)});hero.querySelector(".cv-prev").addEventListener("click",function(){toggle(false)});
 if(out)out.addEventListener("click",function(e){if(on){e.preventDefault();toggle(false)}});
-/* creatives: cards scatter away from the cursor, then drift back together */
+/* creatives: cards scatter away from the cursor and drift back; all cards shift a little with the cursor; nearby cards flip */
 (function(){if(!matchMedia("(hover:hover) and (pointer:fine)").matches||reduce)return;
- var svg=hero.querySelector(".pd-fan"),gs=[].slice.call(hero.querySelectorAll(".pd-fan .tk")),mx=-1e4,my=-1e4,raf=0,R=300;
- function frame(){raf=0;if(!on||!svg)return;var b=svg.getBoundingClientRect(),k=Math.max(b.width/764,b.height/1024)||1;
-  gs.forEach(function(g,i){var px=parseFloat(g.style.getPropertyValue("--px"))||0,py=parseFloat(g.style.getPropertyValue("--py"))||0,r=g.getBoundingClientRect();
-   var cx=(r.left+r.right)/2-px*k,cy=(r.top+r.bottom)/2-py*k,dx=cx-mx,dy=cy-my,d=Math.sqrt(dx*dx+dy*dy)||1,nx=0,ny=0,nr=0;
-   if(d<R){var f=(R-d)/R;nx=dx/d*f*230/k;ny=dy/d*f*230/k;nr=(i%2?1:-1)*f*14}
+ var svg=hero.querySelector(".pd-fan"),mx=-1e4,my=-1e4,raf=0,R=280;
+ function frame(){raf=0;if(!on||!svg)return;var b=svg.getBoundingClientRect(),k=Math.max(b.width/764,b.height/1024)||1,hb=hero.getBoundingClientRect(),inside=mx>-1e3,
+  rx=inside?(mx-(hb.left+hb.width/2))/(hb.width/2):0,ry=inside?(my-(hb.top+hb.height/2))/(hb.height/2):0;
+  [].slice.call(hero.querySelectorAll(".pd-fan .tk")).forEach(function(g,i){var px=parseFloat(g.style.getPropertyValue("--px"))||0,py=parseFloat(g.style.getPropertyValue("--py"))||0,r=g.getBoundingClientRect();
+   var cx=(r.left+r.right)/2-px*k,cy=(r.top+r.bottom)/2-py*k,dx=cx-mx,dy=cy-my,d=Math.sqrt(dx*dx+dy*dy)||1,dep=.35+((i*37)%65)/100,nx=rx*30*dep,ny=ry*24*dep,nr=0;
+   if(d<R){var f=(R-d)/R;nx+=dx/d*f*220/k;ny+=dy/d*f*220/k;nr=(i%2?1:-1)*f*14}
+   if(d<R*.55&&!g._fl){g._fl=1;g.classList.add("fl");setTimeout(function(){g.classList.remove("fl")},820)}else if(d>R*1.1)g._fl=0;
    g.style.setProperty("--px",nx.toFixed(1)+"px");g.style.setProperty("--py",ny.toFixed(1)+"px");g.style.setProperty("--pr",nr.toFixed(1)+"deg")})}
  hero.addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY;if(on&&!raf)raf=requestAnimationFrame(frame)});
- hero.addEventListener("pointerleave",function(){mx=my=-1e4;gs.forEach(function(g){g.style.setProperty("--px","0px");g.style.setProperty("--py","0px");g.style.setProperty("--pr","0deg")})});
+ hero.addEventListener("pointerleave",function(){mx=my=-1e4;if(!raf)raf=requestAnimationFrame(frame)});
 })();
 /* tabs inside the creatives view */
 var seg=hero.querySelector(".cv-seg");if(seg){var tabs=seg.querySelectorAll("[role=tab]"),panes=[document.getElementById("cvPaneA"),document.getElementById("cvPaneB")];
