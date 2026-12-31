@@ -678,6 +678,10 @@ footer.sf .sf-bottom{padding-top:18px;margin-top:34px;border-top:1px solid var(-
 @media (max-width:760px){.cv-arrow{position:static!important;order:4;align-self:flex-end;margin-top:18px;height:48px}.cv-arrow svg{width:38px;height:38px;padding:10px}}
 .pd-hero:not(.cv-on) .cv-alt{display:none!important}
 /* creatives landing: no man in the middle, the fan shows in full */
+.pd-hero.cv-on .pd-fan{overflow:visible}
+.pd-hero.cv-on .pd-fan.masked,.pd-hero.cv-on .pd-fan{-webkit-mask-image:none!important;mask-image:none!important}
+.pd-hero .pd-fan .tk{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.pd-hero.cv-on .pd-fan .tk{transform:translate(var(--sx),var(--sy)) rotate(var(--sr)) scale(var(--ss,.62))!important;animation:none!important;opacity:1!important}
 .pd-hero.cv-on .pd-photo{visibility:hidden}
 .pd-hero.cv-on .pd-fan.masked{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);-webkit-mask-size:auto;mask-size:auto}
 .pd-hero.cv-on .pd-mk{visibility:hidden}
@@ -1217,7 +1221,7 @@ new MutationObserver(function(){if(dlg.open&&!dlg.classList.contains("pics")){lo
 <script id="cv-js">/* hero switch: coupons <-> creatives, same layout */
 (function(){
 var hero=document.querySelector(".pd-hero"),cue=document.getElementById("swCue");if(!hero||!cue)return;
-var FAN=["assets/img/toya-freestyle.jpg", "https://images.unsplash.com/photo-1552838333-b415b58a4c2b?w=424&h=704&q=60&auto=format&fit=crop", "https://images.unsplash.com/photo-1730727523979-c6f800e0bec9?w=424&h=704&q=60&auto=format&fit=crop", "assets/img/creator-studio.jpg", "https://images.unsplash.com/photo-1664245804956-e3b4da196832?w=424&h=704&q=60&auto=format&fit=crop", "https://images.unsplash.com/photo-1541753866388-0b3c701627d3?w=424&h=704&q=60&auto=format&fit=crop", "https://images.unsplash.com/photo-1562564055-71e051d33c19?w=424&h=704&q=60&auto=format&fit=crop", "https://images.unsplash.com/photo-1756969600753-f2669c43d38d?w=424&h=704&q=60&auto=format&fit=crop", "assets/img/creators/hakim-osman.jpg"];
+var FAN=["assets/img/toya-freestyle.jpg", "https://images.unsplash.com/photo-1552838333-b415b58a4c2b?w=424&h=704&q=60&auto=format&fit=crop", "https://images.unsplash.com/photo-1730727523979-c6f800e0bec9?w=424&h=704&q=60&auto=format&fit=crop", "assets/img/creator-studio.jpg", "https://images.unsplash.com/photo-1664245804956-e3b4da196832?w=424&h=704&q=60&auto=format&fit=crop", "https://images.unsplash.com/photo-1541753866388-0b3c701627d3?w=424&h=704&q=60&auto=format&fit=crop", "https://images.unsplash.com/photo-1562564055-71e051d33c19?w=424&h=704&q=60&auto=format&fit=crop", "assets/img/real-time-album.jpg", "assets/img/creators/hakim-osman.jpg"];
 var imgs=[].slice.call(hero.querySelectorAll(".pd-fan .tk image")),orig=imgs.map(function(i){return i.getAttribute("href")});
 var card=hero.querySelector(".pd-pic"),out=hero.querySelector(".pd-out"),outP=out&&out.querySelector("p");
 var T={info:card&&card.querySelector(".pd-info"),pc:card&&card.querySelector(".pd-pc"),feed:card&&card.querySelector(".pd-feed")},O={};
@@ -1229,6 +1233,9 @@ var on=false,busy=false,reduce=matchMedia("(prefers-reduced-motion:reduce)").mat
 function apply(c){on=c;hero.classList.toggle("cv-on",c);
  mains.forEach(function(e){e.setAttribute("aria-hidden",c?"true":"false")});alts.forEach(function(e){e.setAttribute("aria-hidden",c?"false":"true")});
  imgs.forEach(function(im,i){im.setAttribute("href",c?FAN[i%FAN.length]:orig[i])});
+ /* creatives: photos scattered all over, like a messy moodboard */
+ var SC=[[-205,-60,-14,.6],[250,-190,11,.56],[-60,40,-6,.66],[330,170,17,.6],[-250,250,9,.58],[90,-260,-19,.52],[150,330,-10,.62],[-150,-300,22,.5],[20,180,4,.64]];
+ [].slice.call(hero.querySelectorAll(".pd-fan .tk")).forEach(function(g,i){var p=SC[i%SC.length];if(c){g.style.setProperty("--sx",p[0]+"px");g.style.setProperty("--sy",(p[1]+182)+"px");g.style.setProperty("--sr",p[2]+"deg");g.style.setProperty("--ss",p[3])}});
  for(var k in T)if(T[k])T[k].innerHTML=c?A[k]:O[k];
  if(picLink){picLink.setAttribute("href",c?"creatives.html":picHref);picLink.setAttribute("aria-label",c?"Seaport art incubator":"Chinese New Year and Hari Raya 2027 campaigns")}
  if(out){out.setAttribute("href",c?"waitlist.html":outHref);if(outP)outP.innerHTML=c?"<span>Back to</span><b>Shoppers &amp; businesses</b>":outO}
